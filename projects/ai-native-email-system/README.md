@@ -49,7 +49,7 @@ The Sales Inbox Router reads each new inbound message and up to three preceding 
 
 ### Hand off the work
 
-On November 24, I chose one Reply Agent with task workflows and no orchestrator. One agent keeps the email context together, n8n gives me a stable execution path, and deterministic code handles the task steps.
+The design uses one Reply Agent and separate task workflows.
 
 The router is the Reply Agent’s only trigger. The agent handles requests that need an answer, calls task tools as needed, and writes one Front draft plus an internal note. It starts in shadow, where a person reviews every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
 
@@ -98,7 +98,7 @@ I plan to use OpenAI’s Decisions API to help choose how to handle a job based 
 
 ## Decisions and lessons
 
-- **Architecture takes judgment.** The same lesson applies to software development and GTM engineering. It’s easier to get something working now, which makes it more valuable to know how to break the work into parts and choose the right tool for each one. That takes curiosity about what’s available and enough hands-on experience to know when a tool fits the job.
+- **Keep related work in one agent.** I considered a multi-agent orchestrator. On November 24, I chose one Reply Agent to keep email context together and moved repeatable task steps into deterministic n8n workflows for stable execution. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
 - **Expect to rebuild parts of the system.** There’s no fixed blueprint for this work. New tools become available, and building the workflow can reveal a simpler way to solve the same problem. I initially used a general-purpose LLM for routing and classification. Moving those decisions to OpenAI’s Decisions API with System 1 models let me remove some custom logic and simplify the pipeline.
 
 - **Start evaluating early.** Evals are my least favorite part of building these systems, and they’re foundational to deciding what the system can do. Start with a review small enough to run, write down what it can tell you, and improve the method as you learn.
