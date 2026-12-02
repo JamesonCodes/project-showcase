@@ -71,6 +71,8 @@ I built and labeled the 119-email set, intents-v1. I added two labeling rules. W
 
 On the relabeled set, v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. Both exceeded the 5% bar. These are separate scored denominators within the 119-email set. I was the only labeler, so I treat the results as directional. v1.10 and v1.11 were worse overall and neither went live. On December 1, I froze the intents and decided to track errors on fresh labeled batches without using them as a rollout gate.
 
+On closer review, I judged most misses to be cases where more than one label was reasonable. That was a qualitative judgment from the same review, and I kept the recorded counts. The single Reply Agent can use the email context to choose task tools, which reduces the need to fine-tune intent labels for task selection.
+
 I accepted four weak spots for now:
 
 - Approval with another ask

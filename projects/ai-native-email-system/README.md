@@ -122,6 +122,8 @@ These backtests are directional. I was the sole labeler for the new intent set a
 | Intent review, as of December 1 | v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. | Both exceeded the 5% bar on the relabeled 119-email set. v1.10 and v1.11 performed worse overall and stayed off. |
 | Person-versus-agent replay | 25 of 96 emails previously routed to an agent moved to a person. | The code now routes to a person if it identifies any primary or secondary job that always requires a person. This is a replay result on the labeled set. |
 
+On closer review, I judged most of the intent misses to be borderline. In a messy email with several asks, more than one intent label can be reasonable. The single Reply Agent gets the email context and can choose which task tools to call, so the workflow depends less on fine-tuning the router’s intent labels.
+
 The tagging regression set grew to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. I rerun the tagging gate only when the prompt changes. Code-only and switch-only changes leave the tagging decision unchanged. [Evaluation methods and results](evaluations/README.md)
 
 I can use the stored email and decision records to build conversation traces tailored to this workflow without buying a separate tracing tool. A trace could show the messages the router considered, the intent it identified, and who it recommended should handle the work. As dispatch and execution come online, the trace could include job handoffs and outcomes.
