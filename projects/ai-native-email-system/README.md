@@ -33,8 +33,6 @@ AI-native describes how the workflow works. Earned autonomy determines which act
 
 <img width="1420" height="1000" alt="08-system-diagram (6)" src="https://github.com/user-attachments/assets/6de50395-1fc5-413b-839f-64f03948b13d" />
 
-[Live pipeline and planned handoffs](diagrams/README.md)
-
 ### Capture and enrich emails
 
 A Front webhook captures inbound and outbound messages. The n8n pipeline looks up the contact and account using Front and HubSpot, cleans and summarizes the message, then saves it with thread identifiers and message metadata in Supabase. A separate scheduled job generates embeddings and adds work classifications, including the task, category, work area, rationale, and classification version.
