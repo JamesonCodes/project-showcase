@@ -39,11 +39,11 @@ v1.9 tagged fewer emails: 114 versus 121 in the original v1.5 run. The record de
 
 ## Next steps
 
-Every future configuration must pass both sets. I’ll add confirmed live misses to the regression set, spot-check live v1.9 tags, and add a real unbooked call request when one is available. The recorded rollback option was v1.7.
+The November follow-up plan called for testing both sets. As of December 1, I rerun the tagging gate only when the prompt changes. I’ll add confirmed live misses to the regression set, spot-check live v1.9 tags, and add a real unbooked call request when one is available. The recorded rollback option was v1.7.
 
 ## Keep the original result separate
 
-The [November 6 gate](source-notes.md#gate-1--advisory-can-wait-tagging) used v1.5 and found 1 miss among 121 tagged emails (0.8%), with an approximate 95% interval of 0.1% to 4.5%. It passed under the review rules used at the time.
+The [November 6 gate](source-notes.md#gate-1-advisory-can-wait-tagging) used v1.5 and found 1 miss among 121 tagged emails (0.8%), with an approximate 95% interval of 0.1% to 4.5%. It passed under the review rules used at the time.
 
 This follow-up reused that sample with revised labels and added regression cases. The results are not combined. Rescoring the old v1.5 output with new labels is a retrospective comparison, not a new run.
 

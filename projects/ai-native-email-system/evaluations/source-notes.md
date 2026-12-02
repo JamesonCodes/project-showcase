@@ -8,7 +8,7 @@ I’m still learning how to design good evaluations. These first reviews gave me
 
 I built a Claude artifact to guide reviewers through email examples and routing decisions. It made the review easier to work through and gave me something I could share internally to guide teammates through the same process.
 
-## Gate 1 — Advisory “can wait” tagging
+## Gate 1: Advisory “can wait” tagging
 
 **Decision.** Can the router apply an advisory “can wait” tag to emails it predicts need no action? The gate allows up to 2% of those predictions to be misses. The denominator is the set of emails predicted to need no action. The stored gate record was created after labeling, and whether the threshold was set beforehand is unverified.
 
@@ -63,7 +63,24 @@ Three of the five wrong decisions confused date, shipping, status, or sample req
 | v1.4 | A broader secondary-intent rule fixed two rows and introduced other errors. The needs-action score also shifted sharply across versions on one short reply. |
 | v1.5 | Narrower notes gave the best result on these same cases, with 3 of 44 definite judgments wrong (6.8%). The cases informed the tuning, so this is an in-sample result. |
 
-**Next test.** Run a fresh intent review and have a second person label a subset. The 300-email tagging sample had no intent labels, so fresh intent accuracy remains unmeasured. The revised complaint rule needs examples that did not inform the fix.
+**Follow-up.** I ran a new intent review described below. The revised complaint rule still needs examples that did not inform the fix.
+
+## December 1 intent and routing review
+
+I built and labeled the 119-email set, intents-v1. I added two labeling rules. When an email both approves something and asks for something else, approval is primary. When the email reports a newly placed order and also asks about billing or shipping, the purchase order is primary.
+
+On the relabeled set, v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. Both exceeded the 5% bar. These are separate scored denominators within the 119-email set. I was the only labeler, so I treat the results as directional. v1.10 and v1.11 were worse overall and neither went live. On December 1, I froze the intents and decided to track errors on fresh labeled batches without using them as a rollout gate.
+
+I accepted four weak spots for now:
+
+- Approval with another ask
+- A purchase order versus a billing or shipping request
+- A plain reply versus a follow-up that needs work
+- A new project versus a design revision
+
+For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. The Reply Agent starts in shadow with human review of every draft and no customer sending.
+
+The tagging regression set grew from 19 to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. I rerun the tagging gate when the prompt changes.
 
 ## Historical background
 
