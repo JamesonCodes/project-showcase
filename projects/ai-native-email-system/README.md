@@ -31,6 +31,8 @@ AI-native describes how the workflow works. Earned autonomy determines which act
 
 ## How it works
 
+<img width="1420" height="1000" alt="08-system-diagram (6)" src="https://github.com/user-attachments/assets/6de50395-1fc5-413b-839f-64f03948b13d" />
+
 [Live pipeline and planned handoffs](diagrams/README.md)
 
 ### Capture and enrich emails
