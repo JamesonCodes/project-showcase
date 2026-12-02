@@ -53,13 +53,16 @@ The design uses one Reply Agent and separate task workflows.
 
 The router is the Reply Agent’s only trigger. The agent handles requests that need an answer, calls task tools as needed, and writes one Front draft plus an internal note. It starts in shadow, where a person reviews every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
 
-Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. The first task, Build Quote, is rebuilt from the [Quote Agent](../quote-agent/README.md). Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last. During Phase 1, the shadow Reply Agent logs what it would have requested without building a quote. Its draft tells the rep to run the quote.
+Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
 The workflows enforce the switches, verify Front webhook signatures, and check that live lookups support the quote. Reps will see Auto Label, Auto Draft, Auto Follow-Up, Auto Quote, and eventually Auto Design. Engineering keeps the internal names.
 
-### Find Similar Replies
+### Reply Agent tools
 
-This shared tool retrieves how teammates replied to similar past emails. Filtering to router-labeled emails missed real matches, so retrieval uses similarity alone. Intents guide routing, and similar replies guide tone and structure. Prices and dates come from live tools. I keep the tool for an agent only if its drafts score better with it on that agent’s eval set.
+**Production status.** All agent switches are off.
+
+- **Find Similar Replies.** Retrieves past replies to guide tone and structure. Limiting retrieval to router-labeled emails missed real matches, so the tool uses similarity alone. Intents guide routing, and prices and dates come from live tools. I keep this tool for an agent only if its drafts score better with it on that agent’s eval set.
+- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
 
 ## A routing decision from a historical replay
 
