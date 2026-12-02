@@ -61,7 +61,7 @@ The workflows enforce the switches, verify Front webhook signatures, and check t
 
 **Production status.** All agent switches are off.
 
-- **Find Similar Replies.** Retrieves past replies to guide tone and structure. Limiting retrieval to router-labeled emails missed real matches, so the tool uses similarity alone. Intents guide routing, and prices and dates come from live tools. I keep this tool for an agent only if its drafts score better with it on that agent’s eval set.
+- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I dropped the intent filter after it excluded relevant matches. I could test ranking that favors recent replies, better outcomes, or replies from specific reps. I keep the tool only when it improves draft scores on the agent’s eval set.
 - **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
 
 ## A routing decision from a historical replay
