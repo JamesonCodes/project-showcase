@@ -1,6 +1,6 @@
 # AI-Native Sales Email System
 
-I’m building a system for Sock Club’s high-volume sales inbox that identifies what customers need and routes the work. I’m designing it around repeatable jobs and the decisions that still need a person.
+I'm building a system around Sock Club’s sales inbox that figures out what customers need and routes the work. Classification and advisory tagging are live. I’m building a Reply Agent and task workflows so reps can review drafts and request work such as preparing quotes.
 
 | Field | Value |
 | --- | --- |
