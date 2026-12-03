@@ -95,10 +95,9 @@ I decide whether to grant more authority one job at a time. I review shadow resu
 
 ## Decisions and lessons
 
-- **Keep related work in one agent.** I considered a multi-agent orchestrator. On November 24, I chose one Reply Agent to keep email context together and moved repeatable task steps into deterministic n8n workflows for stable execution. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
+- **One agent loop for this inbox.** I considered an orchestrator with specialized sub-agents. On November 24, I chose one Reply Agent that keeps the email context together and calls deterministic n8n workflows. Repeated Decisions API prompt revisions failed to improve intent accuracy, so I froze the labels on December 1 and will track errors on fresh batches. The Reply Agent chooses tools from the email context, so tool selection depends less on fine-grained intent labels. The router still decides whether an email needs action and uses intent labels to send jobs that always require a person to human review. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
 - **Simplify the pipeline when the tools allow it.** Moving routing and classification from a general-purpose LLM to OpenAI’s Decisions API with System 1 models let me remove custom logic.
 - **Start evaluating early.** I start with a review small enough to run, write down what it can tell me, and refine the method as I learn.
-- **Timebox intent tuning.** I froze the intents on December 1 after two prompt revisions traded one error for another. I’ll track intent errors in fresh labeled batches and use the person-versus-agent decision as the routing gate.
 - **Keep chat memory for the rep’s asks.** In one Quote Agent test, it built a quote from chat memory without fresh lookups. Every run now looks up the customer and price sets live. Code blocks any quote that the current run’s lookups don’t support. The Reply Agent has no chat memory.
 - **Organize project context like a repository.** I keep decision logs, evaluations, and implementation notes in a Claude Project. The Markdown history gives Claude context and gives me a record of why I made earlier decisions.
 
@@ -113,7 +112,7 @@ These backtests are directional. I was the sole labeler for the new intent set a
 | Intent review, as of December 1 | v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. | Both exceeded the 5% bar on the relabeled 119-email set. v1.10 and v1.11 performed worse overall and stayed off. |
 | Person-versus-agent replay | 25 of 96 emails previously routed to an agent moved to a person. | The code now routes to a person if it identifies any primary or secondary job that always requires a person. This is a replay result on the labeled set. |
 
-On closer review, I judged most intent misses to be cases where more than one label was reasonable for an email with several asks. The single Reply Agent gets the email context and can choose which task tools to call, so the workflow depends less on fine-tuning the router’s intent labels.
+On closer review, I judged most intent misses to be cases where more than one label was reasonable for an email with several asks.
 
 The tagging regression set grew to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. I rerun the tagging gate only when the prompt changes. Code-only and switch-only changes leave the tagging decision unchanged.
 
