@@ -122,4 +122,3 @@ The stored email and decision records could support future conversation traces t
 
 - [Diagrams](diagrams/README.md)
 - [Evaluations and evidence register](evaluations/README.md)
-- [Earlier build journal (historical background)](https://jamesoncodes.github.io/articles/ai-native-email-system.html)
