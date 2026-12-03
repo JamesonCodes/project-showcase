@@ -96,7 +96,7 @@ I decide whether to grant more authority one job at a time. I review shadow resu
 ## Decisions and lessons
 
 - **One agent loop for this inbox.** I chose one Reply Agent with tool calls after considering specialized sub-agents. I froze the intent labels after prompt revisions failed to improve accuracy. With one loop, email context guides tool calls and Find Similar Replies helps steer drafts, reducing the need for fine-grained labels. The router still decides whether action is needed and sends jobs that require a person to human review. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
-- **Simplify the pipeline when the tools allow it.** Moving routing and classification from a general-purpose LLM to OpenAI’s Decisions API with System 1 models gave me more predictable decisions and let me remove custom logic.
+- **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
 - **Start evaluating early.** I start with a review small enough to run, write down what it can tell me, and refine the method as I learn.
 - **Keep chat memory for the rep’s asks.** In one Quote Agent test, it built a quote from chat memory without fresh lookups. Every run now looks up the customer and price sets live. Code blocks any quote that the current run’s lookups don’t support. The Reply Agent has no chat memory.
 - **Organize project context like a repository.** I keep decision logs, evaluations, and implementation notes in a Claude Project. The Markdown history gives Claude context and gives me a record of why I made earlier decisions.
