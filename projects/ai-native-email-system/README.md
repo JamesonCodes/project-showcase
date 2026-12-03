@@ -45,22 +45,7 @@ Those clusters gave me intent categories grounded in customer requests and helpe
 
 The Sales Inbox Router reads each new inbound message and up to three preceding messages in the thread. It makes two calls to [OpenAI’s Decisions API](https://developers.openai.com/api/docs/guides/decisions) to classify the request across 14 intents, assess urgency, and recommend who should handle it. Supabase holds the versioned intents and thresholds and records one decision per inbound email. The idea is to choose decision thresholds based on the relative cost of false positives and false negatives. Shadow runs log recommendations without acting in Front.
 
-### Hand off the work
-
-The router is the Reply Agent’s only trigger. The agent handles requests that need an answer, calls task tools as needed, and writes one Front draft plus an internal note. It starts in shadow, where a person reviews every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
-
-Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
-
-The workflows enforce the switches and verify Front webhook signatures. Reps will see Auto Label, Auto Draft, Auto Follow-Up, Auto Quote, and eventually Auto Design. Engineering keeps the internal names.
-
-### Reply Agent tools
-
-**Production status.** All agent switches are off.
-
-- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I could test ranking that favors recent replies, better outcomes, or replies from specific reps. I keep the tool only when it improves draft scores on the agent’s eval set.
-- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
-
-## A routing decision from a historical replay
+### A routing decision from a historical replay
 
 **Sanitized replay of one email.** A customer on a rush project replied to a quote to say the design tool kept changing their logo color, even after two attempts to fix it. They expected to approve the design in a few days and made no explicit request.
 
@@ -79,6 +64,21 @@ In the original conversation, the rep replied about 75 minutes later. They ackno
 I changed the rule so a problem score above 0.5 paired with a needs-action score below 0.3 sends the message to a person for review. Three later versions routed this same message to a person. Since the example informed the fix and other settings changed between replays, I still need to test whether the rule catches similar complaints in fresh mail.
 
 I also set up a path to flag similar complaints for our product and development team. Once active, it will send them the feedback without requiring the rep to file a ticket.
+
+### Hand off the work
+
+The router is the Reply Agent’s only trigger. The agent handles requests that need an answer, calls task tools as needed, and writes one Front draft plus an internal note. It starts in shadow, where a person reviews every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
+
+Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
+
+The workflows enforce the switches and verify Front webhook signatures. Reps will see Auto Label, Auto Draft, Auto Follow-Up, Auto Quote, and eventually Auto Design. Engineering keeps the internal names.
+
+### Reply Agent tools
+
+**Production status.** All agent switches are off.
+
+- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I could test ranking that favors recent replies, better outcomes, or replies from specific reps. I keep the tool only when it improves draft scores on the agent’s eval set.
+- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
 
 ## Jobs and earned autonomy
 
