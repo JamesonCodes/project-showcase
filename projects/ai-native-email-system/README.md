@@ -29,9 +29,7 @@ AI-native describes how the workflow works. Earned autonomy determines which act
 
 ## How it works
 
-<img width="2840" height="2000" alt="IMG_0352" src="https://github.com/user-attachments/assets/858383d8-9c20-44a6-bd02-38a05b5fa8e2" />
-
-*This diagram shows v1 intent routing. See the [diagram notes](diagrams/README.md) for the v2 changes.*
+<img width="2840" height="2000" alt="Sales email system v2 architecture showing the router, job catalog, and Reply Agent" src="diagrams/ai-native-sales-email-system-v2.png" />
 
 ### Capture and enrich emails
 
