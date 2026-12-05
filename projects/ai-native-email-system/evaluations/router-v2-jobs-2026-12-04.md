@@ -10,7 +10,7 @@ I sampled 100 fresh emails in three groups.
 - 25 that v2 routed to a person or flagged for review on the agent route.
 - 25 that v1.9.1 routed to a person and v2 routed to the agent.
 
-An LLM judge read the inbound email and the rep’s actual reply. The judge used a different model from the router. The run produced 97 parseable cases.
+An LLM judge read the inbound email and the rep’s actual reply. The judge used a different model from the router. The run produced usable results for 97 of the 100 emails.
 
 | Measured result against judge labels | v1.9.1 | v2 |
 | --- | ---: | ---: |
@@ -24,6 +24,6 @@ This was one run with one judge. Its labels reflect the work the rep actually di
 
 ## Targeted tagging check
 
-I ran a smaller December 4 tagging check on 42 targeted emails. v2.2 caught all 12 emails that needed action. It sent 2 of 15 emails that could wait for handling, as v2.0 did. I accepted those two because each costs a rep a glance and further wording changes kept shifting other scores. The larger unlabeled set was not retested.
+I ran a smaller December 4 tagging check on 42 targeted emails. v2.2 caught all 12 emails that needed action. It also routed 2 of 15 can-wait emails for handling, as v2.0 did. I accepted those two because each costs a rep a glance and further wording changes kept shifting other scores. The larger unlabeled set was not retested.
 
 [Back to the case study](../README.md#progress-and-evidence)
