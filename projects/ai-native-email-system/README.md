@@ -56,7 +56,7 @@ Two sets of controls govern the handoff and what happens afterward.
 - **Routing.** A `needs_person` item score of at least 0.5 sends the email to a person. On the agent route, scores from 0.3 up to 0.5 flag the email for review. The catch-all leans toward a person.
 - **Agent tools.** The Reply Agent works out which jobs the email contains. Each tool has a switch that controls what it can do. The job catalog informs both sets of controls and lives outside the router prompt.
 
-The approved `needs_person` list covers 41 jobs across 10 items. I estimate that about 12% of emails that need action go to a rep. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
+The approved `needs_person` list covers 41 jobs across 10 items. Under the current list, I estimate that about 12% of emails that need action would go to a rep. I flagged jobs I consider too risky for the Reply Agent to handle today. As I learn what the agent can handle reliably, I may revise the list and update the estimate. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
 
 ### A routing decision from a historical replay
 
