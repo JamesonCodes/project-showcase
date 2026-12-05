@@ -93,7 +93,9 @@ The workflows enforce the switches and verify Front webhook signatures. Reps wil
 
 ## Jobs and earned autonomy
 
-The catalog tracks 194 jobs with a `needs_person` flag per job. I rank the tool backlog by volume and feasibility. Status lookup comes first, and write access to the order system would unblock six of the top ten items.
+The catalog tracks 194 jobs with a `needs_person` flag per job. I also used the discovery exercise to build a tool backlog and estimate how implementing those tools could change the share of jobs completed by the Reply Agent versus by a person. These are planning estimates. I’ll need live completion data to see how much work actually shifts.
+
+I ranked the backlog by job volume and implementation feasibility. Status lookup comes first, and write access to the order system would unblock six of the top ten items.
 
 | Tier | Who starts and completes the work |
 | --- | --- |
