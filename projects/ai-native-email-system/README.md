@@ -29,6 +29,12 @@ AI-native describes how the workflow works. Earned autonomy determines which act
 
 ## How it works
 
+1. **Capture.** The pipeline saves Front messages with their thread and customer context.
+2. **Understand.** The router uses AI to assess whether an inbound email needs action, reports a problem, is urgent, or involves work that needs a person.
+3. **Decide.** Routing rules use those scores to choose “Can wait,” a rep, or the Reply Agent. Work that meets a needs-a-person threshold goes to a rep. The catch-all favors a person, and borderline agent decisions are flagged for review.
+4. **Do the work.** The Reply Agent is built and switched off. I’ll start by testing it in shadow. When enabled, it will prepare a reply, call tools for tasks as permitted, and leave review and sending to a rep.
+5. **Learn.** I review routing decisions and use backtests to refine the rules. I plan to use draft reviews and job outcomes to guide future changes.
+
 <img width="2840" height="2000" alt="Sales email system v2 architecture showing the router, job catalog, and Reply Agent" src="diagrams/ai-native-sales-email-system-v2.png" />
 
 ### Capture and enrich emails
