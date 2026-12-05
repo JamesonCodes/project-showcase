@@ -107,8 +107,8 @@ I’ve paused per-job autonomy decisions until the Reply Agent runs in shadow. I
 
 ## Decisions and lessons
 
-- **Move from intents to jobs.** I originally designed the router to pick a specialized agent. Once I moved to one Reply Agent, the router only had to answer two questions. Does this email need action? Does it need a person? The Reply Agent can read the full thread to identify the jobs and choose tools. That let me drop the intent labels and simplify the router. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
-- **Study the reply as well as the request.** Clustering inbound email grouped messages by topic and tone. Reading the rep’s reply showed me what work the request led to.
+- **Keep the router focused on the handoff.** I originally designed the router to pick a specialized agent. Once I moved to one Reply Agent, the handoff came down to two questions. Does this email need action? Does it need a person? The primary intent label had no effect on that decision, so I dropped it. The Reply Agent can identify the jobs and choose tools using the full thread. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
+- **Use the rep’s work to decide what to build.** Inbound email clusters reflected topic and tone. The replies and pilot warehouse records helped me see the work the requests led to. I used that catalog to flag jobs I want a person to handle and rank the tool backlog by how often the work comes up and how feasible it is to build.
 - **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models instead of an LLM. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
 - **Start evaluating early.** I start with a small review and record what the sample can tell me before expanding it.
 - **Keep chat memory for the rep’s asks.** In one Quote Agent test, it built a quote from chat memory without fresh lookups. Every run now looks up the customer and price sets live. Code blocks any quote that the current run’s lookups don’t support. The Reply Agent has no chat memory.
@@ -116,7 +116,7 @@ I’ve paused per-job autonomy decisions until the Reply Agent runs in shadow. I
 
 ## Progress and evidence
 
-An LLM judge scored the December 4 holdout using both the inbound email and the rep’s actual reply. I reviewed every routing disagreement and found 0 to 1 v2 misses under the approved list. The run produced 97 usable results out of 100. Only four emails in the random sample needed a person, so most of the evidence about missed handoffs came from the targeted samples. I treat the comparison as directional. [December 4 evaluation methods and caveats](evaluations/router-v2-jobs-2026-12-04.md)
+The biggest change in the December 4 holdout was fewer unnecessary handoffs to reps. An LLM judge scored the holdout using both the inbound email and the rep’s actual reply. I reviewed every routing disagreement and found 0 to 1 v2 misses under the approved list. The run produced 97 usable results out of 100. Only four emails in the random sample needed a person, so most of the evidence about missed handoffs came from the targeted samples. I treat the comparison as directional. [December 4 evaluation methods and caveats](evaluations/router-v2-jobs-2026-12-04.md)
 
 | December 4 holdout | v1.9.1 | v2 |
 | --- | ---: | ---: |
