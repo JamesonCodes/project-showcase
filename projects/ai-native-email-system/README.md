@@ -84,7 +84,7 @@ The Reply Agent is built and switched off. When enabled, it will start only from
 
 Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
-The workflows enforce the switches and verify Front webhook signatures. Reps will see Auto Label, Auto Draft, Auto Follow-Up, Auto Quote, and eventually Auto Design. Engineering keeps the internal names.
+The workflows enforce the switches and verify Front webhook signatures.
 
 ### Reply Agent tools
 
