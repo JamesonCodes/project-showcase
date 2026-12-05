@@ -6,7 +6,7 @@ I’m building a system that routes Sock Club’s sales email. The router decide
 | --- | --- |
 | Documentation status | Documentation draft |
 | Project status | Active development. Router v2.2.1 has been live since December 4, 2026. It routes, logs, and applies the advisory “Can wait” tag. Customer sending is disabled, and all agent switches are off. |
-| Tools | Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, and Supabase |
+| Tools | Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, Supabase, and Snowflake |
 
 ## The problem
 
