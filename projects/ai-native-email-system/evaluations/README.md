@@ -1,5 +1,6 @@
 # Router evaluations
 
+- [December 4 v2 routing holdout and tagging check](router-v2-jobs-2026-12-04.md) covers the comparison with v1.9.1 and the targeted v2.2 tagging check.
 - [Advisory “can wait” tagging gate](source-notes.md#gate-1-advisory-can-wait-tagging) covers the original November 6 sample and miss rate.
 - [November 10 tagging re-evaluation](can-wait-reevaluation-2026-11-10.md) covers production observations, revised labels, v1.9 results, and follow-up checks.
 - [December 1 intent and routing review](source-notes.md#december-1-intent-and-routing-review) covers the 119-email set, the decision to freeze intents, and the routing replay.

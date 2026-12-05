@@ -1,5 +1,7 @@
 # AI-Native Sales Email System evidence notes
 
+These are v1 evidence notes. See the [December 4 v2 evaluation](router-v2-jobs-2026-12-04.md) for the holdout and targeted tagging check.
+
 The tagging gate measures how often a “can wait” prediction misses work. The intent review examines the router’s broader decisions about what the customer needs and who should handle it.
 
 ## Review workflow
@@ -67,13 +69,13 @@ Three of the five wrong decisions confused date, shipping, status, or sample req
 
 ## December 1 intent and routing review
 
-I built and labeled the 119-email set, intents-v1. I added two labeling rules. When an email both approves something and asks for something else, approval is primary. When the email reports a newly placed order and also asks about billing or shipping, the purchase order is primary.
+I built and labeled the 119-email set. I added two labeling rules. When an email both approves something and asks for something else, approval is primary. When the email reports a newly placed order and also asks about billing or shipping, the purchase order is primary.
 
 On the relabeled set, v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. Both exceeded the 5% bar. These are separate scored denominators within the 119-email set. I was the only labeler, so I treat the results as directional. v1.10 and v1.11 were worse overall and neither went live. On December 1, I froze the intents and decided to track errors on fresh labeled batches without using them as a rollout gate.
 
 On closer review, I judged most misses to be cases where more than one label was reasonable. That was a qualitative judgment from the same review, and I kept the recorded counts. The single Reply Agent can use the email context to choose task tools, which reduces the need to fine-tune intent labels for task selection.
 
-I accepted four weak spots for now:
+I accepted four weak spots in v1:
 
 - Approval with another ask
 - A purchase order versus a billing or shipping request
@@ -82,7 +84,7 @@ I accepted four weak spots for now:
 
 For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. The Reply Agent starts in shadow with human review of every draft and no customer sending.
 
-The tagging regression set grew from 19 to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. I rerun the tagging gate when the prompt changes.
+The tagging regression set grew from 19 to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. In v1, I reran the tagging gate when the prompt changed.
 
 ## Historical background
 
