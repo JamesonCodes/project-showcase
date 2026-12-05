@@ -1,6 +1,6 @@
 # AI-Native Sales Email System
 
-I’m building a system for Sock Club’s high-volume sales inbox that identifies what customers need and routes the work. I’m designing it around repeatable jobs and the decisions that still need a person.
+I’m building a system that routes Sock Club’s sales email. The router decides which messages need a person. The Reply Agent is designed to work out the individual jobs in the remaining messages.
 
 | Field | Value |
 | --- | --- |
@@ -37,23 +37,26 @@ A Front webhook captures inbound and outbound messages. The n8n pipeline looks u
 
 ### Discover jobs from email and reply pairs
 
-In v1, I used a modified HDBSCAN method to cluster about 6,000 inbound email embeddings. An LLM proposed intent labels from messages near each cluster center, a method I illustrated in the [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/).
+I built a catalog of 194 jobs in 24 groups by studying what customers asked and how reps replied. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
 
-For v2, I paired each inbound customer email with the next rep reply in the same conversation within seven days and included up to two earlier messages. I stripped greetings, signatures, and quoted replies. I stratified the 390-pair pilot by who replied (reps, managers, or support) and joined it to warehouse records for quotes, tasks, samples, tags, and deals. The text-only sweep added 1,636 pairs, with a random slice and deliberate oversampling of human-routed mail, long or reassigned threads, other staff involvement, and embedding outliers. Of the 2,026 pairs, 21% held no real work.
+- **Build the sample.** I paired each inbound email with the next rep reply in the same conversation within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies. I stratified the 390-pair pilot by who replied (reps, managers, or support) and joined the pairs to warehouse records for quotes, tasks, samples, tags, and deals. The text-only sweep added 1,636 pairs. It included a random sample and deliberately sought out human-routed mail, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Of the 2,026 pairs, 21% required no work.
+- **Extract the work.** I gave an LLM an open prompt with no category list or example labels. It extracted 2,542 jobs for about $15, recording what each job involved, whether it was an answer or a task, the steps, systems read or written, people involved, and judgment required. In the pilot, it credited automated CRM stage changes to reps. Reps create deals through a workflow and mark Closed Lost by hand. I corrected the extraction and revised the prompt before the sweep.
+- **Build the catalog.** I embedded the extracted job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 cut, the share of singletons fell from 5.6% in the pilot to 1.2% after the sweep, suggesting the sample covered most common jobs. An LLM grouped and named the jobs. I reviewed the results and required three occurrences for a job to stand alone. Merging rarer work within its group brought the catalog from 225 to 194 jobs.
 
-An LLM used an open prompt with no category list or example labels to extract 2,542 jobs for about $15. For each job it recorded a description, whether it was an answer or a task, the steps, systems read or written, other people involved, and the judgment required. In the pilot, the LLM credited automated CRM stage changes to reps. Reps create deals through a workflow and mark Closed Lost by hand. I corrected the extraction and revised the prompt before the sweep.
+Phone and Portal+ work can leave no reply text, and only the pilot had warehouse records. Message history starts in mid-September 2026, so seasonal jobs may be underrepresented. I estimate frequency from the pilot and random pairs because the sweep deliberately overrepresents unusual mail.
 
-I embedded the job descriptions with `text-embedding-3-small` at 256 dimensions and saved average-linkage hierarchical clusters at several cosine-distance cuts. At the 0.50 cut, singleton clusters fell from 5.6% in the pilot to 1.2% after the sweep, which suggested I was seeing few new common jobs. An LLM assigned groups and named jobs within them. I reviewed and merged the results. I required three occurrences for a standalone job and merged rarer work within its group, reducing the catalog from 225 to 194 jobs in 24 groups. Each job keeps a readable ID across versions. The jobs describe the work. I use groups for browsing and reporting.
-
-Phone and Portal+ work can leave no reply text, and only the pilot had warehouse records. Message history starts in mid-September 2026, so seasonal jobs may be underrepresented. I use only the random and pilot pairs for frequency estimates because the sweep overrepresents unusual mail.
+In v1, I used a modified HDBSCAN method to cluster about 6,000 inbound email embeddings. An LLM proposed intent labels from messages near each cluster center. [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/)
 
 ### Classify inbound email
 
 The Sales Inbox Router reads each new inbound message and up to three preceding messages. In v2, one [Decisions API](https://developers.openai.com/api/docs/guides/decisions) call asks whether action is needed, whether a problem was reported, and how urgent it is. It also asks one yes/no question per approved `needs_person` item plus a catch-all for anything else that needs a person. The router records one decision per inbound email. Shadow runs log recommendations without acting in Front.
 
-The `needs_person` list decides who gets the work. Its 10 items cover 41 jobs across complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts. I estimate that about 12% of emails with work need a rep. An item score of 0.5 or higher sends the email to a person. Scores from 0.3 up to 0.5 on the agent route are flagged for review. The catch-all leans toward a person.
+Two sets of controls govern the handoff and what happens afterward.
 
-The Reply Agent works out which jobs the email contains, and per-tool switches control how much it can do. The job catalog is a reference for the routing list and tool switches and sits outside the router prompt.
+- **Routing.** A `needs_person` item score of at least 0.5 sends the email to a person. On the agent route, scores from 0.3 up to 0.5 flag the email for review. The catch-all leans toward a person.
+- **Agent tools.** The Reply Agent works out which jobs the email contains. Each tool has a switch that controls what it can do. The job catalog informs both sets of controls and lives outside the router prompt.
+
+The approved `needs_person` list covers 41 jobs across 10 items. I estimate that about 12% of emails that need action go to a rep. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
 
 ### A routing decision from a historical replay
 
@@ -77,15 +80,13 @@ I also set up a path to flag similar complaints for our product and development 
 
 ### Hand off the work
 
-The router is the Reply Agent’s only trigger. The agent handles requests that need an answer, calls task tools as needed, and writes one Front draft plus an internal note. It starts in shadow, where a person reviews every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
+The Reply Agent is built and switched off. When enabled, it will start only from the router, call task tools as needed, and prepare one reply draft and an internal note. I’ll start in shadow and have a person review every draft. Each agent has its own Front AI identity with permission to create drafts and comments only.
 
 Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
 The workflows enforce the switches and verify Front webhook signatures. Reps will see Auto Label, Auto Draft, Auto Follow-Up, Auto Quote, and eventually Auto Design. Engineering keeps the internal names.
 
 ### Reply Agent tools
-
-**Production status.** All agent switches are off.
 
 - **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I could test ranking that favors recent replies, better outcomes, or replies from specific reps. I keep the tool only when it improves draft scores on the agent’s eval set.
 - **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
@@ -105,7 +106,8 @@ I’ve paused per-job autonomy decisions until the Reply Agent runs in shadow. I
 
 ## Decisions and lessons
 
-- **Move from intents to jobs.** Intent tuning stalled on the relabeled 119-email set. Most misses had several reasonable labels, and the primary intent had no effect on the handoff. The router prompt asked about 14 intents and 12 additional “also” questions, so wording changes shifted unrelated scores. “Other” was unavailable as a secondary intent, which sent some emails with a second ask that needed a person to the agent. Clustering inbound email alone grouped messages by topic and tone. The rep’s reply helped reveal the work.
+- **Move from intents to jobs.** Most misses on the 119-email review had several reasonable labels, and the primary label never changed the handoff. With 14 intents and 12 follow-up questions in the prompt, a wording change could shift unrelated scores. The router also couldn’t assign “Other” as a secondary intent, so it sometimes sent an email to the agent even when a second request needed a person.
+- **Study the reply as well as the request.** Inbound email clusters reflected topic and tone. Reading the rep’s reply showed me what work the request led to.
 - **One agent loop for this inbox.** I chose one Reply Agent with tool calls after considering specialized sub-agents. One loop keeps the thread in context across tool calls. The router decides whether work needs a person, so it no longer needs fine-grained labels. The agent can work out related asks from the thread. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
 - **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models instead of an LLM. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
 - **Start evaluating early.** I start with a review small enough to run, write down what it can tell me, and refine the method as I learn.
@@ -114,19 +116,26 @@ I’ve paused per-job autonomy decisions until the Reply Agent runs in shadow. I
 
 ## Progress and evidence
 
-These results are directional. I labeled the December 1 intent set and the November tagging evaluations. A separate LLM judge labeled the December 4 holdout using the email and the rep’s actual reply. I reviewed every routing disagreement. I haven’t measured end-to-end job completion or time savings.
+An LLM judge scored the December 4 holdout using both the inbound email and the rep’s actual reply. I reviewed every routing disagreement and found 0 to 1 v2 misses under the approved list. The holdout parsed 97 of 100 emails, and only four emails in the random slice needed a person, so most of the recall evidence came from targeted slices. I treat the comparison as directional. [December 4 evaluation methods and caveats](evaluations/router-v2-jobs-2026-12-04.md)
+
+| December 4 holdout | v1.9.1 | v2 |
+| --- | ---: | ---: |
+| Caught among 28 emails the judge said needed a person | 20 | 22 |
+| Sent to a person unnecessarily | 24 | 3 |
+| Missed emails that needed action, in the 50-email random slice | 5 | 3 |
+
+In the full fresh pool, v2 sent 15% of random emails that needed action to a person, compared with my catalog estimate of about 12%. In a separate 42-email tagging check, v2.2 caught all 12 emails that needed action and sent 2 of 15 can-wait emails for handling, as v2.0 did. The larger unlabeled set was not retested. I haven’t measured end-to-end job completion or time savings.
+
+### Earlier v1 evaluations
+
+I labeled the December 1 intent set and the November tagging evaluations. [v1 evaluation notes](evaluations/source-notes.md)
 
 | Evaluation | Result | Context |
 | --- | --- | --- |
-| v2 routing holdout, December 4 | v2 caught 22 of 28 emails the judge said needed a person, versus 20 for v1.9.1. v2 sent 3 emails to a person unnecessarily, versus 24 for v1.9.1. | 97 of 100 fresh emails parsed. Only four person-needed emails came from the random slice, so the targeted slices supplied most of the recall evidence. My review found 0 to 1 v2 misses under the approved list. |
-| v2 action detection, December 4 | In the random 50, v2 routed 3 emails that needed action to no action, versus 5 for v1.9.1. | In the full fresh pool, v2 sent 15% of random emails needing action to a person. The catalog estimate was about 12%. |
-| v2.2 targeted tagging check, December 4 | v2.2 dropped 0 of 12 emails that needed action and over-routed 2 of 15 can-wait emails, as v2.0 did. | 42 targeted emails. The larger unlabeled set was not retested. |
 | v1 tagging gate, November 6 | 1 of 121 tagged emails needed action (0.8%). | Passed under the original review rules. |
 | v1 tagging follow-up, November 10 | 0 of 114 tagged emails needed action, and all 19 regression cases routed correctly. | Supported activating v1.9. Both sets informed tuning, and the original sample was relabeled. |
 | v1 intent review, as of December 1 | v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. | Both exceeded the 5% bar on the relabeled 119-email set. v1.10 and v1.11 performed worse overall and stayed off. |
 | v1 person-versus-agent replay | 25 of 96 emails previously routed to an agent moved to a person. | The v1 rule sent emails to a person if an identified primary or secondary item required human handling. The replay used the labeled set. |
-
-[December 4 evaluation methods and caveats](evaluations/router-v2-jobs-2026-12-04.md) · [v1 evaluation notes](evaluations/source-notes.md)
 
 The stored email and decision records could support future conversation traces that show what the router saw, what it decided, and how the work was handed off.
 
