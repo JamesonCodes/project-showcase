@@ -88,7 +88,7 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ### Reply Agent tools
 
-- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I could test ranking that favors recent replies, better outcomes, or replies from specific reps. I keep the tool only when it improves draft scores on the agent’s eval set.
+- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I plan to test ranking that favors recent replies, replies associated with better outcomes, or replies from specific reps, along with other ways to improve ranking and retrieval. I’ll keep the tool only if it improves draft scores on the agent’s eval set.
 - **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
 
 ## Jobs and earned autonomy
