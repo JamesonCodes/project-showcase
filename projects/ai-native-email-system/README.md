@@ -21,10 +21,6 @@ One email can contain several jobs. A request for updated artwork and pricing ca
 - **Personal responsibilities.** I’ve taken the project from the initial idea through architecture, technology selection, and implementation. I organized the system around jobs, built the shared context and routing pipeline, and discovered jobs from inbound emails and rep replies using LLM extraction, embedding clustering, and my own review.
 - **AI assistance.** I used Claude to speed up implementation and review logged decisions for missing categories and mistakes in deciding which emails needed action.
 
-## What I mean by AI-native
-
-AI assesses each inbound email, a core step in deciding who should handle it. When enabled, the Reply Agent will identify the jobs in emails assigned to it. I use earned autonomy to decide how much of each job the system can do on its own.
-
 ## How it works
 
 1. **Capture.** The pipeline saves Front messages with their thread and customer context.
