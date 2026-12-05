@@ -12,7 +12,7 @@ I’m building a system that routes Sock Club’s sales email. The router decide
 
 Sales and Sales Support teammates work from Front conversations, but the work inside a message often requires information or actions elsewhere. They need to understand the request, gather context, decide who should handle it, and follow through.
 
-One email can contain several jobs. A request for updated artwork and pricing calls for a design revision and a quote.
+Emails are just containers for jobs. One email can contain several jobs. A request for updated artwork and pricing calls for a design revision and a quote.
 
 *This direction also builds on findings from my [Sales Capacity Planner](../sales-capacity-planner/README.md): email jobs accounted for the largest share of estimated capacity demand. Offloading some of that work could free team capacity, improve the economics of serving accounts, and create more room for growth activity. These outcomes have not yet been measured.*
 
