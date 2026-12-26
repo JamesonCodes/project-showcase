@@ -20,7 +20,7 @@ Now a rep can @mention the agent in the conversation and say “Quote this.” I
 
 ## My contribution
 
-I designed and built the workflow, integrations, and decision logic. I started by analyzing six months of real quotes and grouping them by how the team built them. A small set of patterns accounted for most of the work, so I built for those patterns and left unusual quotes with reps. The analysis also gave me defaults that matched existing practice, such as rounding up to the minimum.
+I designed and built the workflow, integrations, and decision logic. I started by analyzing six months of real quotes and grouping them by how the team built them. A small set of patterns accounted for about 80–90% of the quote configurations I analyzed, so I built for those patterns and left unusual quotes with reps. The analysis also gave me defaults that matched existing practice, such as rounding up to the minimum.
 
 I built a 24-case evaluation from real first requests and used what the team actually quoted as the answer key. I ran the evaluation, fixed the misses, and ran it again. During the pilot, I compared each sampled quote with what the rep ended up with and added pilot bugs to the regression set.
 
