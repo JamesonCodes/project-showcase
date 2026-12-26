@@ -15,7 +15,8 @@ The Sales Inbox Router reads each new inbound message and up to three preceding 
 The router records one decision per inbound email. In production, it logs the person-or-agent recommendation and applies the advisory “Can wait” tag. The tag is its only action in Front. Shadow runs only log recommendations.
 
 - **Routing.** A `needs_person` item score of at least 0.5 puts the email on the person route in the log. If the email is on the agent route, a score of at least 0.3 and below 0.5 flags it for review. The catch-all leans toward a person.
-- **Agent tools.** Once enabled, the Reply Agent would work out which jobs the email contains. Each tool has a switch that controls what it can do. I keep the job catalog outside the router prompt and use it to guide both routing rules and tool controls.
+
+I keep the job catalog outside the router prompt and use it to guide both routing rules and tool controls.
 
 The approved `needs_person` list groups 41 jobs into 10 checks. I flagged work I still want a person to handle. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
 
@@ -31,7 +32,7 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ## Reply Agent tools
 
-- **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. I said I’d keep it in drafting only if it improved draft scores. The offline test found no measurable benefit, so I switched it off in drafting and kept it available for checking what reps tell customers. [Retrieval test and limitations](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies)
+- **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. It’s switched off for drafting. [Retrieval test and limitations](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies)
 - **Build Quote.** Reps use the [Quote Agent](../../quote-agent/README.md) live to create priced Portal+ quotes from a Front @mention. The Reply Agent’s Build Quote tool call is switched off.
 
 [Architecture diagrams](../diagrams/README.md) · [Back to the case study](../README.md)
