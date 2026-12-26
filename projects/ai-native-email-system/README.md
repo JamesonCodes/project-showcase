@@ -2,7 +2,7 @@
 
 I’m building a system to help Sock Club’s sales team manage incoming email and get the work behind each message done.
 
-![A customer asks for updated artwork and a quote for 200 pairs. The Reply Agent looks up project details in Portal+ via MCP, submits a design brief, and calls Quote Agent. A rep sends the draft unchanged, including a price break at 250 pairs. The customer orders 250. The ledger compares similar quotes with and without a price break to guide the next recommendation.](diagrams/sales-email-quote-loop-v2.gif)
+![A customer asks for updated artwork and a quote for 200 pairs. The Reply Agent looks up project details in Portal+ via MCP, submits a design brief, and calls Quote Agent. A rep sends the draft unchanged, including a price break at 250 pairs. The customer orders 250. The ledger compares similar quotes with and without a price break to guide the next recommendation.](diagrams/sales-email-quote-loop-v3.gif)
 
 *Synthetic example of the system I’m building toward. Routing and rep-triggered quotes are live. I’ve tested the Reply Agent offline and left it switched off. The learning loop is still a proposal.*
 

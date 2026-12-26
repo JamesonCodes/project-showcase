@@ -6,7 +6,7 @@ import sys
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_name("sales-email-quote-loop-v2.gif")
+OUT = Path(__file__).with_name("sales-email-quote-loop-v3.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
@@ -17,7 +17,7 @@ SCENES = [
     (11, "One agent, the right tools", "The Reply Agent identifies each job and calls the tools it needs."),
     (8, "The rep reviews the quote", "The draft shows how ordering more could lower the price per pair."),
     (9, "What happened next?", "The customer replies, “Let’s go with 250 pairs.”"),
-    (10, "The next similar quote", "The ledger compares this quote with similar quotes at the same stage."),
+    (10, "The next similar quote", "Which approach worked better on similar deals?"),
 ]
 
 
@@ -102,9 +102,9 @@ def inbox(t):
 def tools(t):
     card(210, 264, 300, "Reply Agent", "Reads the thread")
     for j, (tool, action, result) in enumerate([
-        ("Portal+ via MCP", "Look up project details", "Project details found"),
-        ("Design request", "Submit revision brief", "Brief submitted"),
-        ("Quote Agent", "Prepare pricing", "Quote ready"),
+        ("Portal+", "Find project", "Project found"),
+        ("Design Request", "Update artwork", "Request sent"),
+        ("Quote Agent", "Prepare quote", "Quote ready"),
     ]):
         y = 264+86*(j-1)
         p = t-.45-3*j
@@ -136,21 +136,21 @@ def scene(i, t):
         sent = t >= 5.2
         card(897, 262, 254, "Sales rep", "Sent as written" if sent else "Review and edit", sent)
     elif i == 4:
-        for j, (event, signal, detail) in enumerate([
-            ("Rep sent the draft as written", "Improve future drafts", "Save as an example for review"),
-            ("Customer ordered 250 pairs", "Sales work ledger", "Record the price break and order"),
+        for j, (event, action) in enumerate([
+            ("Rep accepted the draft", "Improve future replies"),
+            ("Customer ordered 250 pairs", "Evaluate the play"),
         ]):
             y = 201+123*j
             text(54, y, event, 26, anchor="lm")
             handoff(450, y, 565, (t-.85-3.1*j)/1.4)
-            card(803, y, 448, signal, detail, t >= 2.25+3.1*j)
+            panel(803, y, 448, 86)
+            text(803, y, action, 26, CORAL if t >= 2.25+3.1*j else WHITE, True)
     else:
-        card(250, 219, 392, "Similar quotes", "Price break shown or omitted")
-        handoff(463, 219, 532, (t-1.2)/1.3)
-        card(788, 219, 478, "Compare outcomes", "Which group had a higher order rate?")
+        text(540, 197, "Quotes with a price break vs. quotes without one", 25, SOFT)
         if t >= 3.4:
-            text(540, 314, "If quotes showing the price break had a higher order rate…", 25, SOFT)
-            text(540, 354, "Suggest the rep show the next price break.", 28, CORAL, True)
+            panel(540, 301, 650, 120)
+            text(540, 277, "Suggested next action", 22, SOFT)
+            text(540, 319, "Show the next price break.", 32, CORAL, True)
 
 
 STAGES = ("Receive", "Decide", "Act", "Review", "Learn", "Recommend")
