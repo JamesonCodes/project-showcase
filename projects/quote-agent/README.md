@@ -6,7 +6,7 @@ I built Quote Agent to turn a sales rep's @mention in Front into a priced quote 
 
 | Field | Value |
 | --- | --- |
-| Documentation status | Documentation draft |
+| Documentation status | Published |
 | Project status | Live in production |
 | My role | Designed and built Quote Agent in n8n and developed its evaluations |
 | Rollout | I built the Portal+ write version on December 8, 2026. The pilot opened December 11. I opened it to all of sales on December 21. |
