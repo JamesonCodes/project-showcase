@@ -8,7 +8,7 @@ I built a tool that counts account work and estimates the time it takes, helping
 
 | Field | Value |
 | --- | --- |
-| Documentation status | Documentation draft |
+| Documentation status | Published |
 | Project status | In use internally, with a live report and daily email classification; methods are still being refined |
 | My role | Sales Operations; built the work counts, email classification, and reporting |
 | Tools | SQL, Snowflake, Supabase, HubSpot, Front, Dialpad, n8n, Claude, Claude Artifacts, Python, Google Sheets |
@@ -98,7 +98,7 @@ The comparison used **156 messages from a single rater**. Messages were reviewed
 - **Coverage is incomplete:** Email misses internal work, and matching calls by phone number can miss activity.
 - **Account changes affect history:** Past work can appear under the current account owner.
 
-Business impact and decisions made using the tool have not been documented for this case study.
+This case study does not document leadership decisions informed by the tool or measured business impact.
 
 ## Decisions and lessons
 
