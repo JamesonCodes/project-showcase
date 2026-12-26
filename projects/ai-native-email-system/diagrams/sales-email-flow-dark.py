@@ -6,7 +6,7 @@ import sys
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_name("sales-email-quote-loop.gif")
+OUT = Path(__file__).with_name("sales-email-quote-loop-a246ac4.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
