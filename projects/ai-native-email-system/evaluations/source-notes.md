@@ -57,7 +57,7 @@ The messages were held out of v1.1 and v1.2 tuning. One conversation overlapped 
 | Initial v1.2 review | 36 | 3 | 11 | 7.7% (3 of 39) |
 | v1.2 after teammate input on five uncertain cases | 39 | 5 | 6 | **11.4% (5 of 44)** |
 
-Three of the five wrong decisions confused date, shipping, status, or sample requests. Two went to an agent route. The [dropped product complaint](../README.md#a-routing-decision-from-a-historical-replay) remained uncertain and falls outside the error rate.
+Three of the five wrong decisions confused date, shipping, status, or sample requests. Two went to an agent route. The [dropped product complaint](router-historical-replay.md) remained uncertain and falls outside the error rate.
 
 | Version | What the replay showed |
 | --- | --- |
@@ -82,7 +82,7 @@ I accepted four weak spots in v1:
 - A plain reply versus a follow-up that needs work
 - A new project versus a design revision
 
-For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. The Reply Agent starts in shadow with human review of every draft and no customer sending.
+For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. At the time, I planned for a person to review every shadow draft. The [December 23 evaluation](reply-agent-2026-12-23.md) covers the subsequent offline tests, and the [system architecture](../system/architecture.md#hand-off-the-work) describes the current shadow review plan.
 
 The tagging regression set grew from 19 to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. In v1, I reran the tagging gate when the prompt changed.
 
