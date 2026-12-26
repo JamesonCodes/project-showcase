@@ -8,8 +8,6 @@ My Sales Capacity Planner showed that email jobs accounted for the largest share
 
 Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people.
 
-I used what customers asked for and what reps did in response to build a catalog of 195 jobs. That gave me a way to decide which jobs need a person, which ones the system could help with, and which tools to build first. The router handles the initial decision about whether an email needs action or a person. The Reply Agent is designed to work out the individual jobs and prepare a draft for a rep to review.
-
 | Field | Value |
 | --- | --- |
 | Documentation status | Documentation draft |
@@ -17,25 +15,33 @@ I used what customers asked for and what reps did in response to build a catalog
 
 ## My contribution
 
-I led the architecture, technology selection, and implementation. I built the routing pipeline and used inbound emails, rep replies, and warehouse records to identify jobs. I used Claude to help implement the system, review routing decisions, and run draft evaluations. I set the evaluation criteria, checked a sample of the judge’s calls, and made rollout decisions. [Job discovery and rollout criteria](system/job-catalog.md)
+I led the architecture, technology selection, and implementation. I built the shared context and routing pipeline and reviewed the job catalog. I used Claude to help implement the system, review routing decisions, and run draft evaluations. I set the evaluation criteria, checked a sample of the judge’s calls, and made rollout decisions. [Job discovery and rollout criteria](system/job-catalog.md)
 
-## Progress and evidence
+## From email topics to sales jobs
 
-| What I measured | What I found |
-| --- | --- |
-| December 4 routing holdout | Unnecessary person routes fell from 24 with v1.9.1 to 3 with v2. The targeted sample and judge labels make this comparison directional. [Holdout results](evaluations/router-v2-jobs-2026-12-04.md) |
-| December 4 to 26 production routing | The router logged the person route for 19.8% of emails that needed action, above the 15% fresh-pool share and my estimate of about 12%. Live decisions have yet to be labeled for accuracy. [Production routing log summary](evaluations/router-production-2026-12-26.md) |
-| December 23 offline drafting | Simple replies passed 87% of the time in the 142-email approved-answers test. Replies needing a company fact passed about a third of the time. Past-reply search and the larger set of approved answers showed no measurable lift. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md) |
+I started by grouping incoming emails. The groups helped me see what customers talked about, but the replies showed what reps actually had to do. I paired inbound messages with rep replies and checked warehouse records for actions that might never appear in the thread. That work became a catalog of 195 jobs. I used it to flag work that needs a person and decide which tools to build first. [How I built the job catalog](system/job-catalog.md)
+
+I originally designed the router to choose among specialized agents. Once I moved to one Reply Agent, the router could focus on two questions. Does this email need action? Does it need a person? The Reply Agent is designed to identify the individual jobs and prepare a draft for a rep to review.
 
 ## How it works
 
-**Synthetic example.** A customer emails a rep in Front to ask for a rush order and a quote.
+Front captures the message, and the pipeline adds thread and customer context. The router checks whether someone needs to act, whether the customer reported a problem, and whether the work needs a person. Today, its only action in Front is applying an advisory “Can wait” tag. Person-or-agent decisions go into a log. Reps can already start a quote with an @mention in Front, then review the priced quote in Portal+ and send it themselves. [System architecture](system/architecture.md) · [Quote Agent case study](../quote-agent/README.md)
 
-1. A Front webhook captures the message. The pipeline adds thread and customer context from Front and HubSpot and stores it in Supabase.
-2. The router checks whether the email needs action, reports a problem, is urgent, or needs a person. The rush rule sends this example to the person route. Today that route is a log entry, so the rep works the conversation in Front.
-3. The rep can @mention the Quote Agent to create a priced quote in Portal+, then review it and send the PDF. For jobs that qualify for future live drafting, the Reply Agent would prepare a response for a rep to review and send. [Quote Agent case study](../quote-agent/README.md)
+**Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. The rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router-historical-replay.md)
 
-[Read the system architecture](system/architecture.md) · [See a sanitized routing replay](evaluations/router-historical-replay.md)
+## Progress and evidence
+
+### The draft tests changed where I’d start
+
+I expected to start shadow testing with drafts informed by past rep replies. I tested historical emails first. I used the rep’s reply to understand the job and asked the judge whether the draft did it with light edits or none and no unsupported claims. About a third of the first drafts passed. Past-reply search made no measurable difference, so I switched it off for drafting.
+
+A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. Adding more facts and testing a larger set of approved answers produced no measurable lift. The split that changed my plan came from the 142-email December 23 test. Simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
+
+### What changed in routing
+
+In the December 4 holdout, unnecessary person routes fell from **24 to 3** between v1.9.1 and v2. The holdout used targeted samples and judge labels, so I treat the comparison as directional. [December 4 routing evaluation](evaluations/router-v2-jobs-2026-12-04.md)
+
+From December 4 to 26, the router logged the person route for **19.8%** of emails that needed action, above the **15%** fresh-pool share and my catalog estimate of about **12%**. Rush checks fired on 44.5% of emails on the person route. I started by sending all rush requests to a person, so that’s the first rule I’ll revisit. The production figures measure routing share. Live decisions still need accuracy labels. [Production routing results](evaluations/router-production-2026-12-26.md)
 
 ## Next steps
 
