@@ -29,7 +29,7 @@ Moving to a single agent loop simplified the overall system design. I removed th
 
 ## How it works
 
-When an email arrives in Front, the pipeline adds thread and customer context. The router uses AI to check whether the email needs action, reports a problem, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its person-or-agent recommendation. [System architecture](system/architecture.md)
+When an email arrives in Front, the pipeline adds thread and customer context. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its person-or-agent recommendation. [System architecture](system/architecture.md)
 
 The artwork-and-pricing example shows where assistance can start. For the pricing request, a rep can already @mention Quote Agent in Front, review the priced quote in Portal+, and send it. The rep still decides how to handle the artwork request. [Quote Agent case study](../quote-agent/README.md)
 
