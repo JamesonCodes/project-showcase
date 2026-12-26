@@ -18,6 +18,8 @@ The hardest part is linking an email to the right deal when an account has sever
 
 A play is a way to handle a job. For a quote, one play might be offering an upsell at the next price break. I’d compare how often and how quickly the next qualifying event followed when that play was used and when it wasn’t, starting with similar deals at the same stage.
 
+A rep’s edit can show where a draft needed work. Even a draft that goes out unchanged can be followed by a stalled conversation. I’d use edits as feedback on the draft and score the play on whether the next event happened.
+
 The system could use that history to suggest the next best action for an open deal, either to a rep or to a future follow-up agent. The ledger would record which play was used and what happened next, so later recommendations could draw on that outcome too. People would review proposed plays and test changes before rolling them out.
 
 ## What else I’d use it for
