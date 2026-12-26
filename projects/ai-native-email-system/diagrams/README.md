@@ -1,6 +1,12 @@
 # Diagrams
 
-- [v2 architecture with job-based routing](ai-native-sales-email-system-v2.png). The v2 diagram shows the design as of December 5, 2026. Quoting by @mention is now live, Find Similar Replies is off in drafting, the Reply Agent has been tested offline, and the catalog has 195 jobs.
-- [Earlier proposal for multi-agent orchestration](multi-agent-architecture-proposal.png)
+## Designs
 
-[Back to case study](../README.md)
+- [v2 architecture, December 5, 2026](ai-native-sales-email-system-v2.png) shows the job-based router and single Reply Agent design at that point in development.
+- [Earlier multi-agent proposal](multi-agent-architecture-proposal.png) shows the original plan for the router to choose among specialized agents. I moved from that proposal to a single Reply Agent loop.
+
+## What’s live as of December 26, 2026
+
+The live router applies the advisory “Can wait” tag in Front and logs who it recommends should handle each email. Reps can trigger quoting with an @mention. The Reply Agent was tested offline and is switched off. Find Similar Replies is off for drafting, and the job catalog now has 195 jobs. [Current system architecture](../system/architecture.md)
+
+[Back to the case study](../README.md)
