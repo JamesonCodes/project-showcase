@@ -10,7 +10,11 @@ The job catalog would give each record a stable job ID. I’d use Front events t
 
 ## How I’d score what happened after a play
 
-For each play, I’d record where the conversation or deal stood when the work happened. Then I’d look for the next event that shows progress in Front or Portal+, such as a quote sent, a proof approved, or an order placed. I’d use historical data to set a time window for each stage and mark the work as stalled if no qualifying event follows within that window. Deals can skip steps. An order could count even if there was no new mockup in between.
+For each play, I’d record where the conversation or deal stood when the work happened. Then I’d look for the next event that shows progress in Front or Portal+, such as a quote sent, a proof approved, or an order placed. Deals can skip steps. An order could count even if there was no new mockup in between.
+
+I’d start with one default time window, then use historical data to set a window for each stage. I’d look at deals that progressed and set the window at the time by which about 80% of those deals reached a later event. If no qualifying event happens within the window, I’d mark the work as stalled.
+
+I’d score each play on whether and how quickly the next event happened, and record any errors or remakes. A fast next step can still leave someone with work to redo.
 
 The hardest part is linking an email to the right deal when an account has several open. I’d keep the work record grounded in what was known at the time and link later events separately. The ledger would store job and event references and leave email bodies, prompts, and evaluation labels in their source systems.
 
@@ -18,9 +22,19 @@ The hardest part is linking an email to the right deal when an account has sever
 
 A play is a way to handle a job. For a quote, one play might be offering an upsell at the next price break. I’d compare how often and how quickly the next qualifying event followed when that play was used and when it wasn’t, starting with similar deals at the same stage.
 
-A rep’s edit can show where a draft needed work. Even a draft that goes out unchanged can be followed by a stalled conversation. I’d use edits as feedback on the draft and score the play on whether the next event happened.
+I’d look at the work with the best outcomes for each job, whether a rep or an agent handled it. The system would use those examples to propose plays for people to review and approve. The comparison is between ways of doing the work. I’d use it to improve the play catalog across reps.
 
-The system could use that history to suggest the next best action for an open deal, either to a rep or to a future follow-up agent. The ledger would record which play was used and what happened next, so later recommendations could draw on that outcome too. People would review proposed plays and test changes before rolling them out.
+A rep’s edit can show where a draft needed work. Even a draft that goes out unchanged can be followed by a stalled conversation. I’d use edits as feedback on the draft. The play’s score would come from what happened in the conversation or deal.
+
+The system could use that history to suggest the next best action for an open deal, either to a rep or to a future follow-up agent. The ledger would record which play was used and what happened next, so later recommendations could draw on that outcome too.
+
+## Feed the results back into the system
+
+- **Agent quality.** Use the strongest examples for each job to revise prompts and add evaluation cases.
+- **Routing.** Compare the router’s recommendation with what actually happened. Turn disagreements into regression tests and use them to check changes to routing rules.
+- **Play defaults.** Use patterns in later outcomes to propose changes, such as which price break to use for an upsell.
+
+I’d use those findings as context for future runs. People would decide which changes to make. Each change would have to pass its evaluation before reaching reps, and every job would have an off switch.
 
 ## What else I’d use it for
 
