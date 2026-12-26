@@ -6,7 +6,7 @@ I’m building a system that routes Sock Club’s sales email in Front and helps
 
 Sock Club is a high-volume, transactional business. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether helping with repeatable inbox work could reduce the effort it takes to serve accounts and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
-Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people. How Sock Club sells shaped where I drew those boundaries.
+I think of emails as containers for jobs. When a customer asks for updated artwork and pricing, the rep has two jobs to get done. They need to revise the design and prepare a quote. The conversation happens in Front, and getting the work done can mean gathering context, using another system, or handing a job to someone else. That’s why I organized the system around the jobs inside each message.
 
 | Field | Value |
 | --- | --- |
