@@ -39,7 +39,7 @@ https://github.com/user-attachments/assets/4d28d966-4273-4b6c-a8b0-b3ec54a9a139
 flowchart TD
   A[Rep @mentions agent in Front] --> B[Verify signature, load comment and emails]
   B --> C{Duplicate?}
-  C -- yes --> R[Post comment in Front]
+  C -- yes --> R[Post comment in Front without creating a quote]
   C -- no --> D[Planner agent, read-only tools]
   D --> E{Enough information?}
   E -- no, ask --> R
@@ -47,8 +47,8 @@ flowchart TD
   F -- no, nothing written --> R
   F -- yes --> G[Fixed MCP write chain]
   G --> H[Portal+ creates and prices the quote]
-  H --> R
-  R --> S[Rep reviews and sends]
+  H --> Q[Post quote link in Front]
+  Q --> S[Rep reviews and sends]
 ```
 
 | Component | What it does |
@@ -68,7 +68,9 @@ The comment ID serves as the idempotency key, and the workflow also checks for t
 | --- | ---: |
 | Hands-on rep time per manual quote | About 4 minutes |
 | Agent runtime per quote | About 40 seconds |
-| Agent cost per quote | About $0.22 |
+| OpenRouter cost per quote run | About $0.22 |
+
+I estimated the average OpenRouter cost by dividing the total logged cost by the number of quote runs.
 
 **Queue time.** Measurement is pending for both the manual and agent workflows.
 
