@@ -15,15 +15,15 @@ I built a tool that counts account work and estimates the time it takes, helping
 
 ## Problem and solution
 
-**The gap:** Revenue was visible; the effort behind each account was not. Work was spread across email, CRM, order systems, and calls. Emails did not record the type of work or how long it took.
+**The gap.** Sales leaders could see revenue by account. Estimating the effort behind it meant piecing together work across email, CRM, order systems, and calls. Email records alone didn’t show what kind of work a message required or how long it took.
 
-**What I built:** An interactive Claude Artifact that brings together work counts, labelled email, and task times from time studies. Leaders can explore:
+**What I built.** An interactive Claude Artifact brings together work counts, labelled email, and task-time estimates. Leaders can explore three views.
 
 - Estimated capacity by person.
 - Estimated effort by account alongside revenue.
 - Workload by activity type, with notes on the data and methods.
 
-**Decisions it supports:** Who owns each account, how much support it needs, how service is delivered, when to hire, how roles are defined, and where to automate.
+The report helps leaders discuss account ownership, support needs, service, hiring, roles, and where automation might help.
 
 Different roles have different support arrangements. The page discourages ranking people across teams and flags missing email data instead of guessing.
 
@@ -70,7 +70,7 @@ flowchart TD
 
 ### Estimating effort
 
-The classifier reads the email and earlier messages in its thread, then returns a task label and a short explanation. Each task belongs to a predefined category. Task-time estimates vary by team, and account views show estimated effort alongside revenue.
+The classifier reads the email and earlier messages in its thread, then returns a task label and a short explanation. Each task belongs to a predefined category. I use team-specific task-time estimates.
 
 | Activity | How time is estimated |
 | --- | --- |
@@ -90,7 +90,7 @@ The classifier reads the email and earlier messages in its thread, then returns 
 
 The comparison used **156 messages from a single rater**. Messages were reviewed directly; the test did not run through the full automated process.
 
-[Read the evaluation results, methods, and limitations →](evaluations/README.md)
+[Read the detailed evaluations](evaluations/README.md)
 
 ### How to interpret capacity
 
@@ -102,7 +102,7 @@ Business impact and decisions made using the tool have not been documented for t
 
 ## Decisions and lessons
 
-- **Use workload estimates to decide where to start.** The planner helped me see how much of the team’s work came through email. That led me to start with the inbox. I used rep replies and warehouse records to identify the jobs inside each message. The router now checks whether an email needs action and whether it needs a person. [AI-Native Sales Email System](../ai-native-email-system/README.md)
+- **Use workload estimates to decide where to start.** The planner helped me see how much of the team’s work came through email. That led me to start with the inbox when I built the routing workflow. [AI-Native Sales Email System](../ai-native-email-system/README.md)
 - **Build on earlier learning:** Working on [Sock Scout](../sock-scout/README.md) introduced me to vector search. That experience led me to explore email embeddings (numerical representations of text), clustering similar emails, and checking how clearly categories differ.
 - **Count work for the person who did it:** The record creator or account owner may not have done the work. Assignment rules need to reflect how each source system records activity.
 - **Classify individual messages:** A conversation can contain several kinds of work. Labelling each message captures those differences, but a request and reply should not count as two completed tasks.
