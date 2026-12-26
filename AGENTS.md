@@ -2,6 +2,10 @@
 
 This repository is a plain Markdown library of project case studies for prospective employers and teams considering project work. Keep the root README focused on that audience.
 
+## Writing
+
+Use the `$technical-case-study` skill whenever you write, revise, or review prose in this repository. Load it automatically without waiting for the user to name it. Apply its guidance at the scale of the requested edit. If the skill is unavailable, follow the authoring guidance below and continue.
+
 ## Essential rules
 
 - Never invent project facts, metrics, dates, or achievements. Separate measured results, estimates, and qualitative observations.
