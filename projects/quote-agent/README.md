@@ -31,7 +31,7 @@ I built a 24-case evaluation from real first requests and used what the team act
 
 Earlier prototype. The current version writes to Portal+ instead of generating a PDF.
 
-[Watch the prototype demo](https://github.com/user-attachments/assets/9a11ab80-df5b-4a99-9a3a-b023ef51d2dd)
+https://github.com/user-attachments/assets/4d28d966-4273-4b6c-a8b0-b3ec54a9a139
 
 **Synthetic example.** A rep @mentions the agent with “Quote this, no upsell” after a customer asks about socks. The planner uses the conversation to look up the customer and products. If the quantity is missing, it asks in Front and leaves Portal+ untouched. Once the rep supplies the quantity in a new @mention, the workflow can create the quote with the default header card and post the priced line items. The rep opens the quote, checks it, and downloads the PDF to send.
 
