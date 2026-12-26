@@ -4,7 +4,7 @@ I’m building a system that routes Sock Club’s sales email in Front and helps
 
 ## Why I built it
 
-My Sales Capacity Planner showed that email jobs accounted for the largest share of estimated team capacity demand. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts. I haven’t measured time savings or the effect on account growth yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
+My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts. I haven’t measured time savings or the effect on account growth yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
 Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people.
 
@@ -33,15 +33,19 @@ Front captures the message, and the pipeline adds thread and customer context. T
 
 ### The draft tests changed where I’d start
 
-I expected to start shadow testing with drafts informed by past rep replies. I tested historical emails first. I used the rep’s reply to understand the job and asked the judge whether the draft did it with light edits or none and no unsupported claims. About a third of the first drafts passed. Past-reply search made no measurable difference, so I switched it off for drafting.
+I expected to start in shadow, generating and scoring drafts alongside reps’ normal work without sending those drafts to customers. I planned to use past rep replies to guide drafting, so I tested that approach on historical emails first. I used the rep’s reply to understand the job and asked the judge whether the draft did it with light edits or none and no unsupported claims. About a third of the first drafts passed. Past-reply search made no measurable difference, so I switched it off for drafting.
 
-A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. Adding more facts and testing a larger set of approved answers produced no measurable lift. The split that changed my plan came from the 142-email December 23 test. Simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
+A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. Adding more facts and testing a larger set of approved answers produced no measurable lift.
+
+The split that changed my plan came from the 142-email December 23 test. Simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
 
 ### What changed in routing
 
-In the December 4 holdout, unnecessary person routes fell from **24 to 3** between v1.9.1 and v2. The holdout used targeted samples and judge labels, so I treat the comparison as directional. [December 4 routing evaluation](evaluations/router-v2-jobs-2026-12-04.md)
+In the December 4 holdout, the number of emails routed to a rep unnecessarily fell from **24 to 3** between v1.9.1 and v2. The holdout used targeted samples and judge labels, so I treat the comparison as directional. [December 4 routing evaluation](evaluations/router-v2-jobs-2026-12-04.md)
 
-From December 4 to 26, the router logged the person route for **19.8%** of emails that needed action, above the **15%** fresh-pool share and my catalog estimate of about **12%**. Rush checks fired on 44.5% of emails on the person route. I started by sending all rush requests to a person, so that’s the first rule I’ll revisit. The production figures measure routing share. Live decisions still need accuracy labels. [Production routing results](evaluations/router-production-2026-12-26.md)
+From December 4 to 26, the router logged the person route for **19.8%** of emails that needed action, above the **15%** in the December 4 test and my catalog estimate of about **12%**.
+
+Rush checks fired on 44.5% of emails on the person route. I started by sending all rush requests to a person, so that’s the first rule I’ll revisit. The production figures measure routing share. Live decisions still need accuracy labels. [Production routing results](evaluations/router-production-2026-12-26.md)
 
 ## Next steps
 
