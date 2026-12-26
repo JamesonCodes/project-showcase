@@ -14,7 +14,7 @@ WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
 SCENES = [
     (5, "One email, two jobs", "A customer writes to the sales team in Front."),
     (6, "Who should handle it?", "The router uses a decision model to check who should act."),
-    (8, "One agent, two tools", "The Reply Agent brings both results into one draft."),
+    (8, "One agent, the right tools", "The Reply Agent identifies each job and calls the tools it needs."),
     (8, "The rep reviews the quote", "The draft shows how ordering more could lower the price per pair."),
     (9, "What happened next?", "The customer replies, “Let’s go with 250 pairs.”"),
     (10, "The next similar quote", "The ledger compares this quote with similar quotes at the same stage."),
