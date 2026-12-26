@@ -1,6 +1,6 @@
 # AI-Native Sales Email System
 
-I’m building a system that routes Sock Club’s sales email in Front and helps reps with the work inside each message.
+I’m building a system to help Sock Club’s sales team manage incoming email and get the work behind each message done.
 
 ## Why I built it
 
