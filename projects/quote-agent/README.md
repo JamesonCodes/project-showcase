@@ -14,7 +14,7 @@ I built Quote Agent to turn a sales rep's @mention in Front into a priced quote 
 
 ## Problem and solution
 
-Before Quote Agent, an account manager would read the request in Front and hand it to a sales support rep. Support built the quote in Portal+, downloaded the PDF, attached it to a Front comment with context, and reassigned the conversation. Requests could sit in the support queue behind competing tasks before anyone started the quote.
+Preparing quotes is a frequent job for the sales team. Before Quote Agent, an account manager would read the request in Front and hand it to a sales support rep. Support built the quote in Portal+, downloaded the PDF, attached it to a Front comment with context, and reassigned the conversation. Requests could sit in the support queue behind competing tasks before anyone started the quote.
 
 Now a rep can @mention the agent in the conversation and say “Quote this.” If the request is unclear, the agent asks in Front and waits for the rep to @mention it again before creating anything in Portal+. Once it has enough information, it creates the quote group and posts a short Front comment with the Portal+ link, line items, prices, and up to three things to check. The rep reviews the quote, downloads the PDF from Portal+, and sends it.
 
