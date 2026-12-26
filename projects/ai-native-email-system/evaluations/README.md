@@ -2,13 +2,13 @@
 
 ## Reply Agent
 
-- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) covers draft quality, past-reply search, and the approved-answers test.
+- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) compares simple replies with replies that need company facts and reports what changed when I tested past-reply search and approved answers.
 
 ## Router
 
-- [December 4–26 production routing](router/router-production-2026-12-26.md) shows how often the live router recommended a rep and which rules drove those recommendations.
-- [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares v2 with v1.9.1 and checks the advisory “Can wait” tag.
-- [Logo-color routing replay](router/router-historical-replay.md) follows a customer’s reported design issue through the original decision and the rule change it prompted.
+- [December 4–26 production routing](router/router-production-2026-12-26.md) reports how often the live router recommended a rep and why I’ll revisit the rush rule first.
+- [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares v2 with v1.9.1 on fresh email and separately checks the advisory “Can wait” tag.
+- [Logo-color routing replay](router/router-historical-replay.md) shows how a missed customer complaint led to a routing rule change, then tracks the result when I replayed the same email.
 
 ### Archived tagging and intent tests
 
