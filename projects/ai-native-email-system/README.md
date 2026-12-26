@@ -4,7 +4,9 @@ I’m building a system that routes Sock Club’s sales email in Front and helps
 
 ## Why I built it
 
-My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts. I haven’t measured time savings or the effect on account growth yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
+Sock Club is a high-volume, transactional business. At this stage of growth, I’m focusing on repeatable jobs that come through the sales inbox and deciding which still need a person. Those choices depend on how we sell and serve accounts. In a different sales model, I’d look at what reps do before deciding which work to automate.
+
+My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts and reduce the effort it takes to serve them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
 Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people.
 
