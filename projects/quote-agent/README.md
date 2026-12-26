@@ -25,7 +25,7 @@ I designed and built the workflow, integrations, and decision logic. I started b
 I built a 24-case evaluation from real first requests and used what the team actually quoted as the answer key. I ran the evaluation, fixed the misses, and ran it again. During the pilot, I compared each sampled quote with what the rep ended up with and added pilot bugs to the regression set.
 
 - **Collaborators:** Ryu Watanabe developed the MCP server tools. Joshua Varghese developed the initial skills that informed the agent's system prompt.
-- **AI assistance during development:** I used AI to help brainstorm the initial architecture.
+- **AI assistance during development:** I used AI to brainstorm the initial architecture and speed up implementation.
 
 ## Demo
 
