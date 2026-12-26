@@ -44,10 +44,6 @@ An email can take two paths after routing. A rep can handle it in Front and use 
 
 ## Progress and evidence
 
-### What live routing showed
-
-From December 4 to 26, the router recommended a rep for about one in five emails that needed action. Rush requests flagged many of those emails. I started with a rule that sends every rush request to a person, so that’s the first rule I’ll revisit. The log shows how often the router recommended a rep. I still need to label live decisions to see whether those recommendations were right. [Production routing results](evaluations/router-production-2026-12-26.md)
-
 ### The draft tests changed where I’d start
 
 I thought past rep replies would make the Reply Agent’s drafts better. Before trying it in shadow, I tested that idea on historical emails. The rep’s reply helped me understand what needed doing. A draft passed if it did the job, needed light edits or none, and made no unsupported claims.
