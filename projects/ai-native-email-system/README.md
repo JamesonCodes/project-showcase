@@ -1,6 +1,14 @@
 # AI-Native Sales Email System
 
-I built a system that routes Sock Club’s sales email in Front. A single message can contain several jobs, such as revising artwork and preparing a quote. I used the work reps actually did to build a catalog of 195 jobs, then used it to decide what needs a person and which tools are worth building. Email jobs accounted for the largest share of estimated demand in my [Sales Capacity Planner](../sales-capacity-planner/README.md).
+I’m building a system that routes Sock Club’s sales email in Front and helps reps with the work inside each message.
+
+## Why I built it
+
+My Sales Capacity Planner showed that email jobs accounted for the largest share of estimated team capacity demand. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts. I haven’t measured time savings or the effect on account growth yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
+
+Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people.
+
+I used what customers asked for and what reps did in response to build a catalog of 195 jobs. That gave me a way to decide which jobs need a person, which ones the system could help with, and which tools to build first. The router handles the initial decision about whether an email needs action or a person. The Reply Agent is designed to work out the individual jobs and prepare a draft for a rep to review.
 
 | Field | Value |
 | --- | --- |
