@@ -4,9 +4,9 @@ from math import cos, pi, sin
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_suffix(".gif")
+OUT = Path(__file__).with_name("sales-email-stages.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
@@ -158,6 +158,29 @@ def scene(i, t):
         text(540, 305, "Record the play and what happened next", 22, SOFT)
 
 
+STAGES = ("Receive", "Decide", "Act", "Review", "Learn", "Recommend")
+
+
+def stage_labels(current, t):
+    face = font(24, True)
+    widths = [face.getlength(name)/S for name in STAGES]
+    gap = 52
+    x = (W-sum(widths)-gap*(len(widths)-1))/2
+    muted = ImageColor.getrgb("#a6a4a2")
+    active = ImageColor.getrgb(CORAL)
+    fade = 1 if current == 0 else ease(t/.35)
+    for j, (name, width) in enumerate(zip(STAGES, widths)):
+        weight = fade if j == current else 0
+        if j == (current-1) % len(STAGES):
+            weight = 1-fade
+        color = tuple(round(a+(b-a)*weight) for a, b in zip(muted, active))
+        text(x, 421, name, 24, color, True, "lm")
+        x += width
+        if j < len(STAGES)-1:
+            dot(x+gap/2, 422, 2, TRACK)
+            x += gap
+
+
 def frame(i, t):
     global draw
     _, title, subtitle = SCENES[i]
@@ -167,12 +190,7 @@ def frame(i, t):
     text(54, 111, subtitle, 25, SOFT, anchor="lm")
     text(W-54, 58, "Target architecture", 21, SOFT, anchor="rm")
     scene(i, t)
-    for j in range(len(SCENES)):
-        x = 540+(j-2.5)*27
-        if j == i:
-            panel(x, 423, 26, 10, CORAL, 5)
-        else:
-            dot(x, 423, 5, TRACK)
+    stage_labels(i, t)
     return img.resize((W, H), Image.Resampling.LANCZOS)
 
 

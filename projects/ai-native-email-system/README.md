@@ -2,7 +2,7 @@
 
 I’m building a system to help Sock Club’s sales team manage incoming email and get the work behind each message done.
 
-![A customer asks for artwork and pricing. The router recommends the Reply Agent, which calls a design tool and Quote Agent. A rep reviews one draft. Rep edits inform future drafts, while customer outcomes guide the next suggested play.](diagrams/sales-email-flow-dark.gif)
+![A customer asks for artwork and pricing. The router recommends the Reply Agent, which calls a design tool and Quote Agent. A rep reviews one draft. Rep edits inform future drafts, while customer outcomes guide the next suggested play.](diagrams/sales-email-stages.gif)
 
 *Synthetic example of the system I’m building toward. Routing and rep-triggered quotes are live. I’ve tested the Reply Agent offline and left it switched off. The learning loop is still a proposal.*
 
