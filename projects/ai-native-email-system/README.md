@@ -2,20 +2,20 @@
 
 I’m building a system to help Sock Club’s sales team manage incoming email and get the work behind each message done.
 
-## Why I built it
+## Why I’m building it
 
 A customer emails us for updated artwork and pricing. The rep has to get the design revised and prepare a quote. They’re working from one conversation in Front, but those two jobs can take different tools or different people. I think of emails as containers for jobs.
 
-That matters at Sock Club, where we handle a high volume of transactions. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see if helping with the repeatable jobs could make accounts easier to serve and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
+That matters at Sock Club, where we handle a high volume of transactions. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I want to see whether helping with those repeatable jobs can make accounts easier to serve and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
 | Field | Value |
 | --- | --- |
 | Documentation status | Documentation draft |
-| Project status as of December 26, 2026 | The router is live and applies an advisory “Can wait” tag. It logs person-or-agent decisions. Rep-triggered quoting is live. The Reply Agent was tested offline and is switched off. |
+| Project status as of December 26, 2026 | In active development. The router is live and applies an advisory “Can wait” tag. It logs person-or-agent decisions. Rep-triggered quoting is live. The Reply Agent was tested offline and is switched off. |
 
 ## My contribution
 
-I came up with the idea for this project and took it from the first design through implementation and testing. I designed the architecture, chose the tools, and built the pipeline that gathers email context and routes messages. I also reviewed the job catalog, set the evaluation criteria, and used the results to make rollout decisions.
+I came up with the idea for this project and have led its design, implementation, and testing so far. I designed the architecture, chose the tools, and built the pipeline that gathers email context and routes messages. I also reviewed the job catalog, set the evaluation criteria, and used the results to make rollout decisions.
 
 I used Claude to help with implementation, review routing decisions, and run draft evaluations. I spot-checked the judge’s calls before deciding what to change. [Job discovery and rollout criteria](system/job-catalog.md)
 
