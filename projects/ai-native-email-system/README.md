@@ -17,7 +17,7 @@ I think of emails as containers for jobs. A customer who asks for updated artwor
 
 I led the architecture, technology selection, and implementation. I built the shared context and routing pipeline and reviewed the job catalog. I used Claude to help implement the system, review routing decisions, and run draft evaluations. I set the evaluation criteria, checked a sample of the judge’s calls, and made rollout decisions. [Job discovery and rollout criteria](system/job-catalog.md)
 
-## From email topics to sales jobs
+## From email topics to jobs to be done
 
 I started by grouping incoming emails by topic. To see what it actually took to help a customer, I paired each request with the rep’s reply and checked warehouse records for actions that might never appear in the thread. That’s how I built the catalog of 195 jobs. It gave me a way to flag work that needs a person and choose which tools to build first. [How I built the job catalog](system/job-catalog.md)
 
