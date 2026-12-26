@@ -4,11 +4,9 @@ I’m building a system that routes Sock Club’s sales email in Front and helps
 
 ## Why I built it
 
-Sock Club is a high-volume, transactional business. At this stage of growth, I’m focusing on repeatable jobs that come through the sales inbox and deciding which still need a person. Those choices depend on how we sell and serve accounts. In a different sales model, I’d look at what reps do before deciding which work to automate.
+Sock Club is a high-volume, transactional business. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether helping with repeatable inbox work could reduce the effort it takes to serve accounts and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
-My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether the system could take on some of that work so the team could spend more time growing accounts and reduce the effort it takes to serve them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
-
-Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people.
+Sales and Sales Support work from conversations in Front, but completing a request often means gathering context or taking action in another system. A customer can ask for updated artwork and pricing in the same email. That’s two jobs, a design revision and a quote, and they may need different tools or different people. How Sock Club sells shaped where I drew those boundaries.
 
 | Field | Value |
 | --- | --- |
@@ -29,7 +27,9 @@ I originally designed the router to choose among specialized agents. Once I move
 
 Front captures the message, and the pipeline adds thread and customer context. The router checks whether someone needs to act, whether the customer reported a problem, and whether the work needs a person. Today, its only action in Front is applying an advisory “Can wait” tag. Person-or-agent decisions go into a log. Reps can already start a quote with an @mention in Front, then review the priced quote in Portal+ and send it themselves. [System architecture](system/architecture.md) · [Quote Agent case study](../quote-agent/README.md)
 
-**Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. The rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router-historical-replay.md)
+Routing is where AI already makes a decision the workflow uses. How much work the system can take on depends on the job. Quoting started with a rep asking the agent to prepare a quote and reviewing the result. For system-triggered drafts, I plan to use shadow results to decide which jobs qualify. A draft would appear in Front only when every job in the email qualifies, and the rep would still review and send it. [Job catalog and rollout](system/job-catalog.md)
+
+**Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. In the original conversation, the rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router-historical-replay.md)
 
 ## Progress and evidence
 
@@ -37,7 +37,7 @@ Front captures the message, and the pipeline adds thread and customer context. T
 
 I expected to start in shadow, generating and scoring drafts alongside reps’ normal work without sending those drafts to customers. I planned to use past rep replies to guide drafting, so I tested that approach on historical emails first. I used the rep’s reply to understand the job and asked the judge whether the draft did it with light edits or none and no unsupported claims. About a third of the first drafts passed. Past-reply search made no measurable difference, so I switched it off for drafting.
 
-A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. Adding more facts and testing a larger set of approved answers produced no measurable lift.
+A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. I then tested a larger set of approved answers because company facts were scattered across documents and old replies, and those sources sometimes disagreed. Even that set produced no measurable lift. Some emails needed something an answer sheet couldn’t supply, like the actual file a customer asked for or access to a rep’s calendar.
 
 The split that changed my plan came from the 142-email December 23 test. Simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
 
@@ -64,7 +64,7 @@ Rush checks fired on 44.5% of emails on the person route. I started by sending a
 
 ## Next steps
 
-Starting shadow testing with simple replies is my leading option. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct. Order status is the next tool priority. I’ve requested read access so I can test current lookups in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
+Starting shadow testing with simple replies is my leading option. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct. Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 
 ## Supporting materials
 
