@@ -4,9 +4,9 @@ I’m building a system that routes Sock Club’s sales email in Front and helps
 
 ## Why I built it
 
-Sock Club is a high-volume, transactional business. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see whether helping with repeatable inbox work could reduce the effort it takes to serve accounts and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
+A customer emails us for updated artwork and pricing. The rep has to get the design revised and prepare a quote. They’re working from one conversation in Front, but those two jobs can take different tools or different people. I think of emails as containers for jobs.
 
-I think of emails as containers for jobs. A customer who asks for updated artwork and pricing is asking the rep to get two things done. The design needs a revision and the customer needs a quote. The conversation happens in Front, but completing the jobs can mean gathering context, working in another system, or handing something off to a teammate.
+That matters at Sock Club, where we handle a high volume of transactions. My Sales Capacity Planner estimated that email accounted for the largest share of the team’s workload. I wanted to see if helping with the repeatable jobs could make accounts easier to serve and give reps more time to grow them. I haven’t measured those effects yet. [Sales Capacity Planner](../sales-capacity-planner/README.md)
 
 | Field | Value |
 | --- | --- |
@@ -19,9 +19,9 @@ I led the architecture, technology selection, and implementation. I built the sh
 
 ## From email topics to jobs-to-be-done
 
-I started by grouping incoming emails by topic. That gave me a way to sort the inbox, but I still couldn’t tell what a rep would have to do to resolve a request. The topic alone couldn’t tell me which tools or handoffs the work would require.
+I started by grouping incoming emails by topic. That helped me sort the inbox. It still left me with a question. What did the rep actually have to do?
 
-I paired customer emails with the replies reps sent and checked warehouse records for work that happened outside the thread. That showed me what reps did after the email arrived, including work the customer never saw in the reply. I used those actions to build a catalog of 195 jobs and decide which needed a person and which tools to build first. [How I built the job catalog](system/job-catalog.md)
+I paired customer emails with rep replies and checked warehouse records for work that happened outside the thread. That gave me a catalog of 195 jobs and a way to decide which ones need a person and which tools to build first. [How I built the job catalog](system/job-catalog.md)
 
 I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. A single Reply Agent can keep that context together, identify each job, choose which tools to use, and prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
@@ -48,11 +48,13 @@ From December 4 to 26, the router recommended a rep for about one in five emails
 
 ### The draft tests changed where I’d start
 
-With routing live and the Reply Agent built, I expected the next step to be shadow testing. The agent would generate drafts alongside reps’ normal work, and I could score them without sending them to customers. I thought past replies would help it draft, so I tested that idea on historical emails first. I used the rep’s reply to understand the job and asked the judge whether the draft did it with light edits or none and no unsupported claims. About a third of the first drafts passed. Past-reply search made no measurable difference, so I switched it off for drafting.
+I thought past rep replies would make the Reply Agent’s drafts better. Before trying it in shadow, I tested that idea on historical emails. The rep’s reply helped me understand what needed doing. A draft passed if it did the job, needed light edits or none, and made no unsupported claims.
 
-A company fact sheet nearly doubled the pass rate on the emails I tuned on, but only about half of unseen emails passed. I then tested a larger set of approved answers because company facts were scattered across documents and old replies, and those sources sometimes disagreed. Even that set produced no measurable lift. Some emails needed something an answer sheet couldn’t supply, like the actual file a customer asked for or access to a rep’s calendar.
+About a third of the first drafts passed. Searching past replies made no measurable difference, so I switched it off for drafting.
 
-The split that changed my plan came from the 142-email December 23 test. Simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing, even though the agent as a whole fell short. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
+I tried a company fact sheet next. The pass rate nearly doubled on the emails I tuned on, but only about half of unseen emails passed. Company facts were scattered across documents and past replies, and the sources sometimes disagreed. I tested a larger set of approved answers and still saw no measurable lift. Some jobs needed something an answer sheet couldn’t give the agent, like the file a customer asked for or access to the rep’s calendar.
+
+The overall score hid the part that worked. In the 142-email December 23 test, simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. I’d generate and score drafts alongside reps’ normal work without sending them to customers. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
 
 ## What I learned
 
