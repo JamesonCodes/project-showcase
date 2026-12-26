@@ -6,7 +6,7 @@ import sys
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_name("sales-email-quote-loop-v3.gif")
+OUT = Path(__file__).with_name("sales-email-quote-loop-v4.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
@@ -17,7 +17,7 @@ SCENES = [
     (11, "One agent, the right tools", "The Reply Agent identifies each job and calls the tools it needs."),
     (8, "The rep reviews the quote", "The draft shows how ordering more could lower the price per pair."),
     (9, "What happened next?", "The customer replies, “Let’s go with 250 pairs.”"),
-    (10, "The next similar quote", "Which approach worked better on similar deals?"),
+    (10, "Learning from past outcomes", "The system compares similar quotes with and without a price break."),
 ]
 
 
@@ -146,7 +146,7 @@ def scene(i, t):
             panel(803, y, 448, 86)
             text(803, y, action, 26, CORAL if t >= 2.25+3.1*j else WHITE, True)
     else:
-        text(540, 197, "Quotes with a price break vs. quotes without one", 25, SOFT)
+        text(540, 197, "When price-break offers are followed by more orders…", 25, SOFT)
         if t >= 3.4:
             panel(540, 301, 650, 120)
             text(540, 277, "Suggested next action", 22, SOFT)
