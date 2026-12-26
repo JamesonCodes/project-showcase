@@ -16,7 +16,7 @@ I built Quote Agent to turn a sales rep's @mention in Front into a priced quote 
 
 Before Quote Agent, an account manager would read the request in Front and hand it to a sales support rep. Support built the quote in Portal+, downloaded the PDF, attached it to a Front comment with context, and reassigned the conversation. Requests could sit in the support queue behind competing tasks before anyone started the quote.
 
-Now a rep can @mention the agent in the conversation and say “Quote this.” The agent asks for anything it needs or creates the quote in Portal+ and posts a short Front comment with the quote link, line items, prices, and up to three things to check. The rep reviews the quote, downloads the PDF from Portal+, and sends it. Only the rep sends customer email.
+Now a rep can @mention the agent in the conversation and say “Quote this.” If the request is unclear, the agent asks in Front and waits for the rep to @mention it again before creating anything in Portal+. Once it has enough information, it creates the quote group and posts a short Front comment with the Portal+ link, line items, prices, and up to three things to check. The rep reviews the quote, downloads the PDF from Portal+, and sends it.
 
 ## My contribution
 
@@ -29,11 +29,9 @@ I built a 24-case evaluation from real first requests and used what the team act
 
 ## Demo
 
-Earlier prototype. The current version writes to Portal+ instead of generating a PDF.
-
 https://github.com/user-attachments/assets/4d28d966-4273-4b6c-a8b0-b3ec54a9a139
 
-**Synthetic example.** A rep @mentions the agent with “Quote this, no upsell” after a customer asks about socks. The planner uses the conversation to look up the customer and products. If the quantity is missing, it asks in Front and leaves Portal+ untouched. Once the rep supplies the quantity in a new @mention, the workflow can create the quote with the default header card and post the priced line items. The rep opens the quote, checks it, and downloads the PDF to send.
+**Synthetic example.** The video follows a request for 500 crew socks. The agent reads the Front thread, looks up the customer and products in Portal+, and asks which crew style the rep wants. After the rep replies with another @mention, the workflow creates a Portal+ quote group with the requested socks, the default header cards, and an upsell quote at the next price break. Portal+ calculates the prices for both quotes.
 
 ## How it works
 
