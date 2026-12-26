@@ -15,7 +15,9 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 
 ## My contribution
 
-I led the architecture, technology selection, and implementation. I built the shared context and routing pipeline and reviewed the job catalog. I used Claude to help implement the system, review routing decisions, and run draft evaluations. I set the evaluation criteria, checked a sample of the judge’s calls, and made rollout decisions. [Job discovery and rollout criteria](system/job-catalog.md)
+I came up with the idea for this project and took it from the first design through implementation and testing. I designed the architecture, chose the tools, and built the pipeline that gathers email context and routes messages. I also reviewed the job catalog, set the evaluation criteria, and used the results to make rollout decisions.
+
+I used Claude to help with implementation, review routing decisions, and run draft evaluations. I spot-checked the judge’s calls before deciding what to change. [Job discovery and rollout criteria](system/job-catalog.md)
 
 ## From email topics to jobs-to-be-done
 
