@@ -1,23 +1,23 @@
 """Render with Python 3 and Pillow. Use --preview for a contact sheet."""
 from functools import lru_cache
-from math import cos, pi, sin
+from math import cos, pi
 from pathlib import Path
 import sys
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_name("sales-email-stages.gif")
+OUT = Path(__file__).with_name("sales-email-quote-loop.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
 # Duration in seconds, including time to read the completed scene.
 SCENES = [
     (5, "One email, two jobs", "A customer writes to the sales team in Front."),
-    (6, "Who should handle it?", "The decision model checks whether the email needs a person."),
+    (6, "Who should handle it?", "The router uses a decision model to check who should act."),
     (8, "One agent, two tools", "The Reply Agent brings both results into one draft."),
-    (5, "The rep has the final say", "Both jobs qualify for drafting. The rep reviews the reply."),
-    (7, "Two ways to learn", "Even a reply sent unchanged can leave a deal stalled."),
-    (7, "The next quote", "Did similar deals turn into orders more often with an upsell?"),
+    (8, "The rep reviews the quote", "The draft shows how ordering more could lower the price per pair."),
+    (9, "What happened next?", "The customer replies, “Let’s go with 250 pairs.”"),
+    (10, "The next similar quote", "The ledger compares this quote with similar quotes at the same stage."),
 ]
 
 
@@ -86,7 +86,7 @@ def card(x, y, width, name, detail, accent=False):
 def inbox(t):
     panel(540, 259, 950, 158)
     # Underline each job in the customer's own words.
-    words = ["“Could you ", "update the artwork", " and ", "send me pricing", "?”"]
+    words = ["“Could you ", "update the artwork", " and ", "quote 200 pairs", "?”"]
     face = font(32, False)
     x = 540-face.getlength("".join(words))/(2*S)
     for index, word in enumerate(words):
@@ -118,44 +118,38 @@ def scene(i, t):
     if i == 0:
         inbox(t)
     elif i == 1:
-        card(181, 260, 254, "Front", "New email")
-        handoff(321, 260, 381, (t-.5)/1.1)
-        card(540, 260, 290, "Router", "Checks the thread")
-        handoff(699, 260, 759, (t-2.25)/1.15)
-        card(899, 260, 254, "Reply Agent", "Can take this one", t>=3.4)
+        card(196, 260, 286, "Action needed?", "Yes", t >= .65)
+        handoff(350, 260, 390, (t-.75)/1.05)
+        card(540, 260, 276, "Needs a person?", "No", t >= 1.8)
+        handoff(690, 260, 730, (t-2.45)/1.05)
+        card(884, 260, 286, "Reply Agent", "Reads the thread", t >= 3.5)
     elif i == 2:
         tools(t)
     elif i == 3:
-        panel(355, 260, 598, 170)
-        text(92, 212, "Draft in Front", 21, SOFT, True, "lm")
-        text(92, 256, "“I’ve requested the artwork update.", 27, anchor="lm")
-        text(92, 296, "Here’s your quote for review.”", 27, anchor="lm")
-        handoff(670, 260, 753, (t-1)/1.2)
-        card(897, 260, 254, "Sales rep", "Reply sent" if t>=3.25 else "Review and edit", t>=3.25)
+        panel(358, 262, 612, 202)
+        text(84, 195, "Draft in Front", 21, SOFT, True, "lm")
+        text(84, 239, "“I’ve requested the artwork update.", 26, anchor="lm")
+        text(84, 278, "I’ve attached your quote for 200 pairs.", 26, anchor="lm")
+        text(84, 317, "At 250 pairs, the price per pair drops.”", 26, anchor="lm")
+        handoff(681, 262, 749, (t-3.1)/1.3)
+        sent = t >= 5.2
+        card(897, 262, 254, "Sales rep", "Sent as written" if sent else "Review and edit", sent)
     elif i == 4:
-        for j, (question, action) in enumerate([
-            ("What did the rep edit?", "Improve future drafts"),
-            ("Did the customer order?", "Score the sales play"),
+        for j, (event, signal, detail) in enumerate([
+            ("Rep sent the draft as written", "Improve future drafts", "Save as an example for review"),
+            ("Customer ordered 250 pairs", "Sales work ledger", "Record the price break and order"),
         ]):
-            y = 205+110*j
-            text(77, y, question, 27, anchor="lm")
-            handoff(454, y, 597, (t-.75-2.5*j)/1.3)
-            panel(813, y, 394, 86)
-            text(813, y, action, 26, WHITE, True)
+            y = 201+123*j
+            text(54, y, event, 26, anchor="lm")
+            handoff(450, y, 565, (t-.85-3.1*j)/1.4)
+            card(803, y, 448, signal, detail, t >= 2.25+3.1*j)
     else:
-        card(183, 219, 280, "Work ledger", "Compare outcomes")
-        handoff(335, 219, 377, (t-.25)/.95)
-        card(540, 219, 300, "Suggested play", "Show next price break", t>=1.2)
-        handoff(703, 219, 745, (t-1.65)/.95)
-        card(897, 219, 280, "Sales rep", "Choose a play")
-        loop = [(897, 284)]
-        for x, start in [(841, 0), (239, pi/2)]:
-            if start:
-                loop.extend((841-602*k/100, 340) for k in range(1, 100))
-            loop.extend((x+56*cos(start+k*pi/32), 284+56*sin(start+k*pi/32))
-                        for k in range(1 if not start else 0, 17))
-        path(loop, (t-3)/2.2)
-        text(540, 305, "Record the play and what happened next", 22, SOFT)
+        card(250, 219, 392, "Similar quotes", "Price break shown or omitted")
+        handoff(463, 219, 532, (t-1.2)/1.3)
+        card(788, 219, 478, "Compare outcomes", "Which group had a higher order rate?")
+        if t >= 3.4:
+            text(540, 314, "If quotes showing the price break had a higher order rate…", 25, SOFT)
+            text(540, 354, "Suggest the rep show the next price break.", 28, CORAL, True)
 
 
 STAGES = ("Receive", "Decide", "Act", "Review", "Learn", "Recommend")
@@ -188,7 +182,7 @@ def frame(i, t):
     draw = ImageDraw.Draw(img)
     text(54, 58, title, 42, WHITE, True, "lm")
     text(54, 111, subtitle, 25, SOFT, anchor="lm")
-    text(W-54, 58, "Target architecture", 21, SOFT, anchor="rm")
+    text(W-54, 58, "Target architecture  ·  Synthetic example", 20, SOFT, anchor="rm")
     scene(i, t)
     stage_labels(i, t)
     return img.resize((W, H), Image.Resampling.LANCZOS)
