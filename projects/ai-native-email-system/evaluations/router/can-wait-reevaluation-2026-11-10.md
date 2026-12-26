@@ -43,8 +43,8 @@ The November follow-up plan called for testing both sets. As of December 1, I re
 
 ## Keep the original result separate
 
-The [November 6 gate](source-notes.md#gate-1-advisory-can-wait-tagging) used v1.5 and found 1 miss among 121 tagged emails (0.8%), with an approximate 95% interval of 0.1% to 4.5%. It passed under the review rules used at the time.
+The [November 6 gate](early-tagging-and-intent-tests.md#gate-1-advisory-can-wait-tagging) used v1.5 and found 1 miss among 121 tagged emails (0.8%), with an approximate 95% interval of 0.1% to 4.5%. It passed under the review rules used at the time.
 
 This follow-up reused that sample with revised labels and added regression cases. The results are not combined. Rescoring the old v1.5 output with new labels is a retrospective comparison, not a new run.
 
-[Back to evaluation index](README.md) · [Back to case study](../README.md)
+[Back to evaluation index](../README.md) · [Back to case study](../../README.md)

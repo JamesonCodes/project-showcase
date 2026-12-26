@@ -1,4 +1,4 @@
-# AI-Native Sales Email System evidence notes
+# Early tagging and intent tests
 
 These are v1 evidence notes. See the [December 4 v2 evaluation](router-v2-jobs-2026-12-04.md) for the holdout and targeted tagging check.
 
@@ -82,7 +82,7 @@ I accepted four weak spots in v1:
 - A plain reply versus a follow-up that needs work
 - A new project versus a design revision
 
-For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. At the time, I planned for a person to review every shadow draft. The [December 23 evaluation](reply-agent-2026-12-23.md) covers the subsequent offline tests, and the [system architecture](../system/architecture.md#hand-off-the-work) describes the current shadow review plan.
+For the person-versus-agent decision, I added a code rule that routes the email to a person if any identified job, primary or secondary, always requires human handling. In a replay on the labeled set, 25 of 96 emails previously routed to an agent moved to a person. That count describes the routing changes in this replay. At the time, I planned for a person to review every shadow draft. The [December 23 evaluation](../reply-agent/reply-agent-2026-12-23.md) covers the subsequent offline tests, and the [system architecture](../../system/architecture.md#hand-off-the-work) describes the current shadow review plan.
 
 The tagging regression set grew from 19 to 21 cases. The v1.11 test surfaced two emails that needed action but would have been tagged. In v1, I reran the tagging gate when the prompt changed.
 

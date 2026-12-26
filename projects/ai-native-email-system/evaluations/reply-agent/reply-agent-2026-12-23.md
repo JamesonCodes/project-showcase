@@ -60,6 +60,6 @@ I put the answers in a separate repository because access is scoped by repositor
 
 The approved answers produced no measurable lift. Of the 44 fact-dependent emails that still failed, 12 needed a decision or a working link and 11 needed a fact we had not found. Fixing all 23 would only just reach the shadow bar, assuming every one then passed.
 
-I’ve expanded the set since this run. For the current status of the Markdown knowledge base and the plan to turn agent misses into proposed corrections, see the [case study’s next steps](../README.md#next-steps).
+I’ve expanded the set since this run. For the current status of the Markdown knowledge base and the plan to turn agent misses into proposed corrections, see the [case study’s next steps](../../README.md#next-steps).
 
-[Back to the case study](../README.md#progress-and-evidence)
+[Back to the case study](../../README.md#progress-and-evidence)

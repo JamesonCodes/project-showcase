@@ -19,7 +19,7 @@ The router records one decision per inbound email. In production, it logs the pe
 
 The approved `needs_person` list groups 41 jobs into 10 checks. I flagged work I still want a person to handle. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
 
-Before rollout, I estimated that about 12% of emails needing action would go to a rep. I may revise the list and the estimate as I learn what the Reply Agent can handle reliably. [Production routing results](../evaluations/router-production-2026-12-26.md)
+Before rollout, I estimated that about 12% of emails needing action would go to a rep. I may revise the list and the estimate as I learn what the Reply Agent can handle reliably. [Production routing results](../evaluations/router/router-production-2026-12-26.md)
 
 ## Hand off the work
 
@@ -31,7 +31,7 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ## Reply Agent tools
 
-- **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. I said I’d keep it in drafting only if it improved draft scores. The offline test found no measurable benefit, so I switched it off in drafting and kept it available for checking what reps tell customers. [Retrieval test and limitations](../evaluations/reply-agent-2026-12-23.md#find-similar-replies)
+- **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. I said I’d keep it in drafting only if it improved draft scores. The offline test found no measurable benefit, so I switched it off in drafting and kept it available for checking what reps tell customers. [Retrieval test and limitations](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies)
 - **Build Quote.** Reps use the [Quote Agent](../../quote-agent/README.md) live to create priced Portal+ quotes from a Front @mention. The Reply Agent’s Build Quote tool call is switched off.
 
 ## Design decisions

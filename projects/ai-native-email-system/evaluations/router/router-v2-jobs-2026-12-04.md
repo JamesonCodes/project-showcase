@@ -26,4 +26,4 @@ This was one run with one judge. Its labels reflect the work the rep actually di
 
 I ran a smaller December 4 tagging check on 42 targeted emails. v2.2 caught all 12 emails that needed action. It also routed 2 of 15 can-wait emails for handling, as v2.0 did. I accepted those two because each costs a rep a glance and further wording changes kept shifting other scores. The larger unlabeled set was not retested.
 
-[Back to the case study](../README.md#progress-and-evidence)
+[Back to the case study](../../README.md#progress-and-evidence)

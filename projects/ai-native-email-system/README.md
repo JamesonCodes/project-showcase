@@ -37,7 +37,7 @@ Moving to a single agent loop simplified the overall system design. I removed th
 
 ### What a routing replay changed
 
-**Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. In the original conversation, the rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router-historical-replay.md)
+**Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. In the original conversation, the rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router/router-historical-replay.md)
 
 ## Progress and evidence
 
@@ -49,7 +49,7 @@ About a third of the first drafts passed. Searching past replies made no measura
 
 I tried a company fact sheet next. The pass rate nearly doubled on the emails I tuned on, but only about half of unseen emails passed. Company facts were scattered across documents and past replies, and the sources sometimes disagreed. I tested a larger set of approved answers and still saw no measurable lift. Some jobs needed something an answer sheet couldn’t give the agent, like the file a customer asked for or access to the rep’s calendar.
 
-The overall score hid the part that worked. In the 142-email December 23 test, simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. I’d generate and score drafts alongside reps’ normal work without sending them to customers. [Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
+The overall score hid the part that worked. In the 142-email December 23 test, simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. I’d generate and score drafts alongside reps’ normal work without sending them to customers. [Reply Agent evaluation](evaluations/reply-agent/reply-agent-2026-12-23.md)
 
 ## What I learned
 
@@ -76,7 +76,7 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 
 Starting shadow testing with simple replies is my leading option. I plan to use those results to decide which jobs qualify for live drafting.
 
-For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. When the Reply Agent misses a fact, I want the system to propose an addition or correction for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent-2026-12-23.md#approved-answers)
+For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. When the Reply Agent misses a fact, I want the system to propose an addition or correction for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent/reply-agent-2026-12-23.md#approved-answers)
 
 Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 

@@ -8,4 +8,4 @@ Rush checks fired on 44.5% of emails on the person route. I started with a rule 
 
 The log shows how often the router recommended a person. I still need to label live decisions to measure accuracy. Its only action in Front is applying the advisory “Can wait” tag.
 
-[Back to the case study](../README.md#progress-and-evidence)
+[Back to the case study](../../README.md#progress-and-evidence)

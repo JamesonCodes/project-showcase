@@ -18,4 +18,4 @@ I changed the rule so a problem score above 0.5 paired with a needs-action score
 
 I also set up a path to flag similar complaints for our product and development team. Once active, it will send them the feedback without requiring the rep to file a ticket.
 
-[Back to the case study](../README.md#how-it-works)
+[Back to the case study](../../README.md#how-it-works)
