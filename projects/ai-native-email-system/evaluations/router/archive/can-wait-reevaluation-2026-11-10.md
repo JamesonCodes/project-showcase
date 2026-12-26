@@ -1,6 +1,6 @@
 # “Can wait” tagging follow-up: November 10, 2026
 
-**Result:** v1.9 passed the follow-up tests. None of the 114 tagged emails in the original test set needed action, and all 19 regression cases routed correctly. I activated v1.9 that evening, replacing v1.7. These are backtest results; live v1.9 performance had not yet been reviewed.
+**Archived v1 evaluation.** v1.9 passed the November 10 follow-up tests. None of the 114 tagged emails in the original test set needed action, and all 19 regression cases routed correctly. I activated v1.9 that evening, replacing v1.7. These were backtest results. I hadn’t reviewed live v1.9 performance at the time.
 
 This note summarizes my evaluation record and n8n backtests. Customer examples below are sanitized paraphrases, with names and message identifiers omitted.
 
@@ -31,15 +31,15 @@ v1.9 tagged fewer emails: 114 versus 121 in the original v1.5 run. The record de
 
 ## What the result does and does not establish
 
-- **The examples helped shape the fix.** Both sets were used during tuning, so a fresh review is still needed.
+- **The examples helped shape the fix.** Both sets were used during tuning, so the results still needed a check on fresh mail.
 - **The sample is small.** Zero misses out of 114 gives an approximate 95% upper bound of 3.2%, above the 2% gate bar.
 - **The labels changed.** I was the sole reviewer and applied the new approval and booked-call rules retroactively.
 - **Coverage is limited.** The regression cases came from one day of traffic and keyword-led review. Neither set tests a call request where no call is booked yet.
 - **The gate checks tagged emails.** It does not measure how many other emails could safely have received the tag, or the quality of agent handoffs.
 
-## Next steps
+## Follow-up plan at the time
 
-The November follow-up plan called for testing both sets. As of December 1, I rerun the tagging gate only when the prompt changes. I’ll add confirmed live misses to the regression set, spot-check live v1.9 tags, and add a real unbooked call request when one is available. The recorded rollback option was v1.7.
+The November follow-up plan called for testing both sets. By December 1, I was rerunning the tagging gate only when the prompt changed. I planned to add confirmed live misses to the regression set, spot-check live v1.9 tags, and add a real unbooked call request when one became available. The recorded rollback option was v1.7.
 
 ## Keep the original result separate
 

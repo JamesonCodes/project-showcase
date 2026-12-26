@@ -1,12 +1,12 @@
 # Early tagging and intent tests
 
-These are v1 evidence notes. See the [December 4 v2 evaluation](../router-v2-jobs-2026-12-04.md) for the holdout and targeted tagging check.
+**Archived v1 evaluations.** These notes record early tests of tagging, intent labels, and routing. See the [December 4 v2 evaluation](../router-v2-jobs-2026-12-04.md) for the later holdout and targeted tagging check.
 
 The tagging gate measures how often a “can wait” prediction misses work. The intent review examines the router’s broader decisions about what the customer needs and who should handle it.
 
 ## Review workflow
 
-I’m still learning how to design good evaluations. These first reviews gave me a way to inspect decisions, document misses, and see where the method itself needs work.
+These first reviews helped me inspect routing decisions, document misses, and find gaps in the review method.
 
 I built a Claude artifact to guide reviewers through email examples and routing decisions. It made the review easier to work through and gave me something I could share internally to guide teammates through the same process.
 
@@ -40,7 +40,7 @@ Skipped messages cannot receive the tag. The run reported empty bodies for those
 | Route decisions with intent confidence under 0.65 | 40 of 121 (33%) |
 | Route decisions with an action intent | 12 of 121 (about 10%) |
 
-Both rules remain proposals.
+Both rules were proposals at the time of this test.
 
 **Rollout history.** Advisory tagging went live with production traffic on November 10, 2026 using v1.7, whose classification was unchanged from v1.5. Production observations prompted a separate re-evaluation, revised label rules, and activation of v1.9 that evening. The original result above retains its November 6 labels. See the [November 10 re-evaluation](can-wait-reevaluation-2026-11-10.md) for the later results and live follow-up plan. An earlier record described tag removal on new messages as built but disabled; its current status is not established by the re-evaluation.
 
@@ -65,7 +65,7 @@ Three of the five wrong decisions confused date, shipping, status, or sample req
 | v1.4 | A broader secondary-intent rule fixed two rows and introduced other errors. The needs-action score also shifted sharply across versions on one short reply. |
 | v1.5 | Narrower notes gave the best result on these same cases, with 3 of 44 definite judgments wrong (6.8%). The cases informed the tuning, so this is an in-sample result. |
 
-**Follow-up.** I ran a new intent review described below. The revised complaint rule still needs examples that did not inform the fix.
+**Follow-up.** I ran the December 1 intent review described below. This replay left open whether the revised complaint rule would catch similar examples that hadn’t informed the fix.
 
 ## December 1 intent and routing review
 
@@ -73,7 +73,7 @@ I built and labeled the 119-email set. I added two labeling rules. When an email
 
 On the relabeled set, v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. Both exceeded the 5% bar. These are separate scored denominators within the 119-email set. I was the only labeler, so I treat the results as directional. v1.10 and v1.11 were worse overall and neither went live. On December 1, I froze the intents and decided to track errors on fresh labeled batches without using them as a rollout gate.
 
-On closer review, I judged most misses to be cases where more than one label was reasonable. That was a qualitative judgment from the same review, and I kept the recorded counts. The single Reply Agent can use the email context to choose task tools, which reduces the need to fine-tune intent labels for task selection.
+On closer review, I judged most misses to be cases where more than one label was reasonable. That was a qualitative judgment from the same review, and I kept the recorded counts. I designed the single Reply Agent to choose task tools from the email context, which reduced the need to fine-tune intent labels for task selection.
 
 I accepted four weak spots in v1:
 
@@ -92,4 +92,4 @@ The original draft was adapted on October 9, 2026 from the portfolio repository 
 
 - [Earlier build journal at the inspected revision](https://github.com/JamesonCodes/JamesonCodes.github.io/blob/0021813abcdf870b8e0b777f0e3b6166d38c62d7/articles/ai-native-email-system.html), published August 27, 2026: historical context for the shared pipeline, category-routing discovery loop, and autonomy framework. It does not establish the project's current implementation or next steps.
 
-The pipeline diagram is conceptual, not a production execution trace. Label new examples real, sanitized, or synthetic and remove confidential information.
+The pipeline diagram is a conceptual view of the design at the time.
