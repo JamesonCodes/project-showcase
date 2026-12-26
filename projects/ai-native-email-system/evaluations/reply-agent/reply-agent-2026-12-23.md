@@ -1,10 +1,10 @@
 # December 23, 2026 Reply Agent evaluation
 
-I evaluated drafts offline on real historical email. Customer and rep identities and raw messages are omitted. The scores measure whether drafts did the job under the test conditions.
+This offline evaluation used real historical email. Customer and rep identities and raw messages are omitted. The results apply to the test conditions below.
 
 ## How I tested
 
-I initially planned to compare each draft with the rep’s reply. Some rep replies were weak or relied on a call or a system the agent could not see. I used the rep’s reply to understand the job and how the conversation ended. A draft could pass with a different answer if it did the job.
+I used the rep’s reply to establish what work the message called for and how the conversation ended. Some replies fell short or relied on a call or a system the agent could not see. The judge accepted any answer that did the job.
 
 GPT-5.2 judged drafts from Claude Sonnet 5.5 so the drafting model would not grade its own style. A draft passed if it did the job, needed light edits or none, and contained no unsupported claims. Tone differences counted as light edits.
 
@@ -13,7 +13,7 @@ GPT-5.2 judged drafts from Claude Sonnet 5.5 so the drafting model would not gra
 - The held-back and fresh scores exclude 10 and four booking emails, respectively. Reps book their own calls, so I removed that job from the agent.
 - For the approved-answers test, I used emails before December 7 to build the answers and tested only on emails from December 7 onward. The labelers who sorted the emails did not see the answers.
 
-Claude helped build and run the tests and grouped the failures after reading the drafts. I set the evaluation question and pass thresholds, spot-checked verdicts, and made the decisions.
+I set the evaluation question and pass thresholds, spot-checked verdicts, and made the decisions. Claude helped build and run the tests.
 
 ## Results
 
@@ -52,7 +52,7 @@ I kept the tool for checking what reps actually tell customers. Matching individ
 
 ## Approved answers
 
-Company facts were spread across internal documents, past replies, and people’s heads. Sources sometimes disagreed, and adding facts by hand had stalled. I built an initial set of 132 customer-ready answers across 15 topics. AI agents drafted answers from internal documents, previous replies, and other company sources. Separate agents looked for evidence that would disprove them.
+Adding facts by hand had stalled, so I built an initial set of 132 customer-ready answers across 15 topics. The set brought together information from scattered sources that sometimes disagreed. AI agents drafted answers from internal documents, previous replies, and other company sources. Separate agents looked for evidence that would disprove them.
 
 I allowed an answer through without my review only when an internal document supported it, at least three recent replies from at least two reps agreed, and no recent source contradicted it. Conflicts, fees, and compliance went to a person. Questions without a sourced answer went on a gap list.
 
@@ -60,6 +60,6 @@ I put the answers in a separate repository because access is scoped by repositor
 
 The approved answers produced no measurable lift. Of the 44 fact-dependent emails that still failed, 12 needed a decision or a working link and 11 needed a fact we had not found. Fixing all 23 would only just reach the shadow bar, assuming every one then passed.
 
-I’ve expanded the set since this run. For the current status of the Markdown knowledge base and the plan to turn agent misses into proposed corrections, see the [case study’s next steps](../../README.md#next-steps).
+I’ve expanded the set since this run. For the current status of the Markdown knowledge base, see the [case study’s next steps](../../README.md#next-steps).
 
 [Back to the case study](../../README.md#progress-and-evidence)
