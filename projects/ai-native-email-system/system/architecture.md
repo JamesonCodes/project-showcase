@@ -23,7 +23,7 @@ Before rollout, I estimated that about 12% of emails needing action would go to 
 
 ## Hand off the work
 
-The router is the Reply Agent’s only trigger. When enabled, the agent would prepare one draft reply and one internal note. In planned shadow testing, the AI judge will score each draft using what the rep sent as context, and I’ll spot-check the verdicts. The agent’s Front identity can create drafts and comments only.
+The Reply Agent is the main agent loop. It has been tested offline and is still switched off. Once enabled, the router would trigger it to read the full thread, identify the jobs in the email, and call permitted tools as needed. It would prepare one draft reply and one internal note. In planned shadow testing, the AI judge will score each draft using what the rep sent as context, and I’ll spot-check the verdicts. The agent’s Front identity can create drafts and comments only.
 
 Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
