@@ -5,7 +5,7 @@ I’m building a system that routes Sock Club’s sales email. The router decide
 | Field | Value |
 | --- | --- |
 | Documentation status | Documentation draft |
-| Project status | Active development. Router v2.2.1 has been live since December 4, 2026. It routes, logs, and applies the advisory “Can wait” tag. Customer sending is disabled, and all agent switches are off. |
+| Project status | Active development. Router v2.2.1 has been live since December 4, 2026. It routes, logs, and applies the advisory “Can wait” tag. Customer sending is disabled. The rep-triggered Quote Agent is live. The Reply Agent and its Build Quote tool call are both switched off. |
 | Tools | Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, Supabase, and Snowflake |
 
 ## The problem
@@ -55,7 +55,7 @@ The workflows enforce the switches and verify Front webhook signatures.
 ### Reply Agent tools
 
 - **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I plan to test ranking that favors recent replies, replies associated with better outcomes, or replies from specific reps, along with other ways to improve ranking and retrieval. I’ll keep the tool only if it improves draft scores on the agent’s eval set.
-- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). During Phase 1 shadow testing, the tool only logs what the agent would request. The draft asks the rep to run the quote.
+- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). Reps can trigger Quote Agent from Front to create priced Portal+ quotes. The Reply Agent’s Build Quote tool call is switched off. In the planned Phase 1 shadow test, the tool would log the request and the draft would ask the rep to run the quote.
 
 ### A routing decision from a historical replay
 

@@ -57,7 +57,7 @@ Context distinguishes work projects from personal projects. Documentation status
 | Portal+ Assist | Work project | Front plugin | Portal+ project lookup and design requests with AI-drafted briefs | Published | [README](projects/portal-plus-assist/README.md) |
 | Sample Hub | Work project | Front plugin | Sample requests with HubSpot integration and optional AI Smart-fill | Published | [README](projects/sample-hub/README.md) |
 | Sales Capacity Planner | Work project | Reporting tool | Account workload and estimated team capacity for sales planning | Documentation draft | [README](projects/sales-capacity-planner/README.md) |
-| Quote Agent | Work project | n8n workflow | Front quote requests, pricing through MCP tools, and PDF quote generation | Documentation draft | [README](projects/quote-agent/README.md) |
+| Quote Agent | Work project | n8n workflow | Front quote requests turned into priced Portal+ quotes, with evaluations and a production pilot | Documentation draft | [README](projects/quote-agent/README.md) |
 | Personal Content Engine | Personal project | AI-assisted workflow | Newsletter research, evidence-backed briefs, and human-reviewed post ideation | Documentation draft | [README](projects/personal-content-engine/README.md) |
 
 ## About this library
