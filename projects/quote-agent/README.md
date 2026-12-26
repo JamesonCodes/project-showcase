@@ -64,7 +64,11 @@ The comment ID serves as the idempotency key, and the workflow also checks for t
 
 ## Results and evidence
 
-**Early approximate observations.** The manual workflow took about 4 minutes of hands-on rep time. The agent takes about 40 seconds to complete a quote and costs about $0.22 per quote.
+| What I observed | Early estimate |
+| --- | ---: |
+| Hands-on rep time per manual quote | About 4 minutes |
+| Agent runtime per quote | About 40 seconds |
+| Agent cost per quote | About $0.22 |
 
 **Queue time.** Measurement is pending for both the manual and agent workflows.
 
