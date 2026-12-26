@@ -50,12 +50,15 @@ Rush checks fired on 44.5% of emails on the person route. I started by sending a
 ## What I learned
 
 - **Keep the router focused on the handoff.** Once I moved to one Reply Agent, the router no longer needed a primary intent label to decide whether an email needed action or a person. The Reply Agent can work out the individual jobs from the thread.
+- **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
 - **Use replies to understand the work.** Grouping inbound emails showed what customers talked about. Rep replies and warehouse records showed what it took to help them, which gave me a better basis for deciding what to build.
+- **Start evaluating early.** I start with a small review and record what the sample can tell me before expanding it.
 - **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
 - **Test a tool before keeping it in drafting.** I expected past replies to help, but the test showed no measurable improvement. Most failures needed a company fact, and old replies can contain prices or policies that have changed.
 - **Break down the score before adding more facts.** The overall pass rate stayed near half as I added reference material. Separating replies by whether they needed a company fact showed that simple replies were the strongest candidate for shadow testing.
 - **Check what data was available at the time.** I disabled order and quote lookups in historical tests because they return today’s data. I also added a cutoff after past-reply search returned examples sent after the email being tested.
 - **Look up quote facts on every run.** In one test, Quote Agent built a quote from chat memory without fresh lookups. Each run now looks up the customer and bundles, Portal+ calculates prices, and code blocks quotes that the current lookups don’t support.
+- **Organize project context like a repository.** I keep decision logs, evaluations, and implementation notes in a Claude Project. The Markdown history gives Claude context and gives me a record of why I made earlier decisions.
 
 ## Next steps
 
