@@ -25,9 +25,9 @@ I started by grouping incoming emails by topic. That helped me sort the inbox. I
 
 I paired customer emails with rep replies and checked warehouse records for work that happened outside the thread. That gave me a catalog of 195 jobs and a way to decide which ones need a person and which tools to build first. [How I built the job catalog](system/job-catalog.md)
 
-I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. A single Reply Agent can keep that context together, identify each job, choose which tools to use, and prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
+I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. I designed the Reply Agent to keep that context together, identify each job, choose which tools to use, and prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
-Moving to a single agent loop simplified the overall system design. I removed the handoffs between specialized agents from the design and dropped primary and secondary intent labels from routing. The router decides whether the email needs action and whether it needs a person. The Reply Agent identifies the individual jobs from the thread.
+Moving to a single agent loop simplified the overall system design. I removed the handoffs between specialized agents from the design and dropped primary and secondary intent labels from routing. The router decides whether the email needs action and whether it needs a person. The Reply Agent would identify the individual jobs from the thread.
 
 ## How it works
 
@@ -55,7 +55,7 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 
 ### Designing the workflow
 
-- **Keep the router focused on the handoff.** The router needs to know when to involve a person. The Reply Agent can use the full thread to work out the individual jobs.
+- **Keep the router focused on the handoff.** The router needs to know when to involve a person. I designed the Reply Agent to work out the individual jobs from the full thread.
 - **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
 - **Use replies to understand the work.** I use what reps did, including work outside the thread, to decide what tools to build.
 
