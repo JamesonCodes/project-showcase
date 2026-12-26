@@ -23,7 +23,7 @@ I started by grouping incoming emails by topic. To see what it actually took to 
 
 I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. A single Reply Agent can keep that context together, identify each job, choose which tools to use, and prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
-Moving to a single agent loop let me remove primary and secondary intent labels from routing. The router now decides whether the email needs action and whether it needs a person. The Reply Agent identifies the individual jobs from the thread.
+Moving to a single agent loop simplified the overall system design. I removed the handoffs between specialized agents from the design and dropped primary and secondary intent labels from routing. The router decides whether the email needs action and whether it needs a person. The Reply Agent identifies the individual jobs from the thread.
 
 ## How it works
 
