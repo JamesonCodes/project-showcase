@@ -47,4 +47,4 @@ The [November 6 gate](early-tagging-and-intent-tests.md#gate-1-advisory-can-wait
 
 This follow-up reused that sample with revised labels and added regression cases. The results are not combined. Rescoring the old v1.5 output with new labels is a retrospective comparison, not a new run.
 
-[Back to evaluation index](../README.md) · [Back to case study](../../README.md)
+[Back to evaluation index](../../README.md) · [Back to case study](../../../README.md)
