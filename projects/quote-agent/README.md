@@ -64,7 +64,9 @@ The comment ID serves as the idempotency key, and the workflow also checks for t
 
 ## Results and evidence
 
-**Early approximate observation.** Hands-on time was about 4 minutes before and about 15 seconds with the agent. This comparison measures rep effort.
+**Early approximate observations.** The manual workflow took about 4 minutes of hands-on rep time. The agent takes about 40 seconds to complete a quote and costs about $0.22 per quote.
+
+**Queue time.** Measurement is pending for both the manual and agent workflows.
 
 **Pilot milestone.** The pilot passed its gate on December 18, 2026, after I compared sampled agent quotes with what reps ended up with.
 
