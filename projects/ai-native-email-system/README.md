@@ -19,7 +19,9 @@ I led the architecture, technology selection, and implementation. I built the sh
 
 ## From email topics to jobs-to-be-done
 
-I started by grouping incoming emails by topic. To see what it actually took to help a customer, I paired each request with the rep’s reply and checked warehouse records for actions that might never appear in the thread. That’s how I built the catalog of 195 jobs. It gave me a way to flag work that needs a person and choose which tools to build first. [How I built the job catalog](system/job-catalog.md)
+I started by grouping incoming emails by topic. That gave me a way to sort the inbox, but I still couldn’t tell what a rep would have to do to resolve a request. The topic alone couldn’t tell me which tools or handoffs the work would require.
+
+I paired customer emails with the replies reps sent and checked warehouse records for work that happened outside the thread. That showed me what reps did after the email arrived, including work the customer never saw in the reply. I used those actions to build a catalog of 195 jobs and decide which needed a person and which tools to build first. [How I built the job catalog](system/job-catalog.md)
 
 I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. A single Reply Agent can keep that context together, identify each job, choose which tools to use, and prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
