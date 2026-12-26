@@ -2,7 +2,7 @@
 
 ## Discover jobs from email and reply pairs
 
-I built the catalog by studying what customers asked and how reps replied. It now has 195 jobs in 24 groups. On December 11, I split the mockup job into create and revise because they are handed off differently. The catalog still flags 41 jobs for a person. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
+The catalog now has 195 jobs in 24 groups. On December 11, I split the mockup job into create and revise because they are handed off differently. The catalog still flags 41 jobs for a person. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
 
 - **Build the sample.** I paired each inbound email with the next rep reply in the same conversation if it came within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies. In the 390-pair pilot, I sampled by who replied (reps, managers, or support). I joined the pairs to records from Snowflake models a teammate built. We checked a broader set of models for work that might be missing from the thread. Quotes, tasks, samples, tags, and deals were among the records we checked.
 - **Look for rare jobs.** The text-only sweep added 1,636 pairs. I sampled some pairs at random and sought out mail routed to a person, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Of the 2,026 pairs, 21% required no work.
@@ -11,11 +11,7 @@ I built the catalog by studying what customers asked and how reps replied. It no
 
 I estimated job frequency from the pilot and the randomly sampled pairs. The extra unusual emails helped find rare jobs and would have inflated their frequency estimates.
 
-In v1, I used a modified HDBSCAN method to cluster about 6,000 inbound email embeddings. An LLM proposed intent labels from messages near each cluster center. [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/)
-
 ## Jobs and earned autonomy
-
-I ranked the tool backlog by job volume and implementation feasibility. Order status lookup comes next.
 
 | Tier | Who starts and completes the work |
 | --- | --- |
@@ -34,8 +30,12 @@ I plan to use one configuration across reps and channels. I’ll give the agent 
 
 ## Tool priorities and reach estimates
 
-Order status is the next tool priority. Tracking, ship estimates, and production status together fully cover about 8% of email. I’ve requested read access and am still waiting for it. I can only test the lookups in shadow because they return current data.
+I rank the tool backlog by job volume and how feasible each tool is to build. Order status is next. Tracking, ship estimates, and production status together could fully cover about 8% of email.
 
 From 673 sampled emails, I estimate the agent could fully handle about 18% with its existing tools, about 38% with order status, and about 44% with quotes as well. These estimates describe which jobs the available tools would cover. Draft quality is measured separately.
+
+## Earlier intent discovery
+
+Before I built the job catalog from email and reply pairs, I used a modified HDBSCAN method to cluster about 6,000 inbound email embeddings. An LLM proposed intent labels from messages near each cluster center. [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/)
 
 [Back to the case study](../README.md)
