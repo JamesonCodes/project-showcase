@@ -10,12 +10,16 @@ A Front webhook captures inbound and outbound messages. The n8n pipeline looks u
 
 ## Classify inbound email
 
-The Sales Inbox Router reads each new inbound message and up to three preceding messages. In v2, one [Decisions API](https://developers.openai.com/api/docs/guides/decisions) call asks whether action is needed, whether a problem was reported, and how urgent it is. It also asks one yes/no question per approved `needs_person` item plus a catch-all for anything else that needs a person. The router records one decision per inbound email. In production, it logs the person-or-agent recommendation and applies the advisory “Can wait” tag. The tag is its only action in Front. Shadow runs only log recommendations.
+The Sales Inbox Router reads each new inbound message and up to three preceding messages. In v2, one [Decisions API](https://developers.openai.com/api/docs/guides/decisions) call asks whether action is needed, whether a problem was reported, and how urgent it is. It also asks one yes/no question per approved `needs_person` item plus a catch-all for anything else that needs a person.
 
-- **Routing.** A `needs_person` item score of at least 0.5 puts the email on the person route in the log. On the agent route, scores from 0.3 up to 0.5 flag the email for review. The catch-all leans toward a person.
-- **Agent tools.** Once enabled, the Reply Agent would work out which jobs the email contains. Each tool has a switch that controls what it can do. The job catalog informs both sets of controls and lives outside the router prompt.
+The router records one decision per inbound email. In production, it logs the person-or-agent recommendation and applies the advisory “Can wait” tag. The tag is its only action in Front. Shadow runs only log recommendations.
 
-The approved `needs_person` list covers 41 jobs across 10 items. Before rollout, I estimated from the catalog that about 12% of emails needing action would go to a rep. [Production routing results](../evaluations/router-production-2026-12-26.md) I flagged jobs I consider too risky for the Reply Agent to handle today. As I learn what the agent can handle reliably, I may revise the list and update the estimate. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
+- **Routing.** A `needs_person` item score of at least 0.5 puts the email on the person route in the log. If the email is on the agent route, a score of at least 0.3 and below 0.5 flags it for review. The catch-all leans toward a person.
+- **Agent tools.** Once enabled, the Reply Agent would work out which jobs the email contains. Each tool has a switch that controls what it can do. I keep the job catalog outside the router prompt and use it to guide both routing rules and tool controls.
+
+The approved `needs_person` list groups 41 jobs into 10 checks. I flagged work I still want a person to handle. The list covers complaints, discounts/credits/cancellations, mid-production changes, all rush and expedite requests for now, shipment problems, price exceptions, refunds and invoice corrections, packaging branding exceptions, compliance, and distributor channel conflicts.
+
+Before rollout, I estimated that about 12% of emails needing action would go to a rep. I may revise the list and the estimate as I learn what the Reply Agent can handle reliably. [Production routing results](../evaluations/router-production-2026-12-26.md)
 
 ## Hand off the work
 
