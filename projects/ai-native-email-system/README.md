@@ -47,6 +47,12 @@ From December 4 to 26, the router logged the person route for **19.8%** of email
 
 Rush checks fired on 44.5% of emails on the person route. I started by sending all rush requests to a person, so that’s the first rule I’ll revisit. The production figures measure routing share. Live decisions still need accuracy labels. [Production routing results](evaluations/router-production-2026-12-26.md)
 
+## What I learned
+
+- **Use replies to understand the work.** Grouping inbound emails showed what customers talked about. Rep replies and warehouse records showed what it took to help them, which gave me a better basis for deciding what to build.
+- **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
+- **Break down the score before adding more facts.** The overall pass rate stayed near half as I added reference material. Separating replies by whether they needed a company fact showed that simple replies were the strongest candidate for shadow testing.
+
 ## Next steps
 
 Starting shadow testing with simple replies is my leading option. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct. Order status is the next tool priority. I’ve requested read access so I can test current lookups in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
