@@ -6,7 +6,7 @@ import sys
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-OUT = Path(__file__).with_name("sales-email-quote-loop-a246ac4.gif")
+OUT = Path(__file__).with_name("sales-email-quote-loop-v2.gif")
 W, H, S = 1080, 464, 2
 BG, PANEL, TRACK = "#171717", "#262626", "#555555"
 WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
@@ -14,7 +14,7 @@ WHITE, SOFT, CORAL = "#faf9f8", "#c1bfbd", "#ff637d"
 SCENES = [
     (5, "One email, two jobs", "A customer writes to the sales team in Front."),
     (6, "Who should handle it?", "The router uses a decision model to check who should act."),
-    (8, "One agent, the right tools", "The Reply Agent identifies each job and calls the tools it needs."),
+    (11, "One agent, the right tools", "The Reply Agent identifies each job and calls the tools it needs."),
     (8, "The rep reviews the quote", "The draft shows how ordering more could lower the price per pair."),
     (9, "What happened next?", "The customer replies, “Let’s go with 250 pairs.”"),
     (10, "The next similar quote", "The ledger compares this quote with similar quotes at the same stage."),
@@ -77,8 +77,8 @@ def handoff(x, y, end, t):
     path([(x, y), (end, y)], t)
 
 
-def card(x, y, width, name, detail, accent=False):
-    panel(x, y, width, 102)
+def card(x, y, width, name, detail, accent=False, height=102):
+    panel(x, y, width, height)
     text(x, y-17, name, 26, WHITE, True)
     text(x, y+18, detail, 22, CORAL if accent else SOFT)
 
@@ -102,16 +102,17 @@ def inbox(t):
 def tools(t):
     card(210, 264, 300, "Reply Agent", "Reads the thread")
     for j, (tool, action, result) in enumerate([
-        ("Design request", "Submit the brief", "Brief submitted"),
-        ("Quote Agent", "Price the quote", "Quote ready"),
+        ("Portal+ via MCP", "Look up project details", "Project details found"),
+        ("Design request", "Submit revision brief", "Brief submitted"),
+        ("Quote Agent", "Prepare pricing", "Quote ready"),
     ]):
-        y = 202+124*j
+        y = 264+86*(j-1)
         p = t-.45-3*j
         # A single curved connection carries the call out and the result back.
-        curve = [(378+321*k/60, 264+(2*j-1)*(19+43*ease(k/60))) for k in range(61)]
+        curve = [(378+321*k/60, 264+(j-1)*(28+58*ease(k/60))) for k in range(61)]
         returning = p >= 1.45
         path(curve[::-1] if returning else curve, (p-1.45 if returning else p)/1.1)
-        card(874, y, 312, tool, result if returning else action, returning)
+        card(874, y, 312, tool, result if returning else action, returning, height=76)
 
 
 def scene(i, t):

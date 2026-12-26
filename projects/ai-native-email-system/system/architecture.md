@@ -32,6 +32,7 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ## Reply Agent tools
 
+- **Portal+ via MCP.** I connected the Reply Agent to our internal app, Portal+, through the Model Context Protocol (MCP). The agent can look up project details to use in a reply. Saving a draft in Portal+ would require write access and is a possible next step.
 - **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. It’s switched off for drafting. [Retrieval test and limitations](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies)
 - **Build Quote.** Reps use the [Quote Agent](../../quote-agent/README.md) live to create priced Portal+ quotes from a Front @mention. The Reply Agent’s Build Quote tool call is switched off.
 
