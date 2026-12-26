@@ -2,6 +2,10 @@
 
 I’m building a system to help Sock Club’s sales team manage incoming email and get the work behind each message done.
 
+![A customer asks for artwork and pricing. The router recommends the Reply Agent, which calls a design tool and Quote Agent. A rep reviews one draft. Rep edits inform future drafts, while customer outcomes guide the next suggested play.](diagrams/sales-email-flow.gif)
+
+*Synthetic example of the system I’m building toward. Routing and rep-triggered quotes are live. I’ve tested the Reply Agent offline and left it switched off. The learning loop is still a proposal.*
+
 ## Why I’m building it
 
 A customer emails us for updated artwork and pricing. The rep has to get the design revised and prepare a quote. They’re working from one conversation in Front, but those two jobs can take different tools or different people. I think of emails as containers for jobs.

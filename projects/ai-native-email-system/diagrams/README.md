@@ -2,6 +2,7 @@
 
 ## Designs
 
+- [Target workflow animation](sales-email-flow.gif) follows a synthetic email through two tool calls, rep review, and the proposed learning loop. [Editable Python source](sales-email-flow.py)
 - [v2 architecture, December 5, 2026](ai-native-sales-email-system-v2.png) shows the job-based router and single Reply Agent design at that point in development.
 - [Earlier multi-agent proposal](multi-agent-architecture-proposal.png) shows the original plan for the router to choose among specialized agents. I moved from that proposal to a single Reply Agent loop.
 
