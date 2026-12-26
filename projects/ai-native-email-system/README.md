@@ -79,6 +79,8 @@ The split that changed my plan came from the 142-email December 23 test. Simple 
 
 Starting shadow testing with simple replies is my leading option. I plan to use those results to decide which jobs qualify for live drafting. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct.
 
+For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. The goal is for it to be self-healing. When the Reply Agent misses a fact or encounters a gap, the system would use that miss to propose a new or revised entry for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent-2026-12-23.md#approved-answers)
+
 Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 
 ## Supporting materials
