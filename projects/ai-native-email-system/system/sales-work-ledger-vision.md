@@ -1,6 +1,6 @@
 # Sales work ledger vision
 
-The inbox router helps me decide who should handle an email. I want to extend the AI-Native Sales Email System so it can learn from what happened after each job and recommend what to do next. The ledger is a proposed Snowflake model with one record per job. There’s no scheduled rollout.
+I’m proposing a Snowflake model with one record per job, linked to the play used and the events that followed. There’s no scheduled rollout.
 
 ## Follow one quote job
 
@@ -10,7 +10,7 @@ The job catalog would give each record a stable job ID. I’d use Front events t
 
 ## How I’d score what happened after a play
 
-For each play, I’d record where the conversation or deal stood when the work happened. Then I’d look for the next event that shows progress in Front or Portal+, such as a quote sent, a proof approved, or an order placed. If the customer in the quote example goes straight to an order, I’d count that as progress even if they skipped the mockup. The order is something I can observe. It would take more evidence to tell whether the upsell changed the outcome.
+For each play, I’d record where the conversation or deal stood when the work happened. Then I’d look for the next event in Front or Portal+ that shows progress from that stage. If the customer in the quote example goes straight to an order, I’d count that as progress even if they skipped the mockup. The order is something I can observe. It would take more evidence to tell whether the upsell changed the outcome.
 
 I’d start with one default time window, then use historical data to set a window for each stage. I’d look at deals that progressed and set the window at the time by which about 80% of those deals reached a later event. If no qualifying event happens within the window, I’d mark the work as stalled.
 
@@ -22,9 +22,9 @@ The hardest part is linking an email to the right deal when an account has sever
 
 Once I have enough examples, I can compare quotes that included the upsell with quotes that didn’t, starting with similar deals at the same stage. I’d look at how often and how quickly each group reached the next qualifying event.
 
-I’d look at the work with the best outcomes for each job, whether a rep or an agent handled it. The system would use those examples to propose plays for people to review and approve. I’d use those outcomes to compare ways of doing the job and improve the play catalog across reps.
+For each job, the system would draw on the best outcomes from both rep and agent work to propose plays for people to review and approve. The comparison would help improve how the team does the job.
 
-A rep’s edit can show where a draft needed work. Even a draft that goes out unchanged can be followed by a stalled conversation. I’d use edits as feedback on the draft. The play’s score would come from what happened in the conversation or deal.
+Even a draft that goes out unchanged can be followed by a stalled conversation. I’d use rep edits to improve the draft and later events to score the play.
 
 The system could use that history to suggest the next best action for an open deal, either to a rep or to a future follow-up agent. The ledger would record which play was used and what happened next, so later recommendations could draw on that outcome too.
 
