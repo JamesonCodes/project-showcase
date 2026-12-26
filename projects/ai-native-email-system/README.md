@@ -29,9 +29,14 @@ Moving to a single agent loop simplified the overall system design. I removed th
 
 ## How it works
 
-When an email arrives in Front, the pipeline adds thread and customer context. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its person-or-agent recommendation. [System architecture](system/architecture.md)
+An email can take two paths after routing. A rep can handle it in Front and use tools like Quote Agent today. The planned Reply Agent path starts with the router and ends with a draft for the rep.
 
-The artwork-and-pricing example shows where assistance can start. For the pricing request, a rep can already @mention Quote Agent in Front, review the priced quote in Portal+, and send it. The rep still decides how to handle the artwork request. [Quote Agent case study](../quote-agent/README.md)
+1. **Capture the email.** When a message arrives in Front, the pipeline adds thread and customer context.
+2. **Decide who should handle it.** The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs whether it recommends a rep or the Reply Agent. [System architecture](system/architecture.md)
+3. **Help the rep do the work.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md)
+4. **Draft when the jobs qualify.** In the planned flow, the router would trigger the Reply Agent for work on the agent route. The agent would read the thread, identify each job, use permitted tools, and prepare one draft. In shadow, drafts would be scored without sending them to customers. Once live drafting is enabled, a draft would appear in Front only if every job in the email qualifies. A rep would review and send it. The Reply Agent has been tested offline and is switched off. [Job catalog and rollout](system/job-catalog.md)
+
+### What a routing replay changed
 
 **Sanitized historical replay.** A customer said the design tool kept changing their logo color. They didn’t explicitly ask for help, so an early router replay marked the message as needing no action despite detecting a problem. In the original conversation, the rep offered to submit the revisions and asked which color to use. I changed the rule to send reported problems like this to a person for review. Three later versions routed that same email to a person. I still need to test whether the rule catches similar issues in fresh mail. [Full routing replay](evaluations/router-historical-replay.md)
 
@@ -76,9 +81,7 @@ The split that changed my plan came from the 142-email December 23 test. Simple 
 
 ## Next steps
 
-Starting shadow testing with simple replies is my leading option. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct.
-
-I plan to use shadow results to approve live drafting job by job. A draft would appear in Front only if every job in the email qualifies. A rep would still review and send it.
+Starting shadow testing with simple replies is my leading option. I plan to use those results to decide which jobs qualify for live drafting. First, the Reply Agent needs access to earlier automated sequence emails and a reliable way to tell whether a customer is a distributor or buys direct.
 
 Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 
