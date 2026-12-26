@@ -76,7 +76,7 @@ The comment ID serves as the idempotency key, and the workflow also checks for t
 
 ## Decisions and lessons
 
-- **AI plans, code writes.** In the prototype, the model picked price breaks and n8n did the math. Moving pricing into Portal+ removed the risk of transcribing price breaks and kept pricing in one system.
+- **AI plans, code writes.** I gave the planner read-only access and put code checks in front of a fixed chain of MCP writes. That made the write path deterministic and gave me control over what gets written and when, so I could work within the MCP server’s write timing constraints. In the prototype, the model picked price breaks and n8n did the math. Moving pricing into Portal+ removed the risk of transcribing price breaks and kept pricing in one system.
 - **The @mention is the approval.** I use the rep's request as approval to create the quote. The rep still reviews it before sending.
 - **Check the final price.** Several designs of one product were priced as one design, which produced a quote that was too low even though the plan was correct. I fixed it, added a regression case, and added a check that reads back actual prices.
 - **Turn pilot bugs into regression cases that day.** Multi-line comments broke a database query, and trimming an email cut an emoji in half and stopped a run. Real inputs exposed both bugs.
