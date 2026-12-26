@@ -10,7 +10,7 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 
 | Field | Value |
 | --- | --- |
-| Documentation status | Documentation draft |
+| Documentation status | Published |
 | Project status as of December 26, 2026 | In active development. The router is live and applies an advisory “Can wait” tag. It logs person-or-agent decisions. Rep-triggered quoting is live. The Reply Agent was tested offline and is switched off. |
 
 ## My contribution
