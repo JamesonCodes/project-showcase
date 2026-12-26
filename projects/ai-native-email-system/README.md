@@ -31,12 +31,9 @@ Moving to a single agent loop simplified the overall system design. I removed th
 
 ## How it works
 
-An email can take two paths after routing. A rep can handle it in Front and use tools like Quote Agent today. The planned Reply Agent path starts with the router and ends with a draft for the rep.
-
-1. **Capture the email.** When a message arrives in Front, the pipeline adds thread and customer context.
-2. **Decide who should handle it.** The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs whether it recommends a rep or the Reply Agent. [System architecture](system/architecture.md)
-3. **Help the rep do the work.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md)
-4. **Draft when the jobs qualify.** In the planned flow, the router would trigger the Reply Agent for work on the agent route. The agent would read the thread, identify each job, use permitted tools, and prepare one draft. In shadow, drafts would be scored without sending them to customers. Once live drafting is enabled, a draft would appear in Front only if every job in the email qualifies. A rep would review and send it. The Reply Agent has been tested offline and is switched off. [Job catalog and rollout](system/job-catalog.md)
+1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
+2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md)
+3. **Draft a reply when the jobs qualify.** I’ve tested the Reply Agent offline, and it’s currently switched off. Once enabled, the router would trigger it to identify the jobs in the thread, use permitted tools, and prepare one draft. A draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md)
 
 ### What a routing replay changed
 
@@ -58,16 +55,16 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 
 ### Designing the workflow
 
-- **Keep the router focused on the handoff.** Once I moved to one Reply Agent, the router no longer needed a primary intent label to decide whether an email needed action or a person. The Reply Agent can work out the individual jobs from the thread.
+- **Keep the router focused on the handoff.** The router needs to know when to involve a person. The Reply Agent can use the full thread to work out the individual jobs.
 - **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
-- **Use replies to understand the work.** Grouping inbound emails showed what customers talked about. Rep replies and warehouse records showed what it took to help them, which gave me a better basis for deciding what to build.
+- **Use replies to understand the work.** I use what reps did, including work outside the thread, to decide what tools to build.
 
 ### Testing what works
 
 - **Start evaluating early.** I start with a small review and record what the sample can tell me before expanding it.
 - **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
-- **Test a tool before keeping it in drafting.** I expected past replies to help, but the test showed no measurable improvement. Most failures needed a company fact, and old replies can contain prices or policies that have changed.
-- **Break down the score before adding more facts.** The overall pass rate stayed near half as I added reference material. Separating replies by whether they needed a company fact showed that simple replies were the strongest candidate for shadow testing.
+- **Test a tool before keeping it in drafting.** Past replies can help with tone, but I keep company facts separate because prices and policies can change.
+- **Break down the score before adding more facts.** Scoring different kinds of replies separately helped me see which work was ready to test in shadow.
 - **Check what data was available at the time.** I disabled order and quote lookups in historical tests because they return today’s data. I also added a cutoff after past-reply search returned examples sent after the email being tested.
 
 ### Keeping information current
@@ -79,7 +76,7 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 
 Starting shadow testing with simple replies is my leading option. I plan to use those results to decide which jobs qualify for live drafting.
 
-For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. The goal is for it to be self-healing. When the Reply Agent misses a fact or encounters a gap, the system would use that miss to propose a new or revised entry for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent-2026-12-23.md#approved-answers)
+For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. When the Reply Agent misses a fact, I want the system to propose an addition or correction for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent-2026-12-23.md#approved-answers)
 
 Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 
