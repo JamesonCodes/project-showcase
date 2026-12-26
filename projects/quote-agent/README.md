@@ -8,7 +8,7 @@ I built Quote Agent to turn a sales rep's @mention in Front into a priced quote 
 | --- | --- |
 | Documentation status | Documentation draft |
 | Project status | Live in production |
-| My role | Designed and built the n8n workflow and its evaluations |
+| My role | Designed and built Quote Agent in n8n and developed its evaluations |
 | Rollout | I built the Portal+ write version on December 8, 2026. The pilot opened December 11. I opened it to all of sales on December 21. |
 | Tools | n8n Cloud, Front (webhook, API, and MCP), the company’s MCP server, OpenRouter, and Supabase (Postgres) |
 
