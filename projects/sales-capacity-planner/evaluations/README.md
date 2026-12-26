@@ -4,23 +4,23 @@
 
 These evaluations used **real internal email data**. Raw messages, manual reference labels, and customer communications remain private.
 
-## Find an evaluation
+## Evaluation index
 
 | Evaluation | Scope | What it checks |
 | --- | --- | --- |
-| [Prompt comparisons](#classifier-prompt-comparisons) | 156 manually labelled messages | Matching labels and category proportions |
+| [Prompt comparisons](#classifier-prompt-comparisons) | 156 manually labelled messages | Agreement with manual labels and differences in category proportions |
 | [Backfill audit](#full-backfill-audit) | 40 sampled records from 3,579 messages | Agreement with an AI reviewer and consistent labelling |
 | [How distinct are the categories?](#how-distinct-are-the-categories) | 420 labelled messages | How much category text overlaps |
-| [Grouping emails without preset categories](#grouping-emails-without-preset-categories) | 1,985 emails after removing duplicates | Exploring how emails group into types |
+| [Grouping emails without preset categories](#grouping-emails-without-preset-categories) | 1,985 emails after removing duplicates | Which message types emerge without preset categories |
 | [Checking snapshot totals](#checking-snapshot-totals) | 13,117 messages | Whether records are accounted for |
 
-These checks do not measure business impact or confirm that estimated hours are accurate. Sources are my internal prompt documentation, historical classification audit, embedding analyses, and snapshot notes.
+These checks do not measure business impact or confirm that estimated hours are accurate. I drew on internal prompt documentation, the backfill audit, embedding analyses, and snapshot notes.
 
 ## Classifier prompt comparisons
 
-- **Reference:** One account manager's manually labelled time-study log, updated to use the current six categories.
+- **Reference:** One account manager’s manually labelled time-study log, updated to use the six categories in this comparison.
 - **Sample:** 156 messages with both a manual label and an AI label.
-- **Reviewed:** September 22–23, 2026, by reviewing messages directly. The test did not run through the full automated process.
+- **Reviewed:** I reviewed the messages directly on September 22–23, 2026. The full automated process was outside the scope of this test.
 
 ### Results
 
@@ -55,7 +55,7 @@ The original notes did not report a gap for Internal.
 
 ## Full backfill audit
 
-- **Run:** October 7, 2026; v7 with ten Claude Opus subagents. Backfill means classifying the historical messages.
+- **Run:** On October 7, 2026, I used v7 with ten Claude Opus subagents to classify historical messages.
 - **Historical processing:** 3,579 messages across 1,062 conversations; all task names were on the approved list.
 - **Audit:** A separate read-only AI agent reviewed 40 randomly selected records.
 
@@ -96,7 +96,7 @@ The similarity analysis pointed to a different category overlap than the actual 
 ## Grouping emails without preset categories
 
 - **Date and sample:** October 2, 2026; 1,985 email embeddings after removing duplicates.
-- **Method:** Unsupervised clustering in two passes. UMAP reduces the number of dimensions in the embeddings; HDBSCAN groups similar messages. No categories were supplied in advance.
+- **Method:** Unsupervised clustering in two passes. UMAP reduced the number of dimensions in the embeddings. HDBSCAN grouped similar messages. No categories were supplied in advance.
 
 ### Results
 
@@ -136,8 +136,8 @@ The similarity analysis pointed to a different category overlap than the actual 
 
 ## Checks after changes and remaining gaps
 
-I also reran a small, known set of cases (regression fixtures) after query changes to check for unexpected differences.
+After query changes, I reran a small set of known cases to check for unexpected differences.
 
 - **New reference set:** Needed for the next prompt evaluation.
 - **Broader coverage:** Testing across more roles and collecting more time studies would show whether the approach works beyond the original sample.
-- **Business outcomes:** Time saved and leadership decisions changed have not been recorded.
+- **Business outcomes:** The evaluation record contains no measurements of time saved or examples of leadership decisions that changed.
