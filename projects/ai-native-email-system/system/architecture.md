@@ -1,6 +1,6 @@
 # System architecture
 
-The router went live December 4, 2026. Config v2.2.2, in use since December 11, switched on rep-triggered quoting. Quote Agent opened to all of sales December 21. The Reply Agent has been tested offline and is switched off.
+The router went live December 4, 2026. Config v2.2.2, in use since December 11, switched on rep-triggered quoting. Quote Agent opened to all of sales December 21.
 
 The stack includes Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, Supabase, and Snowflake.
 
@@ -12,7 +12,7 @@ A Front webhook captures inbound and outbound messages. The n8n pipeline looks u
 
 The Sales Inbox Router reads each new inbound message and up to three preceding messages. In v2, one [Decisions API](https://developers.openai.com/api/docs/guides/decisions) call asks whether action is needed, whether a problem was reported, and how urgent it is. It also asks one yes/no question per approved `needs_person` item plus a catch-all for anything else that needs a person.
 
-The router records one decision per inbound email. In production, it logs the person-or-agent recommendation and applies the advisory “Can wait” tag. The tag is its only action in Front. Shadow runs only log recommendations.
+The router records one decision per inbound email. In production, it logs the person-or-agent recommendation and applies the advisory “Can wait” tag. The tag is its only action in Front. In router shadow runs, the router only logs recommendations.
 
 - **Routing.** A `needs_person` item score of at least 0.5 puts the email on the person route in the log. If the email is on the agent route, a score of at least 0.3 and below 0.5 flags it for review. The catch-all leans toward a person.
 

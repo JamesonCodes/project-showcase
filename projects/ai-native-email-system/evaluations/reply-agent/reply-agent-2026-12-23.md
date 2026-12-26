@@ -40,7 +40,7 @@ I reviewed 77 failures from the fresh emails with Claude’s help grouping the d
 
 Four of 40 verdicts changed on a re-score. The judge can also pass a polite reply that misses a sales opportunity. In four of the first 13 passes, the rep offered samples and the draft did not.
 
-Before shadow testing, the agent needs access to earlier automated sequence emails and a reliable way to distinguish distributors from customers who buy direct.
+At the time of this evaluation, I identified two gaps to address before shadow testing. The agent needed access to earlier automated sequence emails and a reliable way to distinguish distributors from customers who buy direct.
 
 ## Find Similar Replies
 
