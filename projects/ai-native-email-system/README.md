@@ -80,7 +80,7 @@ For replies that need company facts, I’m building and testing a knowledge base
 
 Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
 
-Longer term, I want the system to learn from what happened after each sales job. The sales work ledger would record which plays reps and agents used and which deals moved forward afterward. Over time, I’d use that history to recommend the next best action for an open deal based on what worked in similar situations. Each new outcome would give the system more evidence for future recommendations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
+Longer term, I want the system to learn from what happened after each sales job. The sales work ledger would record the play a rep or agent used, then check whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. Over time, I’d use that history to recommend the next best action for an open deal based on what worked in similar situations. Each new outcome would give the system more evidence for future recommendations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
 
 ## Supporting materials
 
