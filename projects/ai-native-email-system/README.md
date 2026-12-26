@@ -5,7 +5,7 @@ I’m building a system that routes Sock Club’s sales email. The router decide
 | Field | Value |
 | --- | --- |
 | Documentation status | Documentation draft |
-| Project status | Active development. Router v2.2.1 has been live since December 4, 2026. It routes, logs, and applies the advisory “Can wait” tag. Customer sending is disabled. The rep-triggered Quote Agent is live. The Reply Agent and its Build Quote tool call are both switched off. |
+| Project status | Active development as of December 26, 2026. The router went live December 4. Router config v2.2.2 has been in use since December 11 and only switched on rep-triggered quoting. Quote Agent opened to all of sales December 21. The Reply Agent has been tested offline and is switched off. |
 | Tools | Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, Supabase, and Snowflake |
 
 ## The problem
@@ -19,17 +19,19 @@ Emails are just containers for jobs. One email can contain several jobs. A reque
 ## My contribution
 
 - **Personal responsibilities.** I’ve taken the project from the initial idea through architecture, technology selection, and implementation. I organized the system around jobs, built the shared context and routing pipeline, and discovered jobs from inbound emails and rep replies using LLM extraction, embedding clustering, and my own review.
-- **AI assistance.** I used Claude to speed up implementation and review logged decisions for missing categories and mistakes in deciding which emails needed action.
+- **AI assistance.** I used Claude to help implement the system, review routing decisions, and build and run the Reply Agent tests. I set the evaluation question and pass thresholds, checked a sample of the judge’s calls, and made the rollout decisions.
 
 ## How it works
 
 1. **Capture.** The pipeline saves Front messages with their thread and customer context.
 2. **Understand.** The router uses AI to assess whether an inbound email needs action, reports a problem, is urgent, or involves work that needs a person.
 3. **Decide.** Rules use those scores to choose “Can wait,” a rep, or the Reply Agent. Borderline agent decisions are flagged for review.
-4. **Do the work.** The Reply Agent is built and switched off. I’ll test it in shadow first. When enabled, it will prepare a reply and call permitted tools. A rep will review and send.
+4. **Do the work.** I tested the Reply Agent offline. If a job qualifies for live drafting, the agent will prepare a reply and use permitted tools. A rep will review and send every reply.
 5. **Learn.** I review routing decisions and use backtests to refine the rules. I plan to use draft reviews and job outcomes to guide future changes.
 
 <img width="2840" height="2000" alt="Sales email system v2 architecture showing the router, job catalog, and Reply Agent" src="diagrams/ai-native-sales-email-system-v2.png" />
+
+*The v2 diagram shows the design as of December 5, 2026. Quoting by @mention is now live, Find Similar Replies is off in drafting, the Reply Agent has been tested offline, and the catalog has 195 jobs.*
 
 ### Capture and enrich emails
 
@@ -46,7 +48,7 @@ The approved `needs_person` list covers 41 jobs across 10 items. Under the curre
 
 ### Hand off the work
 
-The router is the Reply Agent’s only trigger. The agent prepares one draft reply and one internal note. In shadow testing, a person will review every draft. The agent’s Front identity can create drafts and comments only.
+The router is the Reply Agent’s only trigger. When enabled, the agent would prepare one draft reply and one internal note. In planned shadow testing, the AI judge will score each draft using what the rep sent as context, and I’ll spot-check the verdicts. The agent’s Front identity can create drafts and comments only.
 
 Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
@@ -54,8 +56,8 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ### Reply Agent tools
 
-- **Find Similar Replies.** Uses vector search to find a handful of similar inbound emails and gives the Reply Agent the replies our reps sent. The agent uses those examples to shape the draft’s tone and structure and gets prices and dates from live tools. I plan to test ranking that favors recent replies, replies associated with better outcomes, or replies from specific reps, along with other ways to improve ranking and retrieval. I’ll keep the tool only if it improves draft scores on the agent’s eval set.
-- **Build Quote.** The first task tool, rebuilt from the [Quote Agent](../quote-agent/README.md). Reps can trigger Quote Agent from Front to create priced Portal+ quotes. The Reply Agent’s Build Quote tool call is switched off. In the planned Phase 1 shadow test, the tool would log the request and the draft would ask the rep to run the quote.
+- **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. I said I’d keep it in drafting only if it improved draft scores. The offline test found no measurable benefit, so I switched it off in drafting and kept it available for checking what reps tell customers. [Retrieval test and limitations](evaluations/reply-agent-2026-12-23.md#find-similar-replies)
+- **Build Quote.** Reps use the [Quote Agent](../quote-agent/README.md) live to create priced Portal+ quotes from a Front @mention. The Reply Agent’s Build Quote tool call is switched off.
 
 ### A routing decision from a historical replay
 
@@ -79,7 +81,7 @@ I also set up a path to flag similar complaints for our product and development 
 
 ### Discover jobs from email and reply pairs
 
-I built a catalog of 194 jobs in 24 groups by studying what customers asked and how reps replied. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
+I built the catalog by studying what customers asked and how reps replied. It now has 195 jobs in 24 groups. On December 11, I split the mockup job into create and revise because they are handed off differently. The catalog still flags 41 jobs for a person. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
 
 - **Build the sample.** I paired each inbound email with the next rep reply in the same conversation within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies. In the 390-pair pilot, I sampled by who replied (reps, managers, or support). I joined the pairs to records from Snowflake models a teammate built. We checked a broader set of models for work that might be missing from the thread. Quotes, tasks, samples, tags, and deals were among the records we checked.
 - **Look for rare jobs.** The text-only sweep added 1,636 pairs. It included a random sample and deliberately sought out human-routed mail, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Of the 2,026 pairs, 21% required no work.
@@ -92,9 +94,7 @@ In v1, I used a modified HDBSCAN method to cluster about 6,000 inbound email emb
 
 ## Jobs and earned autonomy
 
-The catalog tracks 194 jobs with a `needs_person` flag per job. I also used the discovery exercise to build a tool backlog and estimate how implementing those tools could change the share of jobs completed by the Reply Agent versus by a person. These are planning estimates. I’ll need live completion data to see how much work actually shifts.
-
-I ranked the backlog by job volume and implementation feasibility. Order and shipment status lookup comes first, and write access to the order system would unblock six of the top ten items.
+I ranked the tool backlog by job volume and implementation feasibility. Order status lookup comes next.
 
 | Tier | Who starts and completes the work |
 | --- | --- |
@@ -103,18 +103,37 @@ I ranked the backlog by job volume and implementation feasibility. Order and shi
 | 2: System-triggered assistance | The system starts and prepares the job, and a person completes it |
 | 3: Bounded autonomy | The system initiates and completes within defined policy |
 
-I’ve paused per-job autonomy decisions until the Reply Agent runs in shadow. I’ll use the shadow results to weigh risk, recoverability, output quality, and which actions still need a person.
+I considered putting a job classifier before drafting and dropped it because the router already decides between a person and the agent. I plan to have the Reply Agent tag each ask with a catalog job in its output and have code validate those tags.
+
+I plan to test every ready job together in shadow and enable live drafting by job. A draft would post only when every job in the email is approved. The bar to enter shadow is about 67% of drafts doing the job. For live drafting, a job needs at least 20 scored drafts, with at least 80% needing light edits or none and no invented facts. I’ll judge rare jobs as a group. The job tags and posting gate are planned.
+
+I plan to use one configuration across reps and channels, pass customer type as context, and score it separately. Rep seniority won’t affect example weights, and the scores won’t be used to rank reps.
 
 ## Decisions and lessons
 
 - **Keep the router focused on the handoff.** I originally designed the router to pick a specialized agent. Once I moved to one Reply Agent, the handoff came down to two questions. Does this email need action? Does it need a person? The primary intent label had no effect on that decision, so I dropped it. The Reply Agent can identify the jobs and choose tools using the full thread. [Earlier multi-agent proposal](diagrams/multi-agent-architecture-proposal.png)
 - **Use the rep’s work to decide what to build.** Inbound email clusters reflected topic and tone. The replies and pilot warehouse records helped me see the work the requests led to. I used that catalog to flag jobs I want a person to handle and rank the tool backlog by how often the work comes up and how feasible it is to build.
-- **Use decision models like smart if statements.** I moved routing and classification to OpenAI’s Decisions API with System 1 models instead of an LLM. The models interpret messy emails and give me consistent decisions I can use to drive the workflow.
-- **Start evaluating early.** I start with a small review and record what the sample can tell me before expanding it.
-- **Keep chat memory for the rep’s asks.** In one Quote Agent test, it built a quote from chat memory without fresh lookups. Every run now looks up the customer and price sets live. Code blocks any quote that the current run’s lookups don’t support. The Reply Agent has no chat memory.
-- **Organize project context like a repository.** I keep decision logs, evaluations, and implementation notes in a Claude Project. The Markdown history gives Claude context and gives me a record of why I made earlier decisions.
+- **Score whether the draft did the job.** A rep’s reply helps establish what the customer needed and how the conversation ended. Some replies rely on calls or systems the agent cannot see, and an independently written draft can still do the job.
+- **Test a tool before keeping it in drafting.** I expected past replies to help. Most failures needed a company fact, and facts from older replies can go stale. The model mostly handled tone and structure on its own.
+- **Break down the score before adding more facts.** Overall performance stayed near half as I added reference material. The split by whether a reply needed a company fact showed where shadow testing might be useful.
+- **Check what data was available at the time.** Order and quote lookups return current data, so I disabled them for historical tests. I also added a date cutoff to past-reply search after it returned replies sent after the test emails.
+- **Keep chat memory for the rep’s asks.** In one Quote Agent test, it built a quote from memory without fresh lookups. Each run now looks up the customer and bundles live, and Portal+ calculates prices. Code blocks quotes the current lookups don’t support. The Reply Agent has no chat memory.
 
 ## Progress and evidence
+
+### Reply Agent offline evaluation
+
+Simple replies passed 87% of the time in the 142-email approved-answers test. Replies that needed a company fact passed about a third of the time. Simple replies, mainly lost deals, follow-ups, sample offers, and artwork requests, made up about 18% of the emails needing a reply in that sample. Simple replies cleared the threshold for shadow testing. The agent as a whole fell short.
+
+The first drafts passed about a third of the time. Find Similar Replies made no measurable difference. A fact sheet nearly doubled the pass rate on the emails I tuned on, but the rate was about half on unseen emails. Adding facts and then testing 132 approved answers across 15 topics produced no measurable lift. The approved answers are still separate from the agent. [December 23 Reply Agent evaluation](evaluations/reply-agent-2026-12-23.md)
+
+### Router in production, December 4 to 26
+
+The production routing log shows that the router logged the person route for 19.8% of emails needing action, above the December 4 fresh-pool share of 15% and my catalog estimate of about 12%. The reported-problem rule, which my estimate excluded, accounts for about 2 percentage points. Excluding it brings the live share to 17.8%. Rush checks fired on 44.5% of emails on the person route. Sending all rush requests to a person was my starting rule, and it’s the first I’ll revisit.
+
+These are routing shares. Live decisions haven’t been labeled for accuracy. The person-or-agent decision is logged, and the advisory “Can wait” tag is the router’s only action in Front.
+
+### December 4 router evaluation
 
 The biggest change in the December 4 holdout was fewer unnecessary handoffs to reps. An LLM judge scored the holdout using both the inbound email and the rep’s actual reply. I reviewed every routing disagreement and found 0 to 1 v2 misses under the approved list. The run produced 97 usable results out of 100. Only four emails in the random sample needed a person, so most of the evidence about missed handoffs came from the targeted samples. I treat the comparison as directional. [December 4 evaluation methods and caveats](evaluations/router-v2-jobs-2026-12-04.md)
 
@@ -123,8 +142,6 @@ The biggest change in the December 4 holdout was fewer unnecessary handoffs to r
 | Caught among 28 emails the judge said needed a person | 20 | 22 |
 | Sent to a person unnecessarily | 24 | 3 |
 | Missed emails that needed action, in the 50-email random slice | 5 | 3 |
-
-In the full fresh pool, v2 sent 15% of random emails that needed action to a person, compared with my catalog estimate of about 12%.
 
 In a separate 42-email tagging check, v2.2 routed all 12 emails that needed action for handling. It also routed 2 of 15 can-wait emails for handling, as v2.0 did. The larger unlabeled set was not retested. I haven’t measured end-to-end job completion or time savings.
 
@@ -139,7 +156,15 @@ I labeled the December 1 intent set and the November tagging evaluations. [v1 ev
 | v1 intent review, as of December 1 | v1.9 got 24 of 114 primary intents wrong and missed 17 of 71 secondary asks. | Both exceeded the 5% bar on the relabeled 119-email set. v1.10 and v1.11 performed worse overall and stayed off. |
 | v1 person-versus-agent replay | 25 of 96 emails previously routed to an agent moved to a person. | The v1 rule sent emails to a person if an identified primary or secondary item required human handling. The replay used the labeled set. |
 
+## Next steps
+
+Starting shadow with simple replies is my leading option. Before shadow, I need to give the agent access to earlier automated sequence emails and reliably identify whether a customer is a distributor or buys direct.
+
+Order status is the next tool priority. Tracking, ship estimates, and production status together fully cover about 8% of email. I’ve requested read access and am still waiting for it. I can only test the lookups in shadow because they return current data.
+
+From 673 sampled emails, I estimate the agent could fully handle about 18% with its existing tools, about 38% with order status, and about 44% with quotes as well. These estimates describe which jobs the available tools would cover. Draft quality is measured separately.
+
 ## Supporting materials
 
 - [Diagrams](diagrams/README.md)
-- [Evaluations and evidence register](evaluations/README.md)
+- [Evaluations](evaluations/README.md)
