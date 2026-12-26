@@ -42,13 +42,9 @@ An email can take two paths after routing. A rep can handle it in Front and use 
 
 ## Progress and evidence
 
-### What changed in routing
+### What live routing showed
 
-In the December 4 holdout, the number of emails routed to a rep unnecessarily fell from **24 to 3** between v1.9.1 and v2. The holdout used targeted samples and judge labels, so I treat the comparison as directional. [December 4 routing evaluation](evaluations/router-v2-jobs-2026-12-04.md)
-
-From December 4 to 26, the router logged the person route for **19.8%** of emails that needed action, above the **15%** in the December 4 test and my catalog estimate of about **12%**.
-
-Rush checks fired on 44.5% of emails on the person route. I started by sending all rush requests to a person, so that’s the first rule I’ll revisit. The production figures measure routing share. Live decisions still need accuracy labels. [Production routing results](evaluations/router-production-2026-12-26.md)
+From December 4 to 26, the router recommended a rep for about one in five emails that needed action. Rush requests flagged many of those emails. I started with a rule that sends every rush request to a person, so that’s the first rule I’ll revisit. The log shows how often the router recommended a rep. I still need to label live decisions to see whether those recommendations were right. [Production routing results](evaluations/router-production-2026-12-26.md)
 
 ### The draft tests changed where I’d start
 
