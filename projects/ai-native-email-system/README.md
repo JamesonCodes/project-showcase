@@ -57,7 +57,7 @@ I considered starting a silent run with just the easy replies. But one email can
 
 On December 28, I tried the expanded knowledge base and the old fact sheet on the same 126 emails. For replies that needed a fact, the pass rate went from **27% to 47%**. Fewer drafts made unsupported claims, too.
 
-In a separate test with more answers and a new prompt, the agent reached my bar for a silent run. I then let it open just the topics it needed. Quality held up and the drafts cost less. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
+In a separate test with more answers and a new prompt, **67% of drafts passed**, meeting my threshold for a silent run. I then let the agent open only the topics it needed. On the same emails, quality held steady at 69% while the cost per draft dropped from about 17 cents to 6–7 cents. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
 
 ## What I learned
 
