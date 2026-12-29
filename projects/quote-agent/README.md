@@ -1,28 +1,32 @@
 # Quote Agent
 
-I built Quote Agent to turn a sales rep's @mention in Front into a priced quote in Portal+, the company's internal quoting system. The rep reviews the quote and sends the PDF.
-
-## Metadata
+I built Quote Agent to help Sock Club’s sales reps prepare quotes without waiting in the sales support queue. A rep can @mention the agent in Front to create a priced quote in Portal+, our internal quoting system. The rep reviews the quote and sends the PDF to the customer.
 
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
 | Project status | Live in production |
 | My role | Designed and built Quote Agent in n8n and developed its evaluations |
-| Rollout | I built the Portal+ write version on December 8, 2026. The pilot opened December 11. I opened it to all of sales on December 21. |
+| Rollout | I added Portal+ writes on December 8, 2026, started the pilot on December 11, and opened access to all of sales on December 21. |
 | Tools | n8n Cloud, Front (webhook, API, and MCP), the company’s MCP server, OpenRouter, and Supabase (Postgres) |
 
-## Problem and solution
+## Why I built it
 
-Preparing quotes is a frequent job for the sales team. Before Quote Agent, an account manager would read the request in Front, @mention a sales support rep in a comment, and add context before handing off the conversation. Support built the quote in Portal+, downloaded the PDF, attached it to a Front comment with context, and reassigned the conversation. Requests could sit in the support queue behind competing tasks before anyone started the quote.
+Preparing quotes is a frequent job for the sales team. An account manager would read a request in Front, @mention a sales support rep in a comment, and add context before handing off the conversation. Support would build the quote in Portal+, download the PDF, attach it to a Front comment with context, and reassign the conversation.
 
-I kept the Front @mention so the team could adopt Quote Agent using a habit they already had. A rep can now @mention the agent in the same conversation and say “Quote this.” If the request is unclear, the agent asks in Front and waits for the rep to @mention it again before creating anything in Portal+. Once it has enough information, it creates the quote group and posts a short Front comment with the Portal+ link, line items, prices, and up to three things to check. The rep reviews the quote, downloads the PDF from Portal+, and sends it.
+The request could sit behind other work in the support queue before anyone started the quote. Reps already knew how to ask for a quote with an @mention, so I kept that interaction and changed who prepared it.
+
+Now a rep can @mention Quote Agent in the same thread and say “Quote this.” If the request is unclear, the agent asks a question in Front and waits for another @mention before creating anything in Portal+.
+
+Once it has enough information, the agent creates a quote group and posts a short Front comment with the Portal+ link, line items, prices, and up to three things to check. The rep reviews the quote, downloads the PDF from Portal+, and sends it.
 
 ## My contribution
 
-I designed and built the workflow, integrations, and decision logic. I started by analyzing six months of real quotes and grouping them by how the team built them. A small set of patterns accounted for about 80–90% of the quote configurations I analyzed, so I built for those patterns and left unusual quotes with reps. The analysis also gave me defaults that matched existing practice, such as rounding up to the minimum.
+I designed and built the n8n workflow, integrations, and decision logic. I started by grouping six months of real quotes by how the team built them. A few patterns accounted for about 80–90% of the configurations I analyzed. I built for those patterns, left unusual quotes with reps, and used existing practices like rounding up to the minimum as defaults.
 
-I built a 24-case evaluation from real first requests and used what the team actually quoted as the answer key. I ran the evaluation, fixed the misses, and ran it again. During the pilot, I compared each sampled quote with what the rep ended up with and added pilot bugs to the regression set.
+During development, I built a 24-case evaluation from real initial quote requests. I used the team’s actual quotes as the answer key, fixed the misses, and reran the tests.
+
+In production, I wanted to know what reps changed. During the pilot, I compared each sampled quote with the version the rep ended up with and added bugs to the regression set.
 
 - **Collaborators:** Ryu Watanabe developed the MCP server tools. Joshua Varghese developed the initial skills that informed the agent's system prompt.
 - **AI assistance during development:** I used AI to brainstorm the initial architecture and speed up implementation.
@@ -53,16 +57,48 @@ flowchart TD
 
 | Component | What it does |
 | --- | --- |
-| Front and n8n Cloud | Verify the webhook signature and load the @mention comment and the last six conversation messages. The comment takes precedence when they conflict. |
-| Planner | Uses Claude Sonnet 5.5 through OpenRouter at temperature 0.1 with a maximum of 20 iterations. It uses 13 read-only tools to look up the customer, products, and packaging, then returns a structured plan or asks questions. DeepSeek repairs malformed structured output. |
-| Validation and writes | Code checks the plan and blocks it unless the current run looked up the customer and bundles live. A fixed chain of separate MCP nodes writes to Portal+, which calculates the prices. |
-| Supabase | Stores the run log, off/shadow/live switches, evaluations, and chat memory. Quote facts come from live lookups. |
+| Front and n8n Cloud | Verify the webhook signature and load the @mention comment and the last six conversation messages. The comment takes precedence if they conflict. |
+| Planner | Uses 13 read-only tools to look up the customer, products, and packaging. It returns a structured plan or asks the rep for clarification. |
+| Planner configuration | Claude Sonnet 5.5 runs through OpenRouter at temperature 0.1 for up to 20 iterations. DeepSeek repairs malformed structured output. |
+| Portal+ | Creates and prices the quote after validation. |
+| Supabase | Stores the run log, off/shadow/live switches, evaluations, and chat memory. |
 
-The workflow adds a custom header card unless the client declines packaging. It adds one upsell quote at the next price break unless the rep says “no upsell.” It rounds below-minimum quantities up and flags the change. Every quote is marked “shipping not included,” and shipping requests are flagged for the rep.
+### Quoting defaults
 
-The comment ID serves as the idempotency key, and the workflow also checks for the same request within 15 minutes. Write retries are disabled to prevent duplicate writes. If a write fails, the workflow posts one Front comment describing what was and wasn't written. I use the run log and an internal scoreboard to review runs.
+- Add a custom header card unless the customer declines packaging.
+- Include one upsell quote at the next price break unless the rep says “no upsell.”
+- If the requested quantity falls below the minimum, round it up and flag the change.
+- Mark every quote “shipping not included” and flag shipping requests for the rep.
+
+### Validation and duplicate prevention
+
+Code blocks the plan unless the current run looked up the customer and bundles live. Once the plan passes validation, a fixed sequence of separate MCP nodes writes to Portal+.
+
+The workflow uses the comment ID as the idempotency key and checks for the same request within 15 minutes. I disabled automatic write retries to prevent duplicate writes.
+
+### Failure handling
+
+If a write fails, the workflow posts one Front comment explaining what it wrote and what it couldn’t write. I review runs using the run log and an internal scoreboard.
 
 ## Results and evidence
+
+### What reps changed after rollout
+
+On December 28, I reviewed every quote the agent had prepared since the December 21 rollout to all of sales. Reps left **121 of 169 quotes (72%)** unchanged. “Used as-is” means nobody changed the quote. I can’t tell from that whether a rep sent it.
+
+| What changed | Quotes | Share |
+| --- | ---: | ---: |
+| Used as-is | 121 | 72% |
+| Only shipping, duty, or tax added | 31 | 18% |
+| Product, quantity, or price changed | 17 | 10% |
+
+### How I evaluated the rollout
+
+The pilot passed its December 18 check with 16 of 24 quotes unchanged (67%). For the rollout to all of sales, I planned to check the first 24 new quotes against the same 67% target. Reps left 15 of 24 unchanged (63%), one quote short.
+
+I then widened the check to every quote since rollout, including those first 24. The expanded sample cleared the target. The difference between the pilot and the expanded result doesn’t establish an improvement.
+
+### Early time and cost estimates
 
 | What I observed | Early estimate |
 | --- | ---: |
@@ -72,36 +108,24 @@ The comment ID serves as the idempotency key, and the workflow also checks for t
 
 I estimated the average OpenRouter cost by dividing the total logged cost by the number of quote runs.
 
-**Queue time.** Measurement is pending for both the manual and agent workflows.
+Agent runtime and hands-on rep time measure different things. I haven’t measured queue time for either workflow or whether Quote Agent reduced the total time from request to delivery.
 
-### What reps changed after rollout
+## What I learned
 
-The pilot passed its December 18 check. Reps left 16 of 24 quotes unchanged (67%). I planned to check the first 24 quotes after opening Quote Agent to all of sales on December 21. That first group came in one quote short of my 67% target. Reps left 15 of 24 unchanged (63%).
+- **AI plans, code writes.** I gave the planner read-only access. A fixed write sequence lets me control what gets written and when, including the timing the MCP server requires.
+- **Keep pricing in Portal+.** In the prototype, the model picked price breaks and n8n did the math. Letting Portal+ calculate prices removed the risk of transcribing price breaks.
+- **Look up quote facts on every run.** In one test, the agent built a quote from chat memory. I now require fresh customer and bundle lookups before creating a quote.
+- **The @mention authorizes quote creation.** The rep still reviews the quote before sending it.
+- **Check the final price.** Even with a correct plan, several designs of one product were priced as one design, making the quote too low. I fixed that bug, added a regression case, and added a check that reads back actual prices.
+- **Turn pilot bugs into regression cases that day.** A multiline comment broke a database query. Trimming an email cut an emoji in half and stopped a run. Real inputs exposed both bugs.
 
-I then widened the December 28 check to every quote since rollout, including those first 24.
+## Next steps
 
-| What changed | Quotes | Share |
-| --- | ---: | ---: |
-| Used as-is | 121 | 72% |
-| Only shipping, duty, or tax added | 31 | 18% |
-| Product, quantity, or price changed | 17 | 10% |
-
-The expanded check passed with **121 of 169 quotes (72%)** unchanged. As-is means nobody changed the quote. I can’t tell from that whether a rep sent it. The difference from the pilot doesn’t establish an improvement.
-
-## Decisions and lessons
-
-- **AI plans, code writes.** I gave the planner read-only access and put code checks in front of a fixed chain of MCP writes. That made the write path deterministic and gave me control over what gets written and when, so I could work within the MCP server’s write timing constraints. In the prototype, the model picked price breaks and n8n did the math. Moving pricing into Portal+ removed the risk of transcribing price breaks and kept pricing in one system.
-- **The @mention is the approval.** I use the rep's request as approval to create the quote. The rep still reviews it before sending.
-- **Check the final price.** Several designs of one product were priced as one design, which produced a quote that was too low even though the plan was correct. I fixed it, added a regression case, and added a check that reads back actual prices.
-- **Turn pilot bugs into regression cases that day.** Multi-line comments broke a database query, and trimming an email cut an emoji in half and stopped a run. Real inputs exposed both bugs.
-
-## Still open
-
-- Fix two cases where the agent quoted too low in the final check. One involved gift boxes and the other involved a different header card for each design.
-- Attach the Portal+ PDF to a Front draft. Reps do this by hand today.
-- Shipping is the biggest gap. The agent can’t price it yet. I plan to add shipping estimates and special account pricing once MCP supports them.
-- Automate tracking of whether each quote was used, edited, or replaced.
+1. Fix two separate underpricing issues found in the rollout check. One involves gift boxes and the other involves a different header card for each design.
+2. Add shipping estimates and special account pricing once MCP supports them. Shipping is the biggest gap because the agent can’t price it yet.
+3. Automate tracking of whether reps use, edit, or replace each quote.
+4. Attach the Portal+ PDF to a Front draft. Reps do this by hand today.
 
 ## Role in the AI-Native Sales Email System
 
-Quote Agent is the quoting job in my broader [AI-Native Sales Email System](../ai-native-email-system/README.md). Tier 1, rep-triggered quoting, is live. Tier 2, system-triggered quoting, and Tier 3, bounded autonomy, are still planned. Today only a rep can start a quote.
+Quote Agent handles quoting in my broader [AI-Native Sales Email System](../ai-native-email-system/README.md). On my [earned autonomy scale](../ai-native-email-system/system/job-catalog.md#jobs-and-earned-autonomy), it’s live at Tier 1. Only a rep can start a quote. System-triggered quoting (Tier 2) and bounded autonomy (Tier 3) are still planned.
