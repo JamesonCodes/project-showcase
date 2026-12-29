@@ -1,6 +1,6 @@
 # Quote Agent
 
-I built Quote Agent to help Sock Club’s sales reps prepare quotes without waiting in the sales support queue. A rep can @mention the agent in Front to create a priced quote in Portal+, our internal quoting system. The rep reviews the quote and sends the PDF to the customer.
+I built Quote Agent to help Sock Club’s sales reps prepare quotes without waiting in the sales support queue. A rep can @mention the agent in Front to create a priced quote in Portal+, our internal quoting system.
 
 | Field | Value |
 | --- | --- |
@@ -84,7 +84,7 @@ If a write fails, the workflow posts one Front comment explaining what it wrote 
 
 ### What reps changed after rollout
 
-On December 28, I reviewed every quote the agent had prepared since the December 21 rollout to all of sales. Reps left **121 of 169 quotes (72%)** unchanged. “Used as-is” means nobody changed the quote. I can’t tell from that whether a rep sent it.
+In an expanded review on December 28, I checked every quote the agent had prepared since the December 21 rollout to all of sales. Reps left **121 of 169 quotes (72%)** unchanged. “Used as-is” means nobody changed the quote. I can’t tell from that whether a rep sent it.
 
 | What changed | Quotes | Share |
 | --- | ---: | ---: |
@@ -128,4 +128,6 @@ Agent runtime and hands-on rep time measure different things. I haven’t measur
 
 ## Role in the AI-Native Sales Email System
 
-Quote Agent handles quoting in my broader [AI-Native Sales Email System](../ai-native-email-system/README.md). On my [earned autonomy scale](../ai-native-email-system/system/job-catalog.md#jobs-and-earned-autonomy), it’s live at Tier 1. Only a rep can start a quote. System-triggered quoting (Tier 2) and bounded autonomy (Tier 3) are still planned.
+I built Quote Agent to handle quoting in the broader [AI-Native Sales Email System](../ai-native-email-system/README.md). Today, only a rep can start a quote, and the rep reviews the result. That’s Tier 1 on my [earned autonomy scale](../ai-native-email-system/system/job-catalog.md#jobs-and-earned-autonomy).
+
+At Tier 2, I’d like the Reply Agent to recognize when a customer needs a quote and call Quote Agent directly. The rep would still review the quote before sending it. Bounded autonomy (Tier 3) is a longer-term possibility.
