@@ -22,9 +22,11 @@ I wanted reps to be able to create that task with the conversation still in fron
 
 ## My contribution
 
-I planned the plugin and worked with Ross Gayler on the Portal+ API endpoints, OAuth scopes, and authentication it needed. I had to wait for our internal development team to expose the first endpoints before I could finish the integration.
+I took the plugin from planning through deployment and maintenance. I worked with Ross Gayler to define the new Portal+ API endpoints, OAuth scopes, and authentication the plugin needed. Once our internal development team made the first endpoints available, I could finish the integration.
 
-I wrote the Portal+ API reference, authentication strategy, analytics plan, and design plans for large uploads and Classify, the AI brief writer. I built the sidebar, server routes, OAuth integration, database schema, and Classify pipeline. I also set up continuous integration and deployment to Vercel.
+I wrote the Portal+ API reference and documented the authentication strategy and analytics plan. I also mapped out how the plugin would handle large uploads and how Classify would draft design briefs.
+
+I built the sidebar, server routes, OAuth integration, database schema, and Classify pipeline. I also set up continuous integration and deployment to Vercel.
 
 I used Claude Code and AI-assisted code review with reference docs for the Portal+ API and our design system. I verified features against a live Portal+ environment before merging. After launch, I shipped fixes based on teammate reports, including improvements to client renaming and upload error messages suggested by sales support.
 
@@ -107,7 +109,7 @@ From August 1 through October 16, 2026, PostHog recorded **over 1,500 design tas
 
 The two measurements suggest faster submissions, but we collected them differently. The baseline dates weren’t recorded, and the PostHog timing window wasn’t specified. I don’t have documented sample sizes or a matched timing study.
 
-As of October 16, 2026, I projected that faster design-request submissions alone could free up **0.03–0.06 FTE** in annual staff capacity.
+As of October 16, 2026, I projected that faster design-request submissions alone could free up **3–6% of one full-time teammate’s annual capacity** (0.03–0.06 FTE).
 
 ### Are clearer briefs reducing rework?
 
@@ -119,6 +121,7 @@ The submission and design estimates are separate projections. Neither represents
 
 ## What I learned
 
+- **Follow the work downstream.** I started by looking at how long it took Sales to submit a request. Working with Design showed me why the quality of that request mattered just as much. I’m still measuring whether clearer briefs reduce rework.
 - **Own the authentication lifecycle.** Front’s OAuth relay was unavailable for private plugins, so I managed OAuth in the app. Keeping tokens on the server meant handling refresh, rotation, revocation, and simultaneous refresh attempts. Temporary upstream outages don’t automatically clear stored credentials.
 - **Expect models to behave differently.** Changing models exposed inconsistent labels, malformed fields, and incompatible provider schemas. Parsing and validating drafts in the app made the checks less dependent on the provider. Reps can correct mistakes that pass validation.
 - **Leave business decisions to the rep.** The customer may never mention chassis type, packaging, or internal sales notes. I left those fields for Sales to complete.
