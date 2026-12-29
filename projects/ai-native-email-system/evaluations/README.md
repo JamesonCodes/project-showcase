@@ -2,6 +2,7 @@
 
 ## Reply Agent
 
+- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) compares approved answers with the old fact sheet on the same emails and explains what’s left before a silent run.
 - [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) compares simple replies with replies that need company facts and reports what changed when I tested past-reply search and approved answers.
 
 ## Router

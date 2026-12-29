@@ -74,7 +74,19 @@ I estimated the average OpenRouter cost by dividing the total logged cost by the
 
 **Queue time.** Measurement is pending for both the manual and agent workflows.
 
-**Pilot milestone.** The pilot passed its gate on December 18, 2026, after I compared sampled agent quotes with what reps ended up with.
+### What reps changed after rollout
+
+The pilot passed its December 18 check. Reps left 16 of 24 quotes unchanged (67%). I planned to check the first 24 quotes after opening Quote Agent to all of sales on December 21. That first group came in one quote short of my 67% target. Reps left 15 of 24 unchanged (63%).
+
+I then widened the December 28 check to every quote since rollout, including those first 24.
+
+| What changed | Quotes | Share |
+| --- | ---: | ---: |
+| Used as-is | 121 | 72% |
+| Only shipping, duty, or tax added | 31 | 18% |
+| Product, quantity, or price changed | 17 | 10% |
+
+The expanded check passed with **121 of 169 quotes (72%)** unchanged. As-is means nobody changed the quote. I can’t tell from that whether a rep sent it. The difference from the pilot doesn’t establish an improvement.
 
 ## Decisions and lessons
 
@@ -85,9 +97,9 @@ I estimated the average OpenRouter cost by dividing the total logged cost by the
 
 ## Still open
 
-- Check the first 24 fresh runs after rollout against the target of at least 67% used as-is. This check is pending.
+- Fix two cases where the agent quoted too low in the final check. One involved gift boxes and the other involved a different header card for each design.
 - Attach the Portal+ PDF to a Front draft. Reps do this by hand today.
-- Add shipping estimates and special account pricing once MCP supports them.
+- Shipping is the biggest gap. The agent can’t price it yet. I plan to add shipping estimates and special account pricing once MCP supports them.
 - Automate tracking of whether each quote was used, edited, or replaced.
 
 ## Role in the AI-Native Sales Email System

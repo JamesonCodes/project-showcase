@@ -15,7 +15,7 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
-| Project status as of December 26, 2026 | In active development. The router is live and applies an advisory “Can wait” tag. It logs person-or-agent decisions. Rep-triggered quoting is live. The Reply Agent was tested offline and is switched off. |
+| Project status as of December 28, 2026 | In active development. The router and rep-triggered quoting are live. Quote Agent passed its [expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout). The Reply Agent met my offline threshold for a silent run. It’s still switched off. |
 
 ## My contribution
 
@@ -45,15 +45,19 @@ Moving to a single agent loop simplified the overall system design. I removed th
 
 ## Progress and evidence
 
-### The draft tests changed where I’d start
+### Why I kept working on the harder replies
 
-I thought past rep replies would make the Reply Agent’s drafts better. Before trying it in shadow, I tested that idea on historical emails. The rep’s reply helped me understand what needed doing. A draft passed if it did the job, needed light edits or none, and made no unsupported claims.
+I tested the Reply Agent on past emails. To pass, a draft had to do the job, need at most light edits, and make no unsupported claims.
 
-About a third of the first drafts passed. Searching past replies made no measurable difference, so I switched it off for drafting.
+I thought showing the agent how a rep answered a similar email would help. It made no measurable difference, so I switched off past-reply search. A company fact sheet helped on the emails I tuned it on, but only about half the drafts passed on unseen emails.
 
-I tried a company fact sheet next. The pass rate nearly doubled on the emails I tuned on, but only about half of unseen emails passed. Company facts were scattered across documents and past replies, and the sources sometimes disagreed. I tested a larger set of approved answers and still saw no measurable lift. Some jobs needed something an answer sheet couldn’t give the agent, like the file a customer asked for or access to the rep’s calendar.
+On December 23, I tried a larger set of approved answers. I still couldn’t measure an improvement. Then I split the results by what the customer needed. Simple replies like follow-ups and sample offers passed **87%** of the time. When the customer needed a company fact, only about a third passed. [December 23 evaluation](evaluations/reply-agent/reply-agent-2026-12-23.md)
 
-The overall score hid the part that worked. In the 142-email December 23 test, simple replies such as follow-ups and sample offers passed **87%** of the time. Replies that needed a company fact passed about **a third** of the time. That made simple replies the leading candidate for shadow testing. I’d generate and score drafts alongside reps’ normal work without sending them to customers. [Reply Agent evaluation](evaluations/reply-agent/reply-agent-2026-12-23.md)
+I considered starting a silent run with just the easy replies. But one email can contain both kinds of work, and a rep needs one draft that covers the whole thing. I decided to keep working on the answers first.
+
+On December 28, I tried the expanded knowledge base and the old fact sheet on the same 126 emails. For replies that needed a fact, the pass rate went from **27% to 47%**. Fewer drafts made unsupported claims, too.
+
+In a separate test with more answers and a new prompt, the agent reached my bar for a silent run. I then let it open just the topics it needed. Quality held up and the drafts cost less. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
 
 ## What I learned
 
@@ -68,7 +72,7 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 - **Start evaluating early.** I start with a small review and record what the sample can tell me before expanding it.
 - **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
 - **Test a tool before keeping it in drafting.** Past replies can help with tone, but I keep company facts separate because prices and policies can change.
-- **Break down the score before adding more facts.** Scoring different kinds of replies separately helped me see which work was ready to test in shadow.
+- **Break down the score before adding more facts.** The overall score hid how often the agent struggled with company facts.
 - **Check what data was available at the time.** I disabled order and quote lookups in historical tests because they return today’s data. I also added a cutoff after past-reply search returned examples sent after the email being tested.
 
 ### Keeping information current
@@ -78,11 +82,11 @@ The overall score hid the part that worked. In the 142-email December 23 test, s
 
 ## Next steps
 
-Starting shadow testing with simple replies is my leading option. I plan to use those results to decide which jobs qualify for live drafting.
+My next step is to run the Reply Agent silently on incoming email. I’ll score drafts against the replies reps send. Neither reps nor customers will see the drafts. I still have [a few checks to finish](evaluations/reply-agent/reply-agent-2026-12-28.md#what-qualifies-for-a-silent-run) before I decide to switch it on.
 
-For replies that need company facts, I’m building and testing a knowledge base of approved facts in Markdown files. When the Reply Agent misses a fact, I want the system to propose an addition or correction for review. The follow-up test is still in progress, and the knowledge base is separate from the Reply Agent. [Approved-answers evaluation](evaluations/reply-agent/reply-agent-2026-12-23.md#approved-answers)
+I’m waiting on read access for order status. After the silent run, I plan to add order lookups, then quoting inside the Reply Agent. I’ll open live drafting [one job at a time](system/job-catalog.md#jobs-and-earned-autonomy) as each qualifies.
 
-Order status is the next tool priority. I’ve requested read access to test tracking, ship estimates, and production status. Those lookups return today’s data, so I can only test them in shadow. [Rollout criteria and coverage estimates](system/job-catalog.md)
+In offline tests, the agent now reads approved answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
 
 Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Edits from reps help me improve drafts. To recommend the next best action, I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. Each new outcome would inform recommendations in similar situations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
 

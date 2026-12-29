@@ -24,7 +24,13 @@ Before rollout, I estimated that about 12% of emails needing action would go to 
 
 ## Hand off the work
 
-The Reply Agent is the main agent loop. It has been tested offline and is still switched off. The Reply Agent has no chat memory. Once enabled, the router would trigger it to use the full email thread as context, identify the jobs in the email, and call permitted tools as needed. It would prepare one draft reply and one internal note. In planned shadow testing, the AI judge will score each draft using what the rep sent as context, and I’ll spot-check the verdicts. The agent’s Front identity can create drafts and comments only.
+The Reply Agent is the main agent loop. I’ve tested it offline and left it switched off. Only the router would trigger it. It would use the full thread to identify each job, call permitted tools, and prepare one draft and one internal note. It has no chat memory. Its Front identity can create drafts and comments only. It never sends email.
+
+I addressed both gaps from the December 23 test. The agent now has earlier automated sequence emails in the thread and can distinguish distributors from customers who buy direct.
+
+The drafting instructions tell it to read the thread first and answer every question. When the answer depends on missing context, it should give the most likely answer, explain when it applies, then ask for clarification. It must flag missing information for the rep, avoid guessing, never claim work is already done, and never promise a ship date.
+
+Code checks each price link against the customer type on record. If the link doesn’t fit, the check removes it and flags the omission for the rep. All 11 test cases passed. In the planned silent run, reps won’t see any drafts. I’ll use what they send as context for the judge and spot-check its verdicts. [Offline results and remaining checks](../evaluations/reply-agent/reply-agent-2026-12-28.md)
 
 Each task workflow can start from a rep’s Front @mention or a Reply Agent tool call. Each entry point has an independent off, shadow, or live switch, grouped by task. The rep entry point goes live first and the agent entry point last.
 
@@ -32,7 +38,8 @@ The workflows enforce the switches and verify Front webhook signatures.
 
 ## Reply Agent tools
 
-- **Portal+ via MCP.** I connected the Reply Agent to our internal app, Portal+, through the Model Context Protocol (MCP). The agent can look up project details to use in a reply. Saving a draft in Portal+ would require write access and is a possible next step.
+- **Company facts.** A read-only [knowledge lookup](agent-knowledge.md) opens approved Markdown topics by name. It replaced the fact sheet.
+- **Portal+ via MCP.** The Reply Agent has read-only access to contacts, users, and companies in Portal+ through the Model Context Protocol (MCP). I removed project lookups from the current setup because I hadn’t tested them.
 - **Find Similar Replies.** Searches past inbound emails and returns the rep replies for similar requests. It’s switched off for drafting. [Retrieval test and limitations](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies)
 - **Build Quote.** Reps use the [Quote Agent](../../quote-agent/README.md) live to create priced Portal+ quotes from a Front @mention. The Reply Agent’s Build Quote tool call is switched off.
 

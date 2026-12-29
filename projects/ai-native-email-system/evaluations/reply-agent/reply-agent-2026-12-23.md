@@ -1,5 +1,7 @@
 # December 23, 2026 Reply Agent evaluation
 
+[December 28 follow-up](reply-agent-2026-12-28.md) covers the expanded knowledge base, topic lookup, and the decision about silent testing.
+
 This offline evaluation used real historical email. Customer and rep identities and raw messages are omitted. The results apply to the test conditions below.
 
 ## How I tested
