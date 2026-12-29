@@ -1,6 +1,6 @@
 # Sample Hub
 
-I built Sample Hub so Sock Club’s sales team could request product samples without leaving their inbox.
+I built Sample Hub to help Sock Club’s sales reps turn customer emails into sample requests in HubSpot. Reps review the details before submitting each request.
 
 | Field | Value |
 | --- | --- |
@@ -20,9 +20,9 @@ The customer had often already told us who should receive the socks and where to
 
 ## My contribution
 
-I took Sample Hub from idea to launch in one week. I researched the workflow, worked with teammates to define the requirements, and built the Front sidebar and HubSpot integration. I decided which sample options to offer and mapped the form fields and product selections to HubSpot.
+I took Sample Hub from the initial idea through deployment. I researched the workflow, worked with teammates to define the requirements, and built the Front sidebar and HubSpot integration. I decided which sample options to offer and mapped the form fields and product selections to HubSpot.
 
-I tested the plugin, deployed it to Vercel, and continued maintaining it after launch. When I added a product option, I manually verified that it worked before publishing the change.
+I tested the plugin and deployed it to Vercel. After launch, I maintained the product selections and manually verified that a new option worked before releasing it.
 
 I used Codex during development and maintenance to inspect the form and submission logic, update mappings, run build checks, commit changes, and publish updates.
 
@@ -96,7 +96,7 @@ I saw fewer handoffs because teammates could complete requests inside Front with
 
 ### What happened after the request?
 
-It used to be harder to follow a sample request through to a deal and its outcome. With the records linked to contacts, I could trace that path more easily in our HubSpot dashboard.
+Linking each sample record to a contact made it easier to follow a request through to a deal and its outcome in our HubSpot dashboard.
 
 The workflow and reporting improvements are qualitative observations with no recorded measurement period. Better visibility into deal outcomes doesn’t establish whether Sample Hub changed conversion rates.
 
@@ -106,7 +106,7 @@ The workflow and reporting improvements are qualitative observations with no rec
 - **Give the rep the final decision.** I kept extraction, review, and submission separate so I could automate more later if needed. For now, Smart-fill drafts the details and the rep decides what to send and explicitly submits the request.
 - **Keep the request tied to the recipient.** Requiring an existing HubSpot contact can slow a rep down when a contact is missing. It also keeps the request connected to the right customer.
 - **Separate product labels from system values.** Keeping the HubSpot mappings in one place made it easier to add product options without changing submission logic throughout the app.
-- **Look beyond submission.** I wanted to make samples easier to request. Being able to follow those requests through to deal outcomes gave me another reason to care about how we recorded them.
+- **Design for what you’ll want to learn later.** My immediate goal was to make samples easier to request. How we recorded each request also shaped what we could learn about the deals that followed.
 
 ## Supporting materials
 
