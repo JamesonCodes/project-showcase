@@ -1,15 +1,24 @@
 # Diagrams
 
-## Designs
+## Target workflow
 
-- [Target workflow animation](sales-email-quote-loop-v4.gif) follows a synthetic email through a Portal+ lookup, a design request, pricing, rep review, and the proposed learning loop. [Editable Python source](sales-email-flow-dark.py)
-- [v2 architecture, December 5, 2026](ai-native-sales-email-system-v2.png) shows the job-based router and single Reply Agent design at that point in development.
-- [Earlier multi-agent proposal](multi-agent-architecture-proposal.png) shows the original plan for the router to choose among specialized agents. I moved from that proposal to a single Reply Agent loop.
+The [target workflow animation](sales-email-quote-loop-v4.gif) follows a synthetic customer request for revised artwork and pricing through routing, tool calls, and rep review. It then shows how the customer’s order could inform what the system recommends on the next similar quote. [Editable Python source](sales-email-flow-dark.py)
 
-## What’s live as of December 28, 2026
+## Historical designs
 
-The router applies the advisory “Can wait” tag in Front and logs who it recommends should handle each email. All sales reps can trigger Quote Agent with an @mention. It passed its [final rollout check](../../quote-agent/README.md#results-and-evidence).
+- [v2 architecture, December 5, 2026](ai-native-sales-email-system-v2.png) shows the shift to job-based routing and a single Reply Agent with tools. The deployment labels and tool list reflect the design on that date.
+- [Earlier multi-agent proposal](multi-agent-architecture-proposal.png) shows my original plan for an orchestrator to split the work among specialized agents. I later moved to a single agent loop.
 
-The animation shows the target workflow. The Reply Agent met the offline threshold for silent testing and remains switched off. Its tested setup includes the knowledge base and read-only Portal+ lookups for contacts, users, and companies. The project lookup shown in the animation is outside that setup. [Current system architecture](../system/architecture.md)
+## Implementation status as of December 28, 2026
 
-[Back to the case study](../README.md)
+| Component | Status |
+| --- | --- |
+| Sales Inbox Router | Live. Applies the advisory “Can wait” tag in Front and logs routing recommendations. |
+| Quote Agent | Live for all sales reps through a Front @mention. Passed its [expanded rollout check](../../quote-agent/README.md#results-and-evidence). |
+| Reply Agent | Met the offline threshold for silent testing. Still switched off. |
+| Agent knowledge base | Built and connected to the Reply Agent for offline testing. |
+| Outcome-based learning | Proposed through the sales work ledger. No rollout is scheduled. |
+
+In offline tests, the Reply Agent has read-only access to contacts, users, and companies in Portal+. The project lookup, design request, and agent-triggered quote shown in the animation are outside that setup.
+
+[Current system architecture](../system/architecture.md) · [Sales work ledger vision](../system/sales-work-ledger-vision.md) · [Back to the case study](../README.md)
