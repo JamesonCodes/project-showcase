@@ -6,11 +6,11 @@ My [portfolio](https://jamesoncodes.github.io/) covers the highlights. Here I sh
 
 ## Start here
 
-A single email can ask for both revised artwork and a quote. These three projects show how I approach that work.
+These three projects show how I approach sales operations problems, from measuring the work to building and evaluating AI systems that help with it.
 
-- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** explores how I’m building a system that can handle several jobs in one email and how I decide when a draft is ready for a rep to review.
-- **[Quote Agent](projects/quote-agent/README.md)** shows how I built around the team’s existing @mention workflow in Front and checked what reps changed in the quotes after rollout.
-- **[Sales Capacity Planner](projects/sales-capacity-planner/README.md)** explains how I combined activity records, email classification, and time studies to estimate the effort behind each account.
+- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** shows how I’m building a system to identify the work in sales emails and decide when to involve a person. A proposed learning loop would use customer outcomes to guide future recommendations.
+- **[Quote Agent](projects/quote-agent/README.md)** shows how I turned a manual quoting workflow into a production AI agent and evaluated what reps changed across 169 quotes.
+- **[Sales Capacity Planner](projects/sales-capacity-planner/README.md)** explains how I combined activity data, AI email classification, and time studies to estimate account workload and team capacity.
 
 Browse the full [project directory](#project-directory) or read my [notes and explorations](#notes-and-explorations).
 
