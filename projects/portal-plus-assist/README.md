@@ -2,42 +2,55 @@
 
 ![Portal+ Assist cover (illustrative artwork, not a product screenshot)](cover.jpg)
 
-A Front sidebar that lets Sock Club’s sales team look up customer projects and create design tasks in Portal+ without leaving the email conversation, including an AI-drafted design brief.
-
-## Metadata
+I built Portal+ Assist so Sock Club’s sales team could look up customer projects and submit design requests without leaving their inbox.
 
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
 | Project status | In production for internal use |
 | My role | Product planning, plugin implementation, deployment, and maintenance |
-| Timeline | Developed part-time beginning June 2026; deployed to production August 1, 2026. The timeline included waiting for the internal development team to expose the first Portal+ API endpoints needed by the plugin. |
+| Timeline | I started building the plugin part-time in June 2026 and deployed it to production on August 1, 2026. |
 | Tools | Next.js, React, TypeScript, Tailwind, Supabase Postgres, Vercel, Front Plugin SDK, Vercel AI SDK, AI Gateway, PostHog |
 
-## Problem and solution
+## Why I built it
 
-- **Users and previous workflow:** Sock Club’s sales and sales support teammates work with customers in Front, a shared email inbox. Projects, designs, and tasks that hand work to Design live in Portal+, our internal order system. Creating a request meant leaving the conversation, finding the right customer and project, and transferring details from emails and attachments.
-- **Friction:** Manual transcription and handoffs interrupted the sales workflow. Design tasks did not always make clear whether the client wanted an exact recreation, a specific concept, or open exploration.
-- **What changed:** The sidebar identifies the customer, shows their projects and existing requests, and supports new design, revision, and production-files tasks inside Front. Classify can prepare a structured design brief for new requests.
-- **Human judgment:** Sales reviews and edits the prepared work before clicking **Create task**. Portal+ remains available for full control and complex exceptions.
+When a customer asks for a new design or a revision, the rep usually has the instructions and artwork right there in the email thread.
+
+Our sales and sales support teams handle those conversations in Front, our shared inbox. To get work to a designer, a rep had to switch to Portal+, our internal order system, find the right customer and project, and copy details from the emails and attachments into a task.
+
+I wanted reps to be able to create that task with the conversation still in front of them. I built a sidebar in Front that brings up the customer’s projects and existing requests.
 
 ## My contribution
 
-- **Planning:** Wrote the authentication strategy, analytics plan, Portal+ API reference, Classify design plan, and large-upload plan.
-- **Implementation:** Built the plugin, server routes, Portal+ OAuth integration, database schema, and Classify pipeline.
-- **Deployment and maintenance:** Set up CI and Vercel deployment and shipped iterative releases, including fixes driven by teammate reports.
-- **Collaborators:** Worked with Ross Gayler on exposing the Portal+ API endpoints, scopes, and authentication needed by the plugin. Partnered with Rachal Berry, Director of Creative Operations, to define the ideal design brief that informed Classify. Sales support also informed improvements to client renaming and upload error messages.
-- **AI-assisted development and validation:** Used Claude Code and AI code review, supported by reference documents for Portal+ API behavior and the design system. Verified features against a live Portal+ environment before merging.
+I planned the plugin and worked with Ross Gayler on the Portal+ API endpoints, OAuth scopes, and authentication it needed. I had to wait for our internal development team to expose the first endpoints before I could finish the integration.
+
+I wrote the Portal+ API reference, authentication strategy, analytics plan, and design plans for large uploads and Classify, the AI brief writer. I built the sidebar, server routes, OAuth integration, database schema, and Classify pipeline. I also set up continuous integration and deployment to Vercel.
+
+I used Claude Code and AI-assisted code review with reference docs for the Portal+ API and our design system. I verified features against a live Portal+ environment before merging. After launch, I shipped fixes based on teammate reports, including improvements to client renaming and upload error messages suggested by sales support.
+
+## From faster requests to clearer design briefs
+
+A rep could submit a request quickly and still leave the designer guessing. Did the customer want an exact recreation of the artwork, a particular concept, or room for the designer to explore?
+
+The team estimated that **about one in five requests** needed a second full design cycle before the customer saw something usable. I wanted to find out whether clearer instructions up front could reduce that rework.
+
+I worked with Rachal Berry, our Director of Creative Operations, to define what an ideal brief should tell a designer. I built Classify to draft that brief from the customer’s emails and artwork. The rep reviews the draft, adds the details only Sales can provide, and submits the task.
 
 ## Demo
 
 ### New Design Request
 
+Watch the rep add artwork and edit the design brief in the sidebar alongside the customer’s email.
+
 https://github.com/user-attachments/assets/be65b427-5c96-40e9-89a3-b8873b3522af
 
 ### Design Revision Request
 
+For a revision, the rep picks the design and version from a grid of previews and describes what needs to change.
+
 https://github.com/user-attachments/assets/85fd1569-0e7e-4d00-9fb3-3b543f4e9d0c
+
+*The recordings don’t document whether the examples are real, sanitized, or synthetic.*
 
 ## How it works
 
@@ -51,50 +64,75 @@ flowchart LR
   D --> G[Design team works the task]
 ```
 
-- **Customer and project context:** The sidebar filters internal and CRM addresses when selecting the customer. Project cards show deal stage, assigned designer, and existing design requests.
-- **Task creation:** Fields adapt to the task type. Revisions use a visual picker of existing designs and versions; priorities load per task type. Teammates can suppress Portal+’s task-completion notification to the client.
-- **Integrations and access:** Server routes on Vercel call Portal+ through app-managed OAuth. Portal+ tokens stay encrypted in Postgres; the browser receives a revocable app session. Requests are checked against Front’s plugin secret and the app’s origin, and Portal+ error logs are redacted.
-- **Quality checks:** As of October 15, 2026, 320 automated tests in 32 files passed locally across API routes, authentication, Portal+ integration, and Classify parsing and validation. CI runs tests, linting, type checks, a production build, and a fresh database migration on pull requests.
+### Find the customer and project
 
-### Classify: preparing design direction
+The sidebar filters out internal and CRM addresses when identifying the customer in the thread. Each project card shows the deal stage, assigned designer, and existing design requests.
 
-I codified the design-brief guidance into Classify’s structured output, making it available to every teammate preparing a new design request. The goal is to give Design clearer direction upfront and reduce requests that need a second full design cycle before the customer sees something usable.
+### Prepare the task
 
-For new design requests with uploaded artwork, Classify reads the latest part of the email thread and up to six files using a vision-capable model through AI Gateway. PDF, Illustrator, and EPS proofs are converted to images on the server first.
+The rep can request a new design, a revision, or production files. The fields and available priorities change with the task type. For revisions, a visual picker lets the rep select an existing design and version. The rep can also turn off Portal+’s notification to the client when the task is complete.
 
-- **Draft:** A structured Design Direction block includes a request type (Recreate Template, Specific Ask, Inspired Direction, or Standard Deck), a short rationale, use case, and style and logo notes. Chassis type, packaging, and sales notes are forced blank for Sales to complete. Revisions do not support Classify.
-- **Validation:** The prompt instructs the model to use explicit client information and return `n/a` when direction is ambiguous. The server checks allowed categories, features, and field limits, blanking invalid fields. These checks constrain structure; they do not establish factual accuracy.
-- **Re-classification:** A new run replaces the previous generated block. Edits inside that block can be overwritten. Changed attachments do not automatically trigger a new run or warn that the draft may be stale.
+### Draft the design brief
+
+For new design requests with uploaded artwork, Classify can read the latest part of the email thread and up to six files. The server converts PDF, Illustrator, and EPS proofs to images before sending them to a vision-capable model through AI Gateway. Classify isn’t available for revisions.
+
+The model drafts a **Design Direction** block with a request type (Recreate Template, Specific Ask, Inspired Direction, or Standard Deck), a short rationale, the use case, and notes on style and logos. The prompt tells the model to use explicit client information and return `n/a` when the direction is ambiguous. The app keeps chassis type, packaging, and sales notes blank for Sales to complete.
+
+### Review and submit
+
+The server checks allowed categories, features, and field limits, then clears invalid fields. A draft can pass those checks and still misinterpret the customer. The rep reviews and edits the brief before clicking **Create task**. For complex exceptions, the rep can still work directly in Portal+.
+
+Changing attachments won’t rerun Classify or warn the rep that the brief may be stale. Running Classify again replaces the generated block and can overwrite edits inside it.
+
+### Secure the integration
+
+Server routes on Vercel call Portal+ through OAuth managed by the app. Portal+ tokens stay encrypted in Postgres. The browser receives a revocable app session. The server checks requests against Front’s plugin secret and the app’s origin. It also redacts Portal+ error logs.
+
+### Test and deploy
+
+As of October 15, 2026, **320 automated tests across 32 files** passed locally. They covered API routes, authentication, the Portal+ integration, and Classify parsing and validation. On each pull request, CI runs tests, linting, type checks, a production build, and a fresh database migration.
 
 ## Results and evidence
 
-| Metric or observation | Before | After or current finding | Evidence type | Measurement period | Source |
-| --- | --- | --- | --- | --- | --- |
-| Design tasks submitted through Portal+ Assist | Not applicable (not yet launched) | Over 1,500 | Reported usage count | August 1–October 16, 2026 | PostHog analytics |
-| Time to complete a design-request submission | Approximately 4 minutes through Portal+, based on manual team time logging | Approximately 50 seconds median through Portal+ Assist | Manually timed baseline; measured current median | Baseline: before launch, dates not recorded; current analytics window not specified | Team time logging; PostHog analytics |
-| Request-submission capacity | Manual submission workflow | Approximately 0.03–0.06 FTE equivalent capacity returned from design requests alone | Annualized projection | Annualized; as of October 16, 2026 | Author’s capacity projection |
-| Design rework | Approximately 1 in 5 requests requires a second full design cycle before the customer sees something usable | Data collection is ongoing to assess whether clearer Classify briefs reduce second full design cycles | Team-reported baseline; outcome data collection ongoing | Baseline period not specified | Author’s account |
-| Potential Design capacity | Rework consumes design time | Projected 168 hours/year, approximately 1% of capacity across roughly eight designers | Annualized estimate from Rachal Berry; not measured savings | Annualized; as of October 16, 2026 | Rachal Berry, Director of Creative Operations |
+### Are people using it?
 
-The timing comparison uses different collection methods; a matched study and sample sizes are not documented here. Submission capacity and potential Design capacity are separate projections and should not be added together as demonstrated savings. The Design projection describes potential room for work the team cannot take on today; a reduction in second-cycle work has not yet been established.
+From August 1 through October 16, 2026, PostHog recorded **over 1,500 design tasks** submitted through Portal+ Assist.
 
-## Decisions and lessons
+### How long does a request take to submit?
 
-- **Own OAuth where the host cannot:** Front’s OAuth relay was unavailable for private plugins. App-managed OAuth keeps tokens server-side but adds responsibility for refresh, rotation, revocation, and concurrent refresh handling. Temporary upstream outages do not automatically clear stored credentials.
-- **Validate AI output in the application:** Model changes exposed inconsistent labels, malformed fields, and provider schema incompatibilities. Local parsing and validation reduce provider dependence, while editable drafts preserve review of valid but incorrect answers.
-- **Keep business decisions human-owned:** Chassis type, packaging, and sales notes depend on decisions that may not exist in the conversation, so Classify leaves them blank.
-- **Test native dependencies in production:** Duplicate image-library binaries caused Classify to fail in deployment despite working locally. Fixing dependency resolution and the production bundler reinforced the need to validate native dependencies in the hosting environment.
-- **Make platform limits visible:** Vercel’s request-body limit is lower than Portal+’s upload limit. The plugin enforces a clear 4 MB limit; direct-to-storage uploads remain planned.
-- **Use consistent timing methods:** The manual pre-launch time logs provide a starting point, while PostHog captures the current workflow. Instrumenting before rollout would make future comparisons more consistent.
+| Workflow | Submission time | Source |
+| --- | --- | --- |
+| Portal+ before launch | About 4 minutes | Manual team time logs |
+| Portal+ Assist | About 50 seconds (median) | PostHog |
 
-## Future directions
+The two measurements suggest faster submissions, but we collected them differently. The baseline dates weren’t recorded, and the PostHog timing window wasn’t specified. I don’t have documented sample sizes or a matched timing study.
 
-I’d like to extend the plugin to support additional Portal+ workflows. These capabilities are not yet implemented:
+As of October 16, 2026, I projected that faster design-request submissions alone could free up **0.03–0.06 FTE** in annual staff capacity.
 
-- **Generate quotes:** Prepare quotes from the conversation. This requires a Portal+ API endpoint that is not yet available.
-- **Create design decks:** Build design decks directly from the plugin.
-- **Create carts:** Create carts without leaving Front.
-- **Prepare purchase orders:** Upload a purchase-order PDF and use AI to extract its details into the appropriate fields for review and correction before submission, following the same draft-and-review pattern as Classify.
+### Are clearer briefs reducing rework?
+
+I’m still collecting data on how often a request needs a second full design cycle. The team’s one-in-five estimate has no documented baseline period, and I haven’t established whether Classify has reduced that rate.
+
+As of October 16, 2026, Rachal estimated that reducing rework could free up **168 hours a year**, about **1% of the team’s capacity** across roughly eight designers. That could give Design room for work the team can’t take on today.
+
+The submission and design estimates are separate projections. Neither represents measured savings, and I wouldn’t add them together.
+
+## What I learned
+
+- **Own the authentication lifecycle.** Front’s OAuth relay was unavailable for private plugins, so I managed OAuth in the app. Keeping tokens on the server meant handling refresh, rotation, revocation, and simultaneous refresh attempts. Temporary upstream outages don’t automatically clear stored credentials.
+- **Expect models to behave differently.** Changing models exposed inconsistent labels, malformed fields, and incompatible provider schemas. Parsing and validating drafts in the app made the checks less dependent on the provider. Reps can correct mistakes that pass validation.
+- **Leave business decisions to the rep.** The customer may never mention chassis type, packaging, or internal sales notes. I left those fields for Sales to complete.
+- **Test where the software runs.** Classify worked locally but failed in deployment because the build included duplicate image-library binaries. I had to fix dependency resolution and the production bundler.
+- **Make upload limits visible.** Vercel accepts smaller request bodies than Portal+ does. I made the plugin’s 4 MB upload limit explicit so reps know what they can attach.
+- **Measure the original workflow before rollout.** The manual time logs gave me a starting point. Next time I’d use the same timing method for both workflows so I could compare them directly.
+
+## Next steps
+
+I plan to support direct-to-storage uploads to address the 4 MB limit. I’d also like to bring more Portal+ workflows into the sidebar. These are still proposals.
+
+- **Prepare quotes.** Reps can already mention the separate [Quote Agent](../quote-agent/README.md) in Front to create quotes in Portal+ through MCP. The sidebar doesn’t generate quotes. My original plan for it depended on a Portal+ API endpoint that was unavailable at the time.
+- **Create design decks and carts.** Let reps build either directly in Front.
+- **Prepare purchase orders.** Let a rep upload a purchase-order PDF, have AI extract the details into the appropriate fields, and review and correct them before submitting, just as they do with Classify.
 
 ## Supporting materials
 
