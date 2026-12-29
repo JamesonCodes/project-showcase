@@ -1,11 +1,22 @@
 # Project Showcase
 
-This library holds deeper case studies, demos, diagrams, and evidence from my GTM engineering and applied AI projects, for prospective employers and teams looking to hire me to build a specific project. My [portfolio](https://jamesoncodes.github.io/) provides the highlights; this repository documents the work behind them.
+I build tools and AI workflows for sales teams. My background is in sales operations, so I start by looking at how reps spend their time, where work gets stuck, and which decisions need a person.
+
+My [portfolio](https://jamesoncodes.github.io/) covers the highlights. Here I share how I built and tested each project, what changed along the way, and what I’m still figuring out.
 
 ## Start here
 
-- **Browse:** Choose a case study from the [project directory](#project-directory), or read the [notes and explorations](#notes-and-explorations).
-- **Explore with AI:** Copy the prompt below into your assistant. Agents helping a reader explore this repository can follow the same guidance.
+A single email can ask for both revised artwork and a quote. These three projects show how I approach that work.
+
+- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** explores how I’m building a system that can handle several jobs in one email and how I decide when a draft is ready for a rep to review.
+- **[Quote Agent](projects/quote-agent/README.md)** shows how I built around the team’s existing @mention workflow in Front and checked what reps changed in the quotes after rollout.
+- **[Sales Capacity Planner](projects/sales-capacity-planner/README.md)** explains how I combined activity records, email classification, and time studies to estimate the effort behind each account.
+
+Browse the full [project directory](#project-directory) or read my [notes and explorations](#notes-and-explorations).
+
+### Explore with AI
+
+Copy the prompt below into your assistant to find the projects most relevant to you.
 
 <details>
 <summary>Copy the exploration prompt</summary>
@@ -48,21 +59,24 @@ choose where to go deeper, and link to the original documentation.
 
 ## Project directory
 
-Context distinguishes work projects from personal projects. Documentation status describes the write-up; each project's actual development status is recorded separately in its metadata.
+Documentation status refers to the write-up. Each case study describes what’s live, in development, or planned.
 
-| Project | Context | Type | Focus | Documentation status | Case study |
-| --- | --- | --- | --- | --- | --- |
-| Sock Scout | Work project | Web app | Semantic visual search for creative assets | Published | [README](projects/sock-scout/README.md) |
-| AI-Native Sales Email System | Work project | Workflow system | Sales inbox routing, rep-reviewed assistance, and a vision for learning from job outcomes. | Published | [README](projects/ai-native-email-system/README.md) |
-| Portal+ Assist | Work project | Front plugin | Portal+ project lookup and design requests with AI-drafted briefs | Published | [README](projects/portal-plus-assist/README.md) |
-| Sample Hub | Work project | Front plugin | Sample requests with HubSpot integration and optional AI Smart-fill | Published | [README](projects/sample-hub/README.md) |
-| Sales Capacity Planner | Work project | Reporting tool | Account workload and estimated team capacity for sales planning | Published | [README](projects/sales-capacity-planner/README.md) |
-| Quote Agent | Work project | n8n workflow | Rep-triggered quote generation in Front, with live Portal+ pricing, validation, and production evaluations. | Published | [README](projects/quote-agent/README.md) |
-| Personal Content Engine | Personal project | AI-assisted workflow | Newsletter research, evidence-backed briefs, and human-reviewed post ideation | Documentation draft | [README](projects/personal-content-engine/README.md) |
+### Work projects
 
-## About this library
+| Project | Type | Focus | Documentation status |
+| --- | --- | --- | --- |
+| [AI-Native Sales Email System](projects/ai-native-email-system/README.md) | AI workflow system | Sales inbox routing, rep-reviewed assistance, and a proposed learning loop based on customer outcomes | Published |
+| [Quote Agent](projects/quote-agent/README.md) | AI agent | Rep-triggered quotes in Front, live Portal+ pricing, validation, and production evaluations | Published |
+| [Sales Capacity Planner](projects/sales-capacity-planner/README.md) | Analytics and reporting | Workload measurement, AI email classification, and capacity estimates for sales planning | Published |
+| [Sock Scout](projects/sock-scout/README.md) | Web app | Semantic visual search across more than 100,000 creative assets | Published |
+| [Portal+ Assist](projects/portal-plus-assist/README.md) | Front plugin | Customer project lookup and design requests with AI-drafted briefs | Published |
+| [Sample Hub](projects/sample-hub/README.md) | Front plugin | Sample requests in HubSpot with optional AI-assisted form filling | Published |
 
-Each project has its own case study and supporting material, such as screenshots, diagrams, or a hosted demo. The library uses plain Markdown and supporting assets. Existing source repositories are linked from the case studies rather than duplicated here.
+### Personal projects
+
+| Project | Type | Focus | Documentation status |
+| --- | --- | --- | --- |
+| [Personal Content Engine](projects/personal-content-engine/README.md) | AI workflow | Newsletter research, evidence-backed briefs, and human-reviewed post ideas | Documentation draft |
 
 ## Notes and explorations
 
