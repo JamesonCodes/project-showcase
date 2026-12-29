@@ -1,41 +1,82 @@
 # Job catalog and rollout
 
-## Discover jobs from email and reply pairs
+I built the catalog to answer three questions. What work comes through the inbox? Which tools should I build first? How much of each job can I trust the system to handle?
 
-The catalog now has 195 jobs in 24 groups. On December 11, I split the mockup job into create and revise because they are handed off differently. The catalog still flags 41 jobs for a person. Each job keeps a readable ID across versions. I use the groups for browsing and reporting.
+A customer can ask for an artwork revision and a quote in one email. I track those jobs separately because they can require different tools, different people, and different levels of review.
 
-- **Build the sample.** I paired each inbound email with the next rep reply in the same conversation if it came within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies. In the 390-pair pilot, I sampled by who replied (reps, managers, or support). I joined the pairs to records from Snowflake models a teammate built. We checked a broader set of models for work that might be missing from the thread. Quotes, tasks, samples, tags, and deals were among the records we checked.
-- **Look for rare jobs.** The text-only sweep added 1,636 pairs. I sampled some pairs at random and sought out mail routed to a person, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Of the 2,026 pairs, 21% required no work.
-- **Extract the work.** I gave an LLM an open prompt with no category list or example labels. It extracted 2,542 jobs for about $15, recording what each job involved, whether it was an answer or a task, the steps, systems read or written, people involved, and judgment required. In the pilot, it credited automated CRM stage changes to reps. Reps create deals through a workflow and mark Closed Lost by hand. I corrected the extraction and revised the prompt before the sweep.
-- **Build the catalog.** I embedded the extracted job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 cut, the share of singletons fell from 5.6% in the pilot to 1.2% after the sweep, suggesting the sample covered most common jobs. An LLM grouped and named the jobs. I reviewed the results and required three occurrences for a job to stand alone. Merging rarer work within its group brought the catalog from 225 to 194 jobs.
+## How I built the catalog
 
-I estimated job frequency from the pilot and the randomly sampled pairs. The extra unusual emails helped find rare jobs and would have inflated their frequency estimates.
+I started by grouping about 6,000 inbound email embeddings with a modified version of HDBSCAN. An LLM proposed intent labels from messages near each cluster center. That helped me see what customers wrote about. To see what reps actually did, I paired emails with replies and checked for work outside the thread. [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/)
+
+| What I counted | Total |
+| --- | ---: |
+| Inbound emails paired with rep replies | 2,026 |
+| Individual instances of work extracted from those pairs | 2,542 |
+| Distinct jobs in the current catalog | 195 |
+| Job groups | 24 |
+| Jobs flagged for a person | 41 |
+
+### Build the sample
+
+I paired each inbound email with the next rep reply in the same conversation if it came within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies.
+
+For the 390-pair pilot, I sampled by who replied (reps, managers, or support). I joined the pairs to records from Snowflake models a teammate built. We also checked a broader set of models for work the thread might miss, including quotes, tasks, samples, tags, and deals.
+
+### Find less common jobs
+
+I added 1,636 pairs in a text-only sweep. I sampled some at random and deliberately sought out emails routed to a person, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Across the full sample, 21% of pairs required no work.
+
+I used only the pilot and the randomly sampled pairs to estimate job frequency. The targeted examples helped me find rare jobs but would have made them look more common.
+
+### Extract the work
+
+I gave an LLM an open prompt with no category list or example labels. For each job, it recorded what the work involved, whether it was an answer or a task, the steps, the systems read or written to, the people involved, and the judgment required. The extraction cost about $15.
+
+In the pilot, the model credited reps for automated CRM stage changes. Reps create deals through a workflow and mark Closed Lost by hand. I corrected the extraction and revised the prompt before the text-only sweep.
+
+### Group and validate the jobs
+
+I embedded the job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 cut, the share of singletons fell from 5.6% in the pilot to 1.2% after the sweep. That suggested the sample covered most common jobs.
+
+An LLM grouped and named the jobs. I reviewed the results and required at least three occurrences for a job to stand alone. Merging rarer work within each group brought the catalog from 225 jobs to 194. On December 11, I split creating a mockup from revising one because the handoffs differ. That brought the count to 195.
+
+Each job keeps a readable ID across versions. I use groups for browsing and reporting.
 
 ## Jobs and earned autonomy
 
-| Tier | Who starts and completes the work |
+I assign autonomy to individual jobs. A rep can ask Quote Agent to prepare a quote, while a pricing exception in the same conversation still needs a person.
+
+| Tier | Level | Who starts | Who prepares | Who completes |
+| --- | --- | --- | --- | --- |
+| 0 | Manual | Person | Person | Person |
+| 1 | Human-triggered assistance | Person | AI | Person |
+| 2 | System-triggered assistance | System | AI | Person |
+| 3 | Bounded autonomy | System | System | System, within defined policy |
+
+[Rep-triggered quoting](../../quote-agent/README.md) is live at Tier 1. The planned Reply Agent workflow would be Tier 2. The router would trigger the agent to draft a reply, and a rep would review and send it.
+
+## How a job qualifies for live drafting
+
+I plan to test eligible jobs together in a silent run (shadow mode), then approve live drafting one job at a time. In a silent run, neither reps nor customers see the drafts.
+
+| Decision | What I require |
 | --- | --- |
-| 0: Manual | A person initiates, prepares, and completes the job |
-| 1: Human-triggered assistance | A person starts the job, AI prepares it, and a person completes it |
-| 2: System-triggered assistance | The system starts and prepares the job, and a person completes it |
-| 3: Bounded autonomy | The system initiates and completes within defined policy |
+| Start silent testing | About 67% of drafts pass the offline evaluation overall. |
+| Enable live drafting for a job | At least 20 scored drafts for that job, at least 80% needing light edits or none, and no invented facts. |
+| Show a draft to a rep | Every job in the email qualifies for live drafting. |
 
-I considered putting a job classifier before drafting and dropped it because the router already decides between a person and the agent. I plan to have the Reply Agent tag each ask with a catalog job in its output and have code validate those tags.
+The Reply Agent reached the [silent testing threshold on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided). It’s still switched off. No individual job has qualified for live drafting.
 
-My plan is to test eligible jobs together in shadow, then approve live drafting one job at a time. A job can enter shadow when about 67% of drafts do the job. To qualify for live drafting, a job needs at least 20 scored drafts. At least 80% must need light edits or none, and the drafts must contain no invented facts. I’ll judge rare jobs as a group.
+I dropped the idea of a separate job classifier before drafting because the router already recommends a person or the agent. I plan to have the Reply Agent tag each request with a catalog job in its output. Code would validate the tags and check every job before posting a draft. If only quoting qualified in the artwork and pricing example, the rep wouldn’t see a partial draft.
 
-I plan to use the job tags to check each email before posting a draft. Every job in the email would need to qualify.
+I’ll evaluate rare jobs as a group. I plan to use one configuration across reps and channels, give the agent the customer type as context, and review scores by customer type. Rep seniority won’t affect how I weight examples, and I won’t use the scores to rank reps.
 
-I plan to use one configuration across reps and channels. I’ll give the agent the customer type as context and review scores by customer type. Rep seniority won’t affect example weights, and the scores won’t be used to rank reps.
+## How I prioritize tools
 
-## Tool priorities and reach estimates
+I weigh how often a job comes up against how feasible it is to build the tool it needs. I also look at how often that tool would let the agent handle every job in an email.
 
-I rank the tool backlog by job volume and how feasible each tool is to build. Order status is next. Tracking, ship estimates, and production status together could fully cover about 8% of email.
+I estimated coverage for three tool combinations using 673 sampled emails. I started with the tools available at the time, then considered adding order status, then both order status and quoting. I counted an email as fully covered only if the tools could handle every job in it. I measure draft quality separately.
 
-From 673 sampled emails, I estimate the agent could fully handle about 18% with its existing tools, about 38% with order status, and about 44% with quotes as well. These estimates describe which jobs the available tools would cover. Draft quality is measured separately.
-
-## Earlier intent discovery
-
-Before I built the job catalog from email and reply pairs, I used a modified HDBSCAN method to cluster about 6,000 inbound email embeddings. An LLM proposed intent labels from messages near each cluster center. [Email Vector Lab](https://email-vector-lab.jameson-on-the-rocks.chatgpt.site/)
+Order status is next. I’m waiting on read access for tracking, ship estimates, and production status. Those lookups return current data, so I plan to test them in shadow on incoming email.
 
 [Back to the case study](../README.md)
