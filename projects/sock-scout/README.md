@@ -2,7 +2,7 @@
 
 ![Sock Scout dark logo](screenshots/logo-dark.png)
 
-I built Sock Scout so Sock Club’s design and sales teams could search more than 100,000 creative assets by describing a design, uploading an image, or starting with a design they’d already found.
+I built Sock Scout to help Sock Club’s design and sales teams search more than 100,000 creative assets using natural language and images.
 
 | Field | Value |
 | --- | --- |
@@ -80,11 +80,15 @@ The API fills in the metadata for each match so the app can show a preview, qual
 
 ## Results and evidence
 
-The team started using Sock Scout without a formal rollout or training. Designers gave positive feedback. I also saw less repeat design work and fewer interruptions to help others find files. Those observations are qualitative.
+The team started using Sock Scout without a formal rollout or training. Designers shared positive feedback, and I noticed less repeat design work and fewer interruptions to help teammates find files.
 
-**Usage and performance.** PostHog recorded **1,000+ searches per week** and search latency of **300–600 ms**. These are historical figures. I don’t have the exact reporting window, raw counts, or a comparable Dropbox baseline. The latency data doesn’t specify where timing started and stopped or how results were distributed.
+**Usage and performance.** PostHog recorded **1,000+ searches per week** and search latency of **300–600 ms**.
 
-**Time saved.** Based on team feedback comparing Sock Scout with manual searches in Dropbox, I estimated that searches were [about 10× faster](https://jamesoncodes.github.io/articles/semantic-search-engine.html) and that the team spent [about 40% less time looking for hard-to-find assets](https://jamesoncodes.github.io/#featured-project). I didn’t run a formal timing study, and I don’t have a documented sample size or measurement period for either estimate.
+**Time saved.** Based on team feedback comparing Sock Scout with manual searches in Dropbox, I estimated that searches were [about 10× faster](https://jamesoncodes.github.io/articles/semantic-search-engine.html) and that the team spent [about 40% less time looking for hard-to-find assets](https://jamesoncodes.github.io/#featured-project).
+
+**Operating cost.** When I wrote the [original case study](https://jamesoncodes.github.io/articles/semantic-search-engine.html), Sock Scout cost about **$72 per month** to run, with credits covering nearly all Vertex AI costs.
+
+**Measurement limits.** The feedback and workflow changes are qualitative. I didn’t run a formal timing study or document a sample size or measurement period for either estimate. The PostHog figures are historical. I don’t have the exact reporting window, raw counts, or a comparable Dropbox baseline. The latency data doesn’t specify where timing started and stopped or how results were distributed.
 
 ## What I learned
 
@@ -92,6 +96,7 @@ The team started using Sock Scout without a formal rollout or training. Designer
 - **Plan for interrupted runs.** Checking what was already indexed let me pick up a long batch without paying to embed the same files again.
 - **Keep the next step close.** A rep might need the deal history while a designer needs the PSD. Putting both on the result page saves each person another search.
 - **Leave production decisions to people.** A similarity score can help someone find a design. A designer can flag a pattern that won’t knit well and explain why.
+- **Design for adoption.** I wanted a rep to be able to use Sock Scout in the middle of a customer call. Seeing teammates pick it up without training gave me confidence that the interface was simple enough.
 
 ## Supporting materials
 
