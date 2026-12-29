@@ -4,7 +4,13 @@ Did the approved answers help, or did I just give the agent easier emails? To fi
 
 ## How I tested
 
-I ran all eight tests offline on real past emails. Claude Sonnet 5.5 drafted the replies and GPT-5.2 judged them. A draft passed if it did the job, needed at most light edits, and made no unsupported claims. The split below separates emails that needed a company fact from simpler replies. For the first four tests I’m only reporting the overall score.
+I ran all eight tests offline on real past emails. Claude Sonnet 5.5 drafted the replies and GPT-5.2 judged them. A draft passed if it did the job, needed at most light edits, and made no unsupported claims.
+
+For the first four tests, I’m reporting only the overall pass rate. From test 5 onward, I also report separate scores for simple replies and replies that needed a company fact. [December 23 methods and findings](reply-agent-2026-12-23.md)
+
+## How the results evolved
+
+I tuned the first fact sheet on the same 40 emails I used in test 2, so that score runs high. Most tests used different samples, and some were harder than others. The first and last scores don’t measure a controlled gain. I also can’t tell whether the changes between tests 6 and 7 improved quality.
 
 | Test | Date | Setup | Emails | Overall | Needed a fact | Simple |
 | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -17,11 +23,9 @@ I ran all eight tests offline on real past emails. Claude Sonnet 5.5 drafted the
 | 7 | Dec 28 | 301 answers and a new prompt | 99 new | 67% (66/99) | 61% (42/69) | 80% (24/30) |
 | 8 | Dec 28 | Open topics as needed | Same 99 | 69% (68/99) | 64% (44/69) | 80% (24/30) |
 
-I tuned the first fact sheet on the same 40 emails I used in test 2, so that score runs high. Most other tests used different samples, and some were harder than others. The first and last rows don’t measure a controlled gain. I also can’t tell whether the changes between tests 6 and 7 improved quality. [December 23 methods and findings](reply-agent-2026-12-23.md)
+## Did the knowledge base improve draft quality?
 
-## What changed on the same 126 emails
-
-In test 6, I ran the old fact sheet alongside the 232 approved answers. I looked first at the 86 emails where the agent needed a company fact.
+Yes. In test 6, I tried the old fact sheet and the 232 approved answers on the same 126 emails. The biggest difference was on the 86 emails that needed a company fact.
 
 | Measure | Old fact sheet | Approved answers | p-value |
 | --- | ---: | ---: | ---: |
@@ -29,24 +33,47 @@ In test 6, I ran the old fact sheet alongside the 232 approved answers. I looked
 | Pass rate overall (126 emails) | 46% | 59% | 0.01 |
 | Drafts with an unsupported claim | 21 | 11 | |
 
-More replies passed and fewer made unsupported claims. Even with that improvement, over half the replies that needed a fact still failed.
+Fewer drafts made unsupported claims, too. Even with the approved answers, more than half the replies that needed a fact still failed.
 
-## Could the agent read less?
+<a name="could-the-agent-read-less"></a>
 
-In test 7, I put all 301 answers in the prompt. In test 8, I gave the agent a topic index and let it [open the topics it needed](../../system/agent-knowledge.md). It opened at least one topic on 68 of the 69 emails that needed a fact. Average reading volume fell from about 136 KB to 25 KB per draft. Cost fell from about 17 cents to 6–7 cents per draft.
+## Could I maintain quality at a lower cost?
 
-I consider topic lookup an improvement because it cut the cost per draft by **roughly 59–65%** while quality held steady. The pass rate went from 67% to 69%, but the two runs disagreed on 34 of the 99 emails. Reusing the sample let me check whether quality held up. I’d need fresh emails for another independent score.
+In test 7, I put all 301 answers in the prompt. In test 8, I gave the agent a topic index and let it [open the topics it needed](../../system/agent-knowledge.md). I used the same 99 emails for both runs.
+
+| Measure | All answers in the prompt | Topic lookup |
+| --- | ---: | ---: |
+| Draft pass rate | 67% | 69% |
+| Average amount read per draft | About 136 KB | About 25 KB |
+| Cost per draft | About 17 cents | 6–7 cents |
+
+Topic lookup cut the cost per draft by **roughly 59–65%** while quality held steady. The agent opened at least one topic on 68 of the 69 emails that needed a fact.
+
+The two runs disagreed on 34 of the 99 emails. Reusing the sample let me check whether quality held up with topic lookup. I’d need fresh emails for an independent score before drawing conclusions about the two-point difference.
 
 ## What the failures told me
 
-In test 7, the judge looked too strict or wrong on 9 of the 27 failed replies that needed a fact. I’ve kept the original scores. No single missing fact came up twice among the failures, so I expect smaller returns from adding more answers. After test 8, I checked two small fixes by hand without rescoring the drafts.
+In test 7, the judge seemed too strict or wrong on 9 of the 27 failed replies that needed a fact. I kept the original scores. After test 8, I checked two small fixes by hand without rescoring the drafts.
 
-## What qualifies for a silent run
+No single missing fact came up twice among the failures in test 7. I expect smaller returns from adding more answers by hand. A silent run would show me what the agent still misses in everyday sales email.
 
-The agent reached my roughly 67% bar for a silent run. I decided against limiting that run to simple replies. The Reply Agent is still switched off. No draft has gone to a rep or customer.
+<a name="what-qualifies-for-a-silent-run"></a>
 
-Before I turn it on, I need a dedicated model API key and budget, a check to skip blank emails, a way to score silent drafts against the replies reps send, and an end-to-end recheck of the router handoff. I’ll make a separate decision about starting the run.
+## What I decided
 
-No job has cleared the bar for rep-facing drafts. I require at least 20 scored drafts for a job, an 80% pass rate or better, and no invented facts. A score for a whole group of simple emails can’t qualify an individual job. [Rollout criteria](../../system/job-catalog.md#jobs-and-earned-autonomy)
+**The Reply Agent reached my roughly 67% threshold for a silent run.** I decided against limiting that run to simple replies. The agent is still switched off. No draft has gone to a rep or customer.
+
+### What’s left before the silent run
+
+- Set up a dedicated model API key and budget.
+- Skip blank emails.
+- Set up scoring against the replies reps send.
+- Recheck the router handoff end to end.
+
+Once those checks are done, I’ll make a separate decision about switching it on.
+
+### What would qualify a job for live drafting?
+
+No job has qualified yet. For each job, I need at least 20 scored drafts, an 80% pass rate or better, and no invented facts. The 80% score for simple replies covers several jobs, so it can’t qualify any one of them. [Rollout criteria](../../system/job-catalog.md#jobs-and-earned-autonomy)
 
 [Back to the case study](../../README.md#progress-and-evidence)
