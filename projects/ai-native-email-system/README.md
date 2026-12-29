@@ -59,7 +59,7 @@ On December 28, I tried the expanded knowledge base and the old fact sheet on th
 
 In a separate test with more answers and a new prompt, **67% of drafts passed**, meeting my threshold for a silent run.
 
-I then let the agent open only the topics it needed. On the same emails, draft quality held steady while the cost per draft dropped from about 17 cents to 6–7 cents, **a reduction of roughly 59–65%**. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
+I then let the agent open only the topics it needed. Draft quality held steady while the cost per draft dropped by **about 60%**. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
 
 ## What I learned
 
