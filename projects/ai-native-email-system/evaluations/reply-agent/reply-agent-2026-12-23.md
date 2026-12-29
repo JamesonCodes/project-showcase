@@ -26,7 +26,7 @@ I set the evaluation question and pass thresholds, spot-checked verdicts, and ma
 | Fact sheet | Nearly doubled the pass rate on the tuning emails. About half passed on unseen emails. |
 | Additional facts and the larger set of approved answers | No measurable lift. |
 
-The approved-answers test used 142 emails. Simple replies passed 87% of the time. Replies requiring a company fact passed about a third of the time. Simple replies were about 18% of the emails needing a reply in that sample, mostly lost deals, follow-ups, sample offers, and artwork requests.
+The approved-answers test used 142 emails. Simple replies passed 87% of the time. Replies requiring a company fact passed about a third of the time. Simple replies mostly covered lost deals, follow-ups, sample offers, and artwork requests.
 
 ### Fresh-email failures
 

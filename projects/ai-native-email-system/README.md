@@ -31,13 +31,13 @@ I paired customer emails with rep replies and checked warehouse records for work
 
 I initially planned a multi-agent architecture where the router would choose among specialized agents. Anthropic’s article on when to fold subagents into a single agent loop helped me rethink that design. When one email asks for updated artwork and pricing, both jobs share the same customer and conversation context. I designed the Reply Agent as the main agent loop. It keeps the conversation context together, identifies the jobs in the email, and calls the tools it needs to prepare one draft for a rep to review. [Anthropic’s guide to folding subagents into the main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
-Moving to a single agent loop simplified the overall system design. I removed the handoffs between specialized agents from the design and dropped primary and secondary intent labels from routing. The router decides whether the email needs action and whether it needs a person. The Reply Agent would identify the individual jobs from the thread.
+Moving to a single agent loop simplified routing. I dropped primary and secondary intent labels, leaving the router with two questions. Does the email need action? Does it need a person?
 
 ## How it works
 
 1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
 2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md)
-3. **Draft a reply when the jobs qualify.** I’ve tested the Reply Agent offline, and it’s currently switched off. Once enabled, the router would trigger it to identify the jobs in the thread, use permitted tools, and prepare one draft. A draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md)
+3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md)
 
 ### What a routing replay changed
 

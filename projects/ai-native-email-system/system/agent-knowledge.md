@@ -2,7 +2,9 @@
 
 I kept finding different answers to the same question in company documents and past replies. Before the Reply Agent could use an answer, I needed a way to decide which version I’d trust it to give a customer.
 
-I replaced the fact sheet with **302 approved answers across 16 topics**, stored as Markdown files in a private repository. This knowledge base is the Reply Agent’s only source of company facts. I connected it to the agent and tested it offline. The agent is still switched off.
+I replaced the fact sheet with a Markdown knowledge base. It’s the Reply Agent’s only source of company facts. I tested topic lookup offline with 301 answers on December 28. The knowledge base now holds **302 approved answers across 16 topics**. The agent is still switched off.
+
+I keep the answers in a separate private repository so I can give the agent access without exposing my project notes, which contain customer information. Git lets me review and roll back individual changes.
 
 ## How an answer gets in
 
