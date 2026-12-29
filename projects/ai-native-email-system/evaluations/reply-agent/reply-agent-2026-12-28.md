@@ -35,7 +35,7 @@ More replies passed and fewer made unsupported claims. Even with that improvemen
 
 In test 7, I put all 301 answers in the prompt. In test 8, I gave the agent a topic index and let it [open the topics it needed](../../system/agent-knowledge.md). It opened at least one topic on 68 of the 69 emails that needed a fact. Average reading volume fell from about 136 KB to 25 KB per draft. Cost fell from about 17 cents to 6–7 cents per draft.
 
-I treat **67% and 69% as a tie**. The two runs disagreed on 34 of the 99 emails. Reusing the sample let me check whether quality held up with topic lookup. I’d need fresh emails for another independent score.
+I consider topic lookup an improvement because it cut the cost per draft by **roughly 59–65%** while quality held steady. The pass rate went from 67% to 69%, but the two runs disagreed on 34 of the 99 emails. Reusing the sample let me check whether quality held up. I’d need fresh emails for another independent score.
 
 ## What the failures told me
 
