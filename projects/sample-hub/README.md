@@ -1,70 +1,115 @@
 # Sample Hub
 
-Sample Hub is a Front sidebar plugin for creating sample records in HubSpot directly from customer conversations, with optional AI assistance for filling contact and shipping details.
-
-A sample is a hand-picked selection of socks we send to prospects and customers so they can assess the quality.
-
-## Metadata
+I built Sample Hub so Sock Club’s sales team could request product samples without leaving their inbox.
 
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
 | Project status | Deployed and used daily by the team |
-| My role | End-to-end ownership from inception to launch, with AI assistance for implementation and maintenance |
-| Timeline | 1 week; launched January 5, 2026 |
-| Tools | Next.js App Router, React, TypeScript, Front Plugin SDK and Core API, HubSpot API, OpenAI API, Git, GitHub |
-| Deployment approach | Vercel |
+| My role | Owned the project from inception to launch, with AI assistance for implementation and maintenance |
+| Timeline | One week from idea to launch on January 5, 2026 |
+| Tools | Next.js App Router, React, TypeScript, Front Plugin SDK and Core API, HubSpot API, OpenAI API, Git, GitHub, Vercel |
 
-## Problem and solution
+## Why I built it
 
-- **Users and previous workflow:** Sock Club teammates moved from customer conversations in Front to HubSpot to create sample records with recipient, shipping, and sock-selection details. Another team processes those records and sends the samples.
-- **Friction:** Handoffs and context switching interrupted the task, while customer messages needed interpretation before becoming structured request fields.
-- **What changed:** Teammates can enter details manually or use Smart-fill, choose a standard pack or custom samples, and set shipping options inside Front.
-- **Human judgment:** The fields remain editable. A teammate reviews, corrects, and explicitly submits the request, creating the HubSpot record and receiving an on-screen confirmation.
+We send prospects and customers a hand-picked selection of socks so they can see and feel the quality for themselves.
+
+When someone asked for samples, a teammate had to leave the conversation in Front, our shared inbox, and open HubSpot. They’d create a record with the recipient’s details, shipping instructions, and sock selection so another team could prepare and send the samples.
+
+The customer had often already told us who should receive the socks and where to send them. I wanted reps to be able to use those details right in the conversation.
 
 ## My contribution
 
-- **Personal responsibilities:** Owned the project from inception to launch, including research, planning, teammate involvement, requirements, implementation, testing, and deployment. Defined product selections and HubSpot mappings, and handled subsequent changes.
-- **AI assistance:** Used Codex for implementation and maintenance: inspecting form and submission logic, editing mappings, running build checks, and committing and publishing changes.
-- **Manual validation:** Tested an added product option and confirmed it worked before publication.
+I took Sample Hub from idea to launch in one week. I researched the workflow, worked with teammates to define the requirements, and built the Front sidebar and HubSpot integration. I decided which sample options to offer and mapped the form fields and product selections to HubSpot.
+
+I tested the plugin, deployed it to Vercel, and continued maintaining it after launch. When I added a product option, I manually verified that it worked before publishing the change.
+
+I used Codex during development and maintenance to inspect the form and submission logic, update mappings, run build checks, commit changes, and publish updates.
+
+## From customer emails to sample requests
+
+Suppose a customer asks us to ship samples to a colleague. The address in their email signature might belong to a different office. Which address should go on the request?
+
+I built Smart-fill to give priority to the recipient and shipping instructions in the message over details in signatures and footers. It fills in editable fields. The rep checks the address, chooses what to send, and submits the request. They can also skip Smart-fill and enter everything manually.
 
 ## Demo
 
+Watch Smart-fill populate the form alongside the customer’s email, then follow the rep as they choose a sample pack and set shipping options.
+
 https://github.com/user-attachments/assets/0ba51a46-5c15-485b-acac-8deba9de258b
+
+*The recording doesn’t document whether the example is real, sanitized, or synthetic.*
 
 ## How it works
 
-- **Components:** A single Next.js project contains the sidebar UI and server API routes. The UI runs in Front's iframe and subscribes to conversation updates through the Front Plugin SDK. Submission requires one selected conversation.
-- **Request form:** Standard packs supply preset quantities; custom sock selections calculate quantities from item counts.
-- **Smart-fill:** OpenAI extracts structured fields from message text, prioritizing explicit recipient and shipping details over signatures and footers. Advanced options accept a specific message ID, with fallback to the latest eligible message and a notice. Failed extraction leaves manual entry available.
-- **HubSpot integration:** The server finds an existing contact by email. A payload builder maps fields and product options, omits empty values, generates an order number, and adds shipping notes. The new record is associated with the contact and includes the Front conversation ID.
-- **Credentials and context checks:** Credentials stay server-side. Both API routes check conversation and teammate identifiers through the Front Core API to address iframe cookie-authentication difficulties.
-- **Error handling:** Handles missing fields, invalid context, missing contacts, and upstream API failures. After creation, it attempts a Front comment containing the HubSpot record ID when the SDK supports it. Comment failure is logged without undoing the record.
-- **Diagnostics:** An optional debug panel shows context and operation logs.
+```mermaid
+flowchart TD
+    A[Customer email in Front] --> B[Open Sample Hub]
+    B --> C[Use Smart-fill]
+    B --> D[Enter details manually]
+    C -->|Extraction fails| D
+    C -->|Fields filled| E[Rep reviews details and selects samples]
+    D --> E
+    E --> F[Rep submits the request]
+    F --> G{HubSpot contact found by email?}
+    G -->|No| H[Block submission]
+    G -->|Yes| I[Create sample record in HubSpot]
+    I --> J[Confirm creation in Front]
+    I --> K[Fulfillment team prepares and sends samples]
+```
+
+### Identify the conversation
+
+One Next.js project contains the sidebar and server API routes. The sidebar runs in an iframe in Front and uses the Front Plugin SDK to follow conversation updates. A rep must select exactly one conversation to submit a request.
+
+### Prepare the request
+
+Smart-fill uses the OpenAI API to extract structured fields from message text. In advanced options, a rep can specify a message ID. If Sample Hub can’t use that message, it falls back to the latest eligible one and tells the rep. If extraction fails, the rep can still fill out the form manually.
+
+Standard packs come with preset quantities. For a custom selection, the form calculates the total from the individual item counts. The rep can correct any field and set shipping options before submitting.
+
+### Create the HubSpot record
+
+When the rep submits, the server looks up an existing HubSpot contact by email. If there’s no match, submission stops until the contact exists. Sample Hub doesn’t create contacts or edit existing sample records.
+
+The server builds the request payload by mapping fields and product options to HubSpot values, omitting empty values, generating an order number, and adding shipping notes. It links the new record to the contact and includes the Front conversation ID.
+
+### Confirm the request and handle failures
+
+The rep gets an on-screen confirmation when HubSpot creates the record. If the Front SDK supports it, Sample Hub also tries to post a comment with the HubSpot record ID. If that comment fails, the app logs the failure and leaves the record intact. The fulfillment team takes it from there.
+
+The app handles missing fields, invalid conversation context, missing contacts, and upstream API failures. An optional debug panel shows the current context and operation logs.
+
+### Authentication and access
+
+Credentials stay on the server. Cookie authentication was difficult inside Front’s iframe, so both API routes check the conversation and teammate identifiers through the Front Core API.
 
 ## Results and evidence
 
-Usage and attribution reporting come from our internal HubSpot dashboard. Workflow benefits reflect my observations and account of the project.
+### How much did the team use it?
 
-| Metric or observation | Before | After or current finding | Evidence type | Measurement period | Source |
-| --- | --- | --- | --- | --- | --- |
-| Sample records created through Sample Hub | Not applicable (not yet launched) | Over 2,600 | Measured usage count | January 5–October 14, 2026 | Internal reporting |
-| Workflow friction | Handoffs and switching systems to complete requests | Fewer handoffs; submissions completed inside Front | Qualitative account | Not recorded | Author's LinkedIn post, supplied text |
-| Attribution (secondary benefit) | Harder to trace the sample → deal → outcome conversion path | Clearer visibility into the sample → deal → outcome path through dashboard reports | Reporting capability; qualitative improvement | Not recorded | Internal reporting |
-| Share of sample submissions via Sample Hub | Not applicable (not yet launched) | Approximately 54% | Measured usage share (rounded) | January 5–October 14, 2026 | Internal reporting |
+From January 5 through October 14, 2026, teammates created **more than 2,600 sample records** through Sample Hub. That accounted for **approximately 54% of all sample submissions** in our internal HubSpot dashboard. The count covers requests submitted, not confirmed shipments.
 
-Usage figures describe sample-record submissions, not confirmed physical shipments. Time savings were not measured.
+### What changed for the team?
 
-## Decisions and lessons
+I saw fewer handoffs because teammates could complete requests inside Front without switching to HubSpot. I didn’t measure time savings.
 
-- **Embed the tool in the existing workflow:** A small sidebar avoids introducing another interface teammates need to visit.
-- **Keep the final decision human:** I intentionally stopped automation at the point where judgment matters, rather than automating submission end-to-end.
-- **Prioritize contact association:** Requiring a HubSpot match preserves the relationship between the request and its recipient, at the cost of blocking submission until the contact exists.
-- **Centralize mappings:** Separating UI labels from HubSpot values makes product-option changes easier to maintain.
+### What happened after the request?
 
-- **Scope:** The application creates sample records. It does not create missing contacts, edit sample records, or handle physical fulfillment.
-- **Lesson:** The extraction, review, and submission components provide a foundation for incremental automation where appropriate. Further automation is not implemented here.
+It used to be harder to follow a sample request through to a deal and its outcome. With the records linked to contacts, I could trace that path more easily in our HubSpot dashboard.
+
+The workflow and reporting improvements are qualitative observations with no recorded measurement period. Better visibility into deal outcomes doesn’t establish whether Sample Hub changed conversion rates.
+
+## What I learned
+
+- **Build where the work happens.** A sidebar let reps keep the customer’s instructions in view while completing the request.
+- **Give the rep the final decision.** I kept extraction, review, and submission separate so I could automate more later if needed. For now, Smart-fill drafts the details and the rep decides what to send and explicitly submits the request.
+- **Keep the request tied to the recipient.** Requiring an existing HubSpot contact can slow a rep down when a contact is missing. It also keeps the request connected to the right customer.
+- **Separate product labels from system values.** Keeping the HubSpot mappings in one place made it easier to add product options without changing submission logic throughout the app.
+- **Look beyond submission.** I wanted to make samples easier to request. Being able to follow those requests through to deal outcomes gave me another reason to care about how we recorded them.
 
 ## Supporting materials
 
 - [Videos and hosted demos](videos/README.md)
+- [Portal+ Assist](../portal-plus-assist/README.md) brings design requests into Front.
+- [AI-Native Sales Email System](../ai-native-email-system/README.md) explores how to identify and handle multiple jobs in one customer email.
