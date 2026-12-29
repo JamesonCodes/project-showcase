@@ -2,14 +2,14 @@
 
 ## Reply Agent
 
-- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) compares approved answers with the old fact sheet on the same emails and explains what’s left before a silent run.
-- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) compares simple replies with replies that need company facts and reports what changed when I tested past-reply search and approved answers.
+- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) covers how the expanded knowledge base improved draft quality, how topic lookup reduced costs, and why the Reply Agent qualified for silent testing.
+- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) examines why simple replies performed better than replies requiring company facts and what I learned from testing past-reply search and approved answers.
 
 ## Router
 
-- [December 4–26 production routing](router/router-production-2026-12-26.md) reports how often the live router recommended a rep and why I’ll revisit the rush rule first.
-- [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares v2 with v1.9.1 on fresh email and separately checks the advisory “Can wait” tag.
-- [Logo-color routing replay](router/router-historical-replay.md) shows how a missed customer complaint led to a routing rule change, then tracks the result when I replayed the same email.
+- [December 4–26 production routing](router/router-production-2026-12-26.md) shows how often the live router recommended a rep and why I’ll revisit the rush rule first.
+- [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares routing decisions between v1.9.1 and v2 on fresh emails and separately evaluates the advisory “Can wait” tag.
+- [Logo-color routing replay](router/router-historical-replay.md) shows how the router missed a customer complaint, what I changed, and how later versions handled the same email.
 
 ### Archived tagging and intent tests
 
