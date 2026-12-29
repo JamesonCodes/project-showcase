@@ -2,86 +2,96 @@
 
 ![Sock Scout dark logo](screenshots/logo-dark.png)
 
-An internal semantic visual search tool that helps Sock Club’s design and sales teams find relevant work across a creative archive of 100k+ assets.
-
-## Metadata
+I built Sock Scout so Sock Club’s design and sales teams could search more than 100,000 creative assets by describing a design, uploading an image, or starting with a design they’d already found.
 
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
 | Project status | Deployed and used daily by the team |
-| My role | Defined requirements with designers and sales; built the search system and asset flagging workflow |
-| Timeline | Sales feature functionality: 2 weeks. Design feature functionality: 1 month. Both developed part-time. |
+| My role | Worked with designers and sales reps to define requirements and built the search system |
+| Timeline | I built the sales features in two weeks and the design features in a month, both part-time. |
 | Tools | Next.js / React, TypeScript, FastAPI, Vercel, Vertex AI, Pinecone, AWS S3, AWS Cognito, HubSpot API, PostHog |
 
-## Problem and solution
+## Why I built it
 
-- **Users and previous workflow:** Sock Club designers, sales teammates, and new hires browsed nested Dropbox folders, guessed filenames, or asked colleagues to locate past creative work.
-- **Friction:** Designers recreated hard-to-find assets; sales interrupted designers for examples; new hires relied on tribal knowledge.
-- **What changed:** Teammates search by meaning and visual similarity, rather than relying on exact filenames or tags. They can describe a concept, enter a client name, upload an image, or find designs similar to an existing result. Results include previews, original files, and related HubSpot or internal project context.
-- **Human judgment:** Teammates choose suitable designs and flag issues such as outdated logos, licensing restrictions, or knittability. A similarity score alone does not establish production suitability.
+A sales rep looking for an example to show a customer might already be on the phone with them. Finding one in Dropbox meant guessing a filename, digging through folders, or interrupting a designer who might remember where to look.
+
+Designers had the same problem with their own work. Sometimes they recreated a design because it took too long to find the original. New hires depended on teammates to find even basic brand files.
+
+People could often describe the design they had in mind. I wanted them to be able to search the archive that way.
 
 ## My contribution
 
-- **Personal responsibilities:** Worked with design and sales to define requirements; built the end-to-end search system, resilient ingestion pipeline, and asset flagging workflow.
-- **Collaborators:** Designers and sales informed requirements. Baylor Meche and Rachal Berry created the logo.
-- **AI assistance:** Used Codex and Claude for AI-assisted development, research, learning, and understanding the technologies and implementation. Vertex AI provides the product’s runtime multimodal embeddings.
+I worked with designers and sales reps to understand how they looked for past work and what they needed once they found it. I built the ingestion pipeline, search API, web app, and workflow for flagging assets. Baylor Meche and Rachal Berry created the logo.
+
+I used Codex and Claude to research the technologies, learn how they worked, and help write the code. Sock Scout uses Vertex AI to generate embeddings when it indexes files and runs searches.
+
+## From filenames to visual search
+
+We tried Dropbox Dash first. It fell short when designers wanted to find work by concept. A rep might also get a reference image from a customer with no project name or other clues.
+
+I chose Vertex AI because its multimodal embeddings let me compare words and images in the same index. A rep could start with a description, find something close, and use that design to search again. Embedding quality, predictable latency, and cost all factored into the choice.
+
+Building our own search tool meant I also had to get years of artwork into the index, keep the original files secure, and make the whole thing simple enough to use during a call.
 
 ## Demo
 
-The screenshots below walk through a search for an existing client's designs.
-
-1. **Input:** Search for `Denver airport`.
-2. **System behavior:** Return matching designs in a results grid with similarity scores and visible quality flags.
-3. **Outcome:** A teammate can inspect a candidate, open its deal or portal context, download the PSD, or explore similar designs. This walkthrough illustrates the interface rather than a timed task.
+To find past work for an existing client, start with `Denver airport`. You can also enter a client name or upload a reference image.
 
 ![Sock Scout home screen with text and image search](screenshots/home-dark.png)
 
-*Search entry point. Original screenshot; capture date and real-versus-synthetic provenance are undocumented.*
+The results show matching designs, similarity scores, and any flags teammates have added.
 
 ![Results for Denver airport with similarity scores and flagged assets](screenshots/results-dark.png)
 
-*Search results for Denver airport. The screenshot shows 113,125 styles searched at the time of capture; it is not a current inventory.*
+*The results screen shows 113,125 styles at the time of capture. That count is a historical snapshot.*
+
+Open a design to see the associated HubSpot deal or internal project, download the original Photoshop file (PSD), or explore similar designs.
 
 ![Asset detail view with deal links, PSD download, and similar-design controls](screenshots/asset-details-dark.png)
 
-*Sanitized screenshot: deal name and owner are blurred. Capture date and other sanitization details are undocumented.*
+A close match can still have an outdated logo, licensing restrictions, or a pattern that’s difficult to knit. A teammate can flag the file, choose one of four reasons, and leave a note for review.
 
-See the [screenshot index](screenshots/README.md) for the flagging view and source files.
+![Flagging options for artwork rights, knittability, outdated files, and other issues](screenshots/flag-asset-dark.png)
+
+*These original portfolio screenshots illustrate the workflow. I didn’t time this search. The detail and flagging views have the deal name and owner blurred. Capture dates, other edits, and whether the search examples used real or synthetic data are undocumented. [Screenshot notes](screenshots/README.md)*
 
 ## How it works
 
 ![Sock Scout system architecture](diagrams/architecture.png)
 
-*Architecture diagram. Corpus counts reflect different historical snapshots; see the [diagram notes](diagrams/README.md) for context.*
+*The diagram and screenshots show different historical archive sizes. [Diagram notes](diagrams/README.md)*
 
-- **Components:** Next.js frontend; FastAPI search backend on Vercel’s serverless Python runtime; Vertex AI embeddings; Pinecone serverless vector index; S3 asset storage; Cognito authentication.
-- **Integrations:** Dropbox-to-S3 ingestion and HubSpot deal metadata.
-- **Decision logic:** Text and image queries share an embedding space. The index uses cosine similarity and 1,408-dimensional vectors, with metadata filtering and hydration.
-- **Ingestion:** Convert files to PNG previews, generate embeddings, and upsert vectors with metadata. Check Pinecone before embedding to avoid duplicates.
-- **Error handling:** Adjustable batch concurrency, exponential backoff and retries, corrupt-file skipping, blank-PSD handling, and progress tracking support long ingestion runs.
-- **Monitoring:** PostHog provides usage analytics and error tracking.
+### Index the archive
+
+The pipeline moves files from Dropbox to S3 and prepares PNG previews from PSDs, PNGs, and other exports. It checks Pinecone for existing records before sending previews to Vertex AI for embedding. It then upserts the vectors and metadata, including references to HubSpot deals, into Pinecone.
+
+A batch could run for hours. I added progress tracking to recover from interruptions, skipped corrupt files, and handled PSDs that rendered blank. To stay within model rate limits, I made batch concurrency adjustable and added retries with exponential backoff.
+
+### Search by text or image
+
+The Next.js app sends the query to a FastAPI service running on Vercel’s serverless Python runtime. Vertex AI converts the text or image into a 1,408-dimensional vector. Pinecone uses cosine similarity to rank designs by how closely their vectors match the query.
+
+I chose Pinecone’s serverless index for fast reads, metadata filtering, and bulk upserts without having to manage database servers.
+
+### Connect a design to the original work
+
+The API fills in the metadata for each match so the app can show a preview, quality flags, and links to the relevant deal or project. Cognito authenticates teammates, and the API checks authorization before granting access to original files in S3. I use PostHog to track usage and errors.
 
 ## Results and evidence
 
-The figures below were previously published in my portfolio. Search-speed and lost-asset time improvements are approximate estimates based on team feedback about the previous and current workflows, rather than formal timing studies.
+The team started using Sock Scout without a formal rollout or training. Designers gave positive feedback. I also saw less repeat design work and fewer interruptions to help others find files. Those observations are qualitative.
 
-| Metric or observation | Before | After | Evidence type | Measurement period | Source |
-| --- | --- | --- | --- | --- | --- |
-| Search speed | Manual search through folders and filenames | Estimated ~10× faster | Team-informed estimate | Not supplied | [Article](https://jamesoncodes.github.io/articles/semantic-search-engine.html) |
-| Internal search activity | Not supplied | 1,000+ searches/week | Usage figure; raw counts not included | Weekly unit; exact window not supplied | PostHog analytics |
-| Search latency | Not supplied | 300–600 ms | Performance figure; timing boundary and distribution not documented | Not supplied | PostHog performance events |
-| Lost-asset time | Time spent locating hard-to-find assets | Estimated ~40% reduction | Team-informed estimate | Not supplied | [Portfolio](https://jamesoncodes.github.io/#featured-project) |
-| Designer experience | Redundant recreation and interruptions | Positive feedback and adoption | Qualitative feedback | Not supplied | [Article](https://jamesoncodes.github.io/articles/semantic-search-engine.html) |
+**Usage and performance.** PostHog recorded **1,000+ searches per week** and search latency of **300–600 ms**. These are historical figures. I don’t have the exact reporting window, raw counts, or a comparable Dropbox baseline. The latency data doesn’t specify where timing started and stopped or how results were distributed.
 
-## Decisions and lessons
+**Time saved.** Based on team feedback comparing Sock Scout with manual searches in Dropbox, I estimated that searches were [about 10× faster](https://jamesoncodes.github.io/articles/semantic-search-engine.html) and that the team spent [about 40% less time looking for hard-to-find assets](https://jamesoncodes.github.io/#featured-project). I didn’t run a formal timing study, and I don’t have a documented sample size or measurement period for either estimate.
 
-- **Purpose-built search:** Dropbox Dash did not meet the team's requirements for conceptual visual discovery. Building a dedicated system meant taking ownership of ingestion, access, and reliability.
-- **Shared text/image embeddings:** Vertex AI supports both query types in a shared space. I chose it for embedding quality, latency, and cost. The embedding model ranked #1 on MTEB at the time.
-- **Serverless vector search:** Pinecone was chosen for metadata filtering, read performance, upserts, and low operational overhead.
-- **Workflow integration:** Bringing discovery, downloads, CRM context, and quality flags together makes search useful within the team’s existing work.
+## What I learned
 
-- **Lessons:** UX drives adoption; resilient pipelines matter; useful search can reduce dependence on perfect filenames and metadata; trust in retrieval opens additional workflows.
+- **Start with what people remember.** A client name, a visual idea, or a reference image can each be enough to start a search. Nobody has to go back and tag years of files first.
+- **Plan for interrupted runs.** Checking what was already indexed let me pick up a long batch without paying to embed the same files again.
+- **Keep the next step close.** A rep might need the deal history while a designer needs the PSD. Putting both on the result page saves each person another search.
+- **Leave production decisions to people.** A similarity score can help someone find a design. A designer can flag a pattern that won’t knit well and explain why.
 
 ## Supporting materials
 
