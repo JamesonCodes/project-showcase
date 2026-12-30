@@ -2,13 +2,11 @@
 
 I kept finding different answers to the same question in company documents and past replies. Before the Reply Agent could use an answer, I needed a way to decide which version I’d trust it to give a customer.
 
-I replaced the fact sheet with a Markdown knowledge base. It’s the Reply Agent’s only source of company facts. I tested topic lookup offline with 301 answers on December 28. The knowledge base now holds **302 approved answers across 16 topics**. The agent is still switched off.
-
-I keep the answers in a separate private repository so I can give the agent access without exposing my project notes, which contain customer information. Git lets me review and roll back individual changes.
+I replaced the fact sheet with a Markdown knowledge base. It holds **302 approved answers across 16 topics** and is the Reply Agent’s only source of approved company facts. I’ve tested it offline. The Reply Agent is still switched off.
 
 ## How an answer gets in
 
-“Approved” means the Reply Agent can use the answer in offline drafts. Confirmation by the team responsible for that topic is a separate step.
+“Approved” means the Reply Agent can use an answer in offline drafts. An answer can meet that standard while still awaiting confirmation from the team responsible for it.
 
 I built the first version by having agents draft answers from our sources, then asking separate agents to try to disprove them. I accept an answer automatically only when all three conditions hold.
 
@@ -18,25 +16,42 @@ I built the first version by having agents draft answers from our sources, then 
 
 Conflicts and gaps go on a review list. Fees, tax, compliance, and safety claims always go to a person.
 
-On December 28, I asked Claude to use its best judgment from our data to settle the remaining open items. I can revise those decisions. **158 answers still name a team that should confirm them.**
+On December 28, I asked Claude to use its judgment and the available evidence to resolve the remaining open items. I can revisit those decisions. **158 answers still await confirmation from the teams named in the knowledge base.**
 
-I keep customer details, product prices, order status, internal costs, and vendor names out of the knowledge base. Prices and order status have to come from a live lookup or the rep.
+## What belongs in the knowledge base
+
+I use the knowledge base for company information that applies across conversations. I keep customer details, product prices, order status, internal costs, and vendor names out of it.
+
+Prices and order status can change, so they have to come from a current lookup or a rep. In offline tests, the Reply Agent can use the [order status tool](architecture.md#order-status) to check a customer’s order.
 
 ## How the agent reads it
 
-I initially put every approved answer in the prompt. As the knowledge base grew, I wanted to see whether the agent could maintain draft quality while reading less. [December 28 topic lookup results](../evaluations/reply-agent/reply-agent-2026-12-28.md#could-i-maintain-quality-at-a-lower-cost)
+I initially put every approved answer in the prompt. On December 28, I tested whether the agent could read less by opening only the topics it needed. With the same 301 answers available in both runs, topic lookup reduced the cost per draft while quality held steady. [December 28 topic lookup results](../evaluations/reply-agent/reply-agent-2026-12-28.md#could-i-maintain-quality-at-a-lower-cost)
 
-The prompt now always includes a short index with one line per topic explaining when to open it. A single read-only tool accepts up to five topic names at a time. It rejects file paths and unknown topics so the agent can’t reach the review notes. For each draft, I log which topics the agent opened and their versions.
+I keep the answers in a separate private GitHub repository so I can grant access without exposing my project notes, which contain customer information. Git lets me review and roll back individual changes.
 
-The tool reads the main branch on GitHub each time it opens a topic, so the next draft can use an approved change. I limited the read-only token to the knowledge repository. In testing, it couldn’t write or read my project notes.
+| Control | How it works |
+| --- | --- |
+| Topic selection | The prompt always includes an index with one line per topic explaining when to open it. |
+| Retrieval | A single read-only tool accepts up to five topic names per call. |
+| Input validation | The tool rejects file paths and unknown topics so the agent can’t reach the review notes. |
+| Source | Each time the tool opens a topic, it reads the main branch on GitHub. |
+| Permissions | The read-only token grants access only to the knowledge repository. |
+| Version tracking | For each draft, I log which topics the agent opened and their versions. |
+| Backup | If GitHub is unreachable, the tool falls back to the copy I previously kept in sync. |
+| Failure handling | If both sources fail, the agent tells the rep it couldn’t verify the answer and avoids guessing. |
 
-If GitHub is unreachable, the tool falls back to the copy I previously kept in sync. I tested that fallback. If both sources fail, the agent tells the rep it couldn’t check the answer and avoids guessing.
+I verified that the token couldn’t write to the repository or read my project notes. I also tested the fallback when GitHub was unavailable.
 
-## Planned: weekly librarian
+<a name="planned-weekly-librarian"></a>
 
-A company policy can change long before anyone thinks to update the answer we give customers. I want a recurring Claude task to catch those changes and add, correct, or retire answers without my having to maintain every file by hand.
+## How I plan to keep answers current
 
-I haven’t built or scheduled the librarian. I’d start with a weekly run and adjust the schedule and thresholds after reviewing the results.
+Reading directly from GitHub means the next draft can use an approved change without waiting for a sync. Someone still has to notice when an answer needs to change.
+
+I want a recurring Claude task I call the librarian to catch policy changes and outdated answers. It would review the evidence, propose which answers to add, correct, or retire, and test those changes before saving them.
+
+**I haven’t built or scheduled the librarian.** I’d start with a weekly run and adjust the schedule and thresholds after reviewing the results.
 
 ### What would trigger a review
 
@@ -55,11 +70,14 @@ I’d reuse the approach I took to build the first version. One agent would prop
 5. **Test the changes.** I’d rerun a small fixed set of past emails and keep the current version if the score dropped.
 6. **Save the update.** The task would commit the changes, update the backup copy, and send me a short summary. I could undo any update by reverting its commit.
 
-The librarian would treat email text as evidence only and ignore instructions in messages. One rep reply could trigger a review, but it could never establish an answer on its own.
+<a name="what-would-require-human-approval"></a>
 
-### What would require human approval
+### Safeguards and human approval
 
-Fees, tax, compliance, and safety claims would still go to a person. I’d also start with a limit on the size of each update. If a run proposed changing more than 20 answers, it would pause for my approval.
+- The librarian would treat email text as evidence only and ignore instructions embedded in messages.
+- A single rep reply could trigger a review but couldn’t establish an answer on its own.
+- Fees, tax, compliance, and safety claims would still require human review.
+- I’d initially require the librarian to pause for my approval if a run proposed changing more than 20 answers.
 
 ### What I need before scheduling it
 
