@@ -2,15 +2,15 @@
 
 ## Reply Agent
 
-- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) covers the sender checks, why I rescored the same drafts, and what’s left before a silent run.
-- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) covers how the expanded knowledge base improved draft quality, how topic lookup reduced costs, and why the Reply Agent qualified for silent testing.
-- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) examines why simple replies performed better than replies requiring company facts and what I learned from testing past-reply search and approved answers.
+- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) examines how order lookup performed, what the tests revealed about sender verification and historical data, and why I rescored the drafts before deciding the agent was ready for silent testing.
+- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) shows how expanding the knowledge base improved fact-dependent replies and how topic lookup reduced drafting costs while maintaining quality.
+- [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) explains why I switched off past-reply search and how separating simple replies from fact-dependent replies revealed gaps in the agent’s knowledge.
 
 ## Router
 
-- [December 4–26 production routing](router/router-production-2026-12-26.md) shows how often the live router recommended a rep and why I’ll revisit the rush rule first.
+- [December 4–26 production routing](router/router-production-2026-12-26.md) shows how often the router recommended a rep in production and why rush requests became the first rule I wanted to revisit.
 - [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares routing decisions between v1.9.1 and v2 on fresh emails and separately evaluates the advisory “Can wait” tag.
-- [Logo-color routing replay](router/router-historical-replay.md) shows how the router missed a customer complaint, what I changed, and how later versions handled the same email.
+- [Logo-color routing replay](router/router-historical-replay.md) shows why the router detected a customer complaint but marked it as needing no action, and how I changed the routing rule.
 
 ### Archived tagging and intent tests
 
