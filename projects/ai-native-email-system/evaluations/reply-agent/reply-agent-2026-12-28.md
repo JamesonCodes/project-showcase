@@ -1,5 +1,7 @@
 # December 28, 2026 Reply Agent evaluation
 
+[December 29 follow-up](reply-agent-2026-12-29.md) covers order status and the sender checks.
+
 Did the approved answers help, or did I just give the agent easier emails? To find out, I gave it the same 126 emails twice and changed where it got its facts.
 
 ## How I tested
@@ -64,6 +66,8 @@ No single missing fact came up twice among the failures in test 7. I expect smal
 **The Reply Agent reached my roughly 67% threshold for a silent run.** I decided against limiting that run to simple replies. The agent is still switched off. No draft has gone to a rep or customer.
 
 ### What’s left before the silent run
+
+This was my December 28 list. [See the current five checks](reply-agent-2026-12-29.md#before-the-silent-run).
 
 - Set up a dedicated model API key and budget.
 - Skip blank emails.

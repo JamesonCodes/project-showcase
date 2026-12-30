@@ -2,6 +2,7 @@
 
 ## Reply Agent
 
+- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) covers the sender checks, why I rescored the same drafts, and what’s left before a silent run.
 - [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) covers how the expanded knowledge base improved draft quality, how topic lookup reduced costs, and why the Reply Agent qualified for silent testing.
 - [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) examines why simple replies performed better than replies requiring company facts and what I learned from testing past-reply search and approved answers.
 

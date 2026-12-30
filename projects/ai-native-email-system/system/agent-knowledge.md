@@ -28,7 +28,9 @@ I initially put every approved answer in the prompt. As the knowledge base grew,
 
 The prompt now always includes a short index with one line per topic explaining when to open it. A single read-only tool accepts up to five topic names at a time. It rejects file paths and unknown topics so the agent can’t reach the review notes. For each draft, I log which topics the agent opened and their versions.
 
-The tool reads a synced copy of the Markdown files for now. Reading directly from GitHub still requires a read-only token.
+The tool reads the main branch on GitHub each time it opens a topic, so the next draft can use an approved change. I limited the read-only token to the knowledge repository. In testing, it couldn’t write or read my project notes.
+
+If GitHub is unreachable, the tool falls back to the copy I previously kept in sync. I tested that fallback. If both sources fail, the agent tells the rep it couldn’t check the answer and avoids guessing.
 
 ## Planned: weekly librarian
 
@@ -51,7 +53,7 @@ I’d reuse the approach I took to build the first version. One agent would prop
 3. **Try to disprove each revision.** I’d start with three independent review agents per topic. One would check company sources, one would check recent rep replies, and one would read the answer as a customer. None would see the writer’s reasoning.
 4. **Decide what qualifies.** Only revisions that survived review and met the [entry rules](#how-an-answer-gets-in) would advance. The rest would go on the open questions list.
 5. **Test the changes.** I’d rerun a small fixed set of past emails and keep the current version if the score dropped.
-6. **Save the update.** The task would commit the changes, sync the agent’s copy, and send me a short summary. I could undo any update by reverting its commit.
+6. **Save the update.** The task would commit the changes, update the backup copy, and send me a short summary. I could undo any update by reverting its commit.
 
 The librarian would treat email text as evidence only and ignore instructions in messages. One rep reply could trigger a review, but it could never establish an answer on its own.
 

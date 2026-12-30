@@ -15,7 +15,7 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
-| Project status as of December 28, 2026 | In active development. The router and rep-triggered quoting are live. Quote Agent passed its [expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout). The Reply Agent met my offline threshold for a silent run. It’s still switched off. |
+| Project status as of December 29, 2026 | In active development. The router and rep-triggered quoting are live. Quote Agent passed its [expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout). The Reply Agent met my offline threshold for a silent run on both everyday emails and order status questions. It’s still switched off. |
 
 ## My contribution
 
@@ -61,6 +61,12 @@ In a separate test with more answers and a new prompt, **67% of drafts passed**,
 
 I then let the agent open only the topics it needed. Draft quality held steady while the cost per draft dropped by **about 60%**. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
 
+### What the order status tests caught
+
+On December 29, my first test on order emails fell short. Checking the misses turned up problems with how I replayed old orders, what the judge knew, and even who the agent thought had sent the email.
+
+In the final test, **63%** of 51 drafts passed. After seeing the misses, I gave the judge the customer’s email address and told it the lookup had already checked the sender. The same drafts scored **80%**. Even if I kept the original passes and added only the five clear corrections Claude found, **73%** passed. That was enough to clear my bar for a silent run. I still need to see how the agent handles fresh mail. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
+
 ## What I learned
 
 ### Designing the workflow
@@ -75,7 +81,8 @@ I then let the agent open only the topics it needed. Draft quality held steady w
 - **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
 - **Test a tool before keeping it in drafting.** Past replies can help with tone, but I keep company facts separate because prices and policies can change.
 - **Break down the score before adding more facts.** The overall score hid how often the agent struggled with company facts.
-- **Check what data was available at the time.** I disabled order and quote lookups in historical tests because they return today’s data. I also added a cutoff after past-reply search returned examples sent after the email being tested.
+- **Check what data was available at the time.** I can now replay an order as of the day the rep replied, except for approvals because the records have no approval date. I still can’t do that for quotes. I also added a cutoff after past-reply search returned examples sent after the email being tested.
+- **Check who sent the email before sharing order details.** The contact on a Front conversation can be someone other than the person who wrote in. I now check the From address on the newest email.
 
 ### Keeping information current
 
@@ -84,9 +91,9 @@ I then let the agent open only the topics it needed. Draft quality held steady w
 
 ## Next steps
 
-My next step is to run the Reply Agent silently on incoming email. I’ll score drafts against the replies reps send. Neither reps nor customers will see the drafts. I still have [a few checks to finish](evaluations/reply-agent/reply-agent-2026-12-28.md#what-qualifies-for-a-silent-run) before I decide to switch it on.
+My next step is to run the Reply Agent silently on incoming email. I’ll score drafts against the replies reps send. Neither reps nor customers will see the drafts. I still have [a few checks to finish](evaluations/reply-agent/reply-agent-2026-12-29.md#before-the-silent-run) before I decide to switch it on.
 
-I’m waiting on read access for order status. After the silent run, I plan to add order lookups, then quoting inside the Reply Agent. I’ll open live drafting [one job at a time](system/job-catalog.md#jobs-and-earned-autonomy) as each qualifies.
+After the silent run, I plan to open live drafting [one job at a time](system/job-catalog.md#jobs-and-earned-autonomy) as each qualifies. Then I’ll work on quoting inside the Reply Agent.
 
 In offline tests, the agent now reads approved answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
 
