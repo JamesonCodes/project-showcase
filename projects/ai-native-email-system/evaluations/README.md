@@ -2,7 +2,7 @@
 
 ## Reply Agent
 
-- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) examines how order lookup performed, what the tests revealed about sender verification and historical data, and why I rescored the drafts before deciding the agent was ready for silent testing.
+- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) examines how order lookup performed, what the tests revealed about sender verification and historical data, and why the results cleared my offline threshold for silent testing.
 - [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) shows how expanding the knowledge base improved fact-dependent replies and how topic lookup reduced drafting costs while maintaining quality.
 - [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) explains why I switched off past-reply search and how separating simple replies from fact-dependent replies revealed gaps in the agent’s knowledge.
 

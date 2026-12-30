@@ -21,7 +21,7 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 
 I came up with the idea for this project and have led its design, implementation, and testing so far. I designed the architecture, chose the tools, and built the pipeline that gathers email context and routes messages. I also reviewed the job catalog, set the evaluation criteria, and used the results to make rollout decisions.
 
-I used Claude to help with implementation, review routing decisions, and run draft evaluations. I spot-checked the judge’s calls before deciding what to change. [Job discovery and rollout criteria](system/job-catalog.md)
+I used Claude to help with implementation, review routing decisions, and run draft evaluations. I spot-checked the judge’s calls before deciding what to change.
 
 ## From email topics to jobs-to-be-done
 
@@ -37,7 +37,7 @@ Moving to a single agent loop simplified routing. I dropped primary and secondar
 
 1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
 2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md) · [Expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout)
-3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md)
+3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md#how-a-job-qualifies-for-live-drafting)
 
 ### What a routing replay changed
 
@@ -67,7 +67,9 @@ On December 29, my first test on order emails fell short. Reviewing the misses e
 
 The agent assumed the contact on a Front conversation was the person who wrote in. When I checked 150 recent emails, the two differed **11% of the time**. Most mismatches involved colleagues at the same company. I changed the lookup to verify the sender before returning order details.
 
-After reviewing the misses in the final offline test, I gave the judge the customer’s email address and told it the lookup had already checked the sender. On rescoring, **80%** of the same drafts passed. I also kept the original passes and added only the clear corrections Claude identified. That more conservative check came to **73%**, still above my threshold for a silent run. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
+After reviewing the misses in the final offline test, I found that the judge couldn’t see the customer’s email address or tell that the lookup had already verified the sender. With that context, **80% of the same drafts passed**.
+
+Because I changed the judge’s context after seeing the results, I also checked a more conservative calculation. Adding only the clear corrections Claude identified to the original passes gave me **73%**, still above my threshold for a silent run. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
 
 ## What I learned
 
@@ -93,13 +95,15 @@ After reviewing the misses in the final offline test, I gave the judge the custo
 
 ## Next steps
 
-My next step is to run the Reply Agent silently on incoming email. I’ll score drafts against the replies reps send. Neither reps nor customers will see the drafts. I still have [a few checks to finish](evaluations/reply-agent/reply-agent-2026-12-29.md#before-the-silent-run) before I decide to switch it on.
+Before I start a silent run, I need the Reply Agent to tag each draft with the jobs it covers. That will let me evaluate draft quality by job from the first day of testing. I have [a few other checks to finish](evaluations/reply-agent/reply-agent-2026-12-29.md#before-the-silent-run) before I decide whether to switch it on.
+
+During the silent run, the agent will draft replies to incoming emails. I’ll score those drafts against the replies reps send. Neither reps nor customers will see the drafts.
 
 After the silent run, I plan to open live drafting [one job at a time](system/job-catalog.md#jobs-and-earned-autonomy) as each qualifies. Then I’ll work on quoting inside the Reply Agent.
 
 In offline tests, the agent now reads approved answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
 
-Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Edits from reps help me improve drafts. To recommend the next best action, I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. Each new outcome would inform recommendations in similar situations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
+Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Rep edits would help me improve draft quality. Customer outcomes would help me decide which plays to recommend. I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. The system would use each new outcome to recommend the next best action in similar situations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
 
 ## Supporting materials
 
