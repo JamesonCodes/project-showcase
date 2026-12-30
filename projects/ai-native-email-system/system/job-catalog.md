@@ -32,19 +32,31 @@ I used only the pilot and the randomly sampled pairs to estimate job frequency. 
 
 I gave an LLM an open prompt with no category list or example labels. For each job, it recorded what the work involved, whether it was an answer or a task, the steps, the systems read or written to, the people involved, and the judgment required. The extraction cost about $15.
 
-In the pilot, the model credited reps for automated CRM stage changes. Reps create deals through a workflow and mark Closed Lost by hand. I corrected the extraction and revised the prompt before the text-only sweep.
+During the pilot, the model credited reps for CRM stage changes that happened automatically. I had to separate what the workflow did from what the rep did. Reps create deals through a workflow but mark them Closed Lost by hand. I corrected the extraction and revised the prompt before the text-only sweep.
 
 ### Group and validate the jobs
 
-I embedded the job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 cut, the share of singletons fell from 5.6% in the pilot to 1.2% after the sweep. That suggested the sample covered most common jobs.
+I embedded the job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 clustering threshold, the share of job descriptions that formed a cluster on their own fell from 5.6% in the pilot to 1.2% after the sweep. That suggested the sample covered most common jobs.
 
 An LLM grouped and named the jobs. I reviewed the results and required at least three occurrences for a job to stand alone. Merging rarer work within each group brought the catalog from 225 jobs to 194. On December 11, I split creating a mockup from revising one because the handoffs differ. That brought the count to 195.
 
 Each job keeps a readable ID across versions. I use groups for browsing and reporting.
 
+## How I prioritize tools
+
+I weigh how often a job comes up against how feasible it is to build the tool it needs. I also look at how often that tool would let the agent handle an entire email.
+
+Take the customer asking for revised artwork and a quote. A quoting tool covers one job. The agent still needs a way to handle the artwork revision before it can prepare a complete reply.
+
+I estimated coverage across 673 sampled emails using three combinations of tools. I started with the tools available at the time, then considered adding order status, then both order status and quoting. I counted an email as fully covered only if the tools could handle every job in it. I measure draft quality separately.
+
+On December 29, I built and tested a read-only order status lookup. It’s connected to the Reply Agent, which is still switched off.
+
+Having the right tools tells me which jobs the agent could attempt. Evaluations tell me which jobs I’m willing to let it handle.
+
 ## Jobs and earned autonomy
 
-I assign autonomy to individual jobs. A rep can ask Quote Agent to prepare a quote, while a pricing exception in the same conversation still needs a person.
+Each job can move between tiers independently, even when several jobs appear in one email. A rep can ask Quote Agent to prepare a quote, while a pricing exception in the same conversation still needs a person.
 
 | Tier | Level | Who starts | Who prepares | Who completes |
 | --- | --- | --- | --- | --- |
@@ -65,20 +77,20 @@ I plan to test eligible jobs together in a silent run (shadow mode), then approv
 | Enable live drafting for a job | At least 20 scored drafts for that job, at least 80% needing light edits or none, and no invented facts. |
 | Show a draft to a rep | Every job in the email qualifies for live drafting. |
 
-The Reply Agent reached the [silent testing threshold on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided). It’s still switched off. No individual job has qualified for live drafting.
+The Reply Agent met my offline threshold for silent testing on [everyday emails on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided) and [order status emails on December 29](../evaluations/reply-agent/reply-agent-2026-12-29.md). I haven’t started the silent run. **No individual job has qualified for live drafting.**
 
-I dropped the idea of a separate job classifier before drafting because the router already recommends a person or the agent.
+### How I plan to track each job
 
-I moved job tagging ahead of the silent run so every silent draft can count toward the 20 scored drafts each job needs. I still need to build it. The Reply Agent would tag each draft with the catalog jobs it covers, and code would validate the tags. Before showing a draft to a rep, code would check that every job qualifies. If only quoting qualified in the artwork and pricing example, the rep wouldn’t see a partial draft.
+I originally considered a separate job classifier before drafting. The router already recommends a person or the agent, so I plan to have the Reply Agent identify the jobs as it prepares the draft.
 
-I’ll evaluate rare jobs as a group. I plan to use one configuration across reps and channels, give the agent the customer type as context, and review scores by customer type. Rep seniority won’t affect how I weight examples, and I won’t use the scores to rank reps.
+I still need to build job tagging before the silent run. The Reply Agent would tag each draft with the catalog jobs it covers, and code would validate those tags. That way, I can start counting toward the 20 scored drafts each job needs from the first day of silent testing.
 
-## How I prioritize tools
+Before showing a draft to a rep, code would check that every job qualifies. If quoting qualified but artwork revisions didn’t, the rep wouldn’t see a partial reply.
 
-I weigh how often a job comes up against how feasible it is to build the tool it needs. I also look at how often that tool would let the agent handle every job in an email.
+### How I’ll evaluate performance across the team
 
-I estimated coverage for three tool combinations using 673 sampled emails. I started with the tools available at the time, then considered adding order status, then both order status and quoting. I counted an email as fully covered only if the tools could handle every job in it. I measure draft quality separately.
+I’ll evaluate rare jobs as a group. I plan to use one configuration across reps and channels, give the agent the customer type as context, and review scores by customer type.
 
-I built and tested the read-only order status lookup on December 29. Order emails cleared my offline bar for silent testing. The lookup is connected to the Reply Agent, which is still off. [Order status evaluation](../evaluations/reply-agent/reply-agent-2026-12-29.md)
+Rep seniority won’t affect how I weight examples, and I won’t use the scores to rank reps.
 
 [Back to the case study](../README.md)
