@@ -8,7 +8,7 @@ My [portfolio](https://jamesoncodes.github.io/) covers the highlights. Here I sh
 
 These three projects show how I approach sales operations problems, from measuring the work to building and evaluating AI systems that help with it.
 
-- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** shows how I’m building a system to identify the work in sales emails and decide when to involve a person. A proposed learning loop would use customer outcomes to guide future recommendations.
+- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** shows how I’m building and evaluating an AI system that identifies the work inside sales emails, calls tools, and prepares replies for human review. A proposed learning loop would use customer outcomes to recommend the next best action.
 - **[Quote Agent](projects/quote-agent/README.md)** shows how I turned a manual quoting workflow into a production AI agent and evaluated what reps changed across 169 quotes.
 - **[Sales Capacity Planner](projects/sales-capacity-planner/README.md)** explains how I combined activity data, AI email classification, and time studies to estimate account workload and team capacity.
 
@@ -65,7 +65,7 @@ Documentation status refers to the write-up. Each case study describes what’s 
 
 | Project | Type | Focus | Documentation status |
 | --- | --- | --- | --- |
-| [AI-Native Sales Email System](projects/ai-native-email-system/README.md) | AI workflow system | Sales inbox routing, rep-reviewed assistance, and a proposed learning loop based on customer outcomes | Published |
+| [AI-Native Sales Email System](projects/ai-native-email-system/README.md) | AI workflow system | Sales inbox routing, tool-assisted reply drafting, and a proposed learning loop based on customer outcomes | Published |
 | [Quote Agent](projects/quote-agent/README.md) | AI agent | Rep-triggered quotes in Front, live Portal+ pricing, validation, and production evaluations | Published |
 | [Sales Capacity Planner](projects/sales-capacity-planner/README.md) | Analytics and reporting | Workload measurement, AI email classification, and capacity estimates for sales planning | Published |
 | [Sock Scout](projects/sock-scout/README.md) | Web app | Semantic visual search across more than 100,000 creative assets | Published |
