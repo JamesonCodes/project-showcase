@@ -39,25 +39,21 @@ The router logs one recommendation per inbound email. In production, its only ac
 
 The Reply Agent is the main agent loop. Only the router would trigger it. The agent has no chat memory.
 
-1. Read the full thread and customer context.
+1. Read the full thread, including earlier automated sequence emails. Use the customer context to distinguish distributors from customers who buy direct.
 2. Identify each job in the email.
 3. Call the permitted tools each job needs.
 4. Prepare one draft reply and one internal note for the rep.
 
 The agent’s Front identity can create drafts and comments only. Once every job in the email qualifies for live drafting, the rep would review and send the reply. The agent never sends email.
 
-I addressed two gaps from the December 23 test. The thread now includes earlier automated sequence emails, and the agent can distinguish distributors from customers who buy direct.
-
 In the planned silent run, neither reps nor customers will see the drafts. I’ll give the judge the rep’s actual reply as context and spot-check its verdicts. [Offline results and remaining checks](../evaluations/reply-agent/reply-agent-2026-12-29.md)
 
 ### Drafting safeguards
 
 - Answer every question in the thread.
-- When context is missing, give the most likely answer, explain when it applies, then ask for clarification.
-- Flag missing information for the rep and avoid guessing.
+- If missing context makes it unclear which approved answer applies, give the most likely answer, explain when it applies, and ask for clarification.
+- If a required fact is unavailable, flag it for the rep and avoid guessing.
 - Never claim work is already complete or promise a ship date.
-
-For order questions, code supplies the From address on the newest email and checks the sender’s access. The model supplies only purchase order (PO) or order numbers it finds in the email. If a teammate wrote the message or the sender is unclear, the lookup returns nothing.
 
 I enforce the price-link rule in code. Each link must match the customer type on record. If it doesn’t, the code removes it and flags the omission for the rep. **All 11 test cases passed.**
 
@@ -65,31 +61,42 @@ I enforce the price-link rule in code. Each link must match the customer type on
 
 | Tool | Purpose | Availability |
 | --- | --- | --- |
-| [Knowledge lookup](agent-knowledge.md) | Open approved Markdown topics by name. This replaced the fact sheet. | Read-only in offline tests |
+| [Knowledge lookup](agent-knowledge.md) | Read approved Markdown topics by name from GitHub. | Read-only in offline tests |
 | Portal+ via MCP | Look up contacts, users, and companies through the Model Context Protocol. | Read-only in offline tests |
-| [Order status](#order-status) | Look up orders, shipments, and tracking. | Read-only in offline tests. Connected to the Reply Agent, which is off. |
-| [Find Similar Replies](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies) | Search past inbound emails and retrieve the reps’ replies to similar requests. | Off for drafting |
+| [Order status](#order-status) | Look up approved order, shipment, and tracking details. | Read-only in offline tests |
+| [Find Similar Replies](../evaluations/reply-agent/reply-agent-2026-12-23.md#find-similar-replies) | Find similar inbound emails and retrieve the reps’ replies. | Off for drafting |
 | [Build Quote](../../quote-agent/README.md) | Create priced quotes in Portal+. | Off for the Reply Agent. Live for reps through a Front @mention. |
 
-I removed direct Portal+ project lookups from the Reply Agent’s tools because I hadn’t tested them. The order status tool finds orders in code and returns only approved fields.
+The knowledge tool reads the main branch with a read-only token limited to the knowledge repository. If GitHub is unreachable, it uses a backup copy. If both sources fail, the agent tells the rep it couldn’t verify the answer.
 
 ### Order status
 
-I kept this as a lookup only the Reply Agent can call. It doesn’t need a separate agent or a rep @mention.
+I built order status as a read-only lookup that only the Reply Agent can call. It has no separate agent or rep @mention.
 
-The sender must be the main contact on the order, work at the same company, or share its work email domain. One approved exception lets a partner’s order desk look up an order with an exact PO number. If no check passes, the tool withholds the order and flags it for the rep.
+I removed direct Portal+ project lookups from the Reply Agent’s tools because I hadn’t tested them. For order status, code finds the order, checks access, and returns only approved fields.
 
-The lookup returns status, pair count, ship-to city and state, dates, carrier, and tracking. Code excludes costs, margins, vendor names, and street addresses. The agent gets instructions to leave out an estimated ship date that has passed. The tool doesn’t cover samples, proofs, carts awaiting approval, or payment.
+| Control | How it works |
+| --- | --- |
+| Customer identity | Code reads the From address on the newest email. The model supplies only purchase order (PO) or order numbers it finds in the email. |
+| Sender verification | The sender must be the main contact on the order, work at the same company, or share its work email domain. |
+| Approved exception | One partner’s order desk must provide an exact PO number to use this exception. |
+| Withheld results | If a teammate wrote the email or the sender is unclear, the lookup returns nothing. If the sender fails the access checks, the tool withholds the order and flags the issue for the rep. |
+| Returned fields | Order status, pair count, ship-to city and state, dates, carrier, and tracking. |
+| Excluded fields | Code never returns costs, margins, vendor names, or street addresses. |
+| Expired estimates | I instruct the agent to omit an estimated ship date that has passed. |
+| One email per run | The router sends one email at a time. The lookup also checks the run and returns nothing if it contains multiple emails. |
 
-The router sends one email per run. After the n8n agent node mixed up tool results in a batch test, I added a second check. The lookup returns nothing if a run contains more than one email. [Order status tests](../evaluations/reply-agent/reply-agent-2026-12-29.md)
+The lookup doesn’t cover samples, proofs, carts awaiting approval, or payment. [Order status tests and the n8n batch that mixed up tool results](../evaluations/reply-agent/reply-agent-2026-12-29.md)
 
 ## Execution controls
 
-For task workflows such as quoting, I use two entry points. A rep can start it with a Front @mention, or the Reply Agent can call it as a tool. I can set the two entry points independently to off, shadow, or live for each task. I enable the rep entry point first and the agent entry point last.
+Task workflows such as quoting have two entry points. A rep can trigger the workflow with a Front @mention, or the Reply Agent can call it as a tool.
 
-The workflows enforce those settings and verify Front webhook signatures.
+For each task, I can set the two entry points independently to off, shadow, or live. I enable rep access first and agent access last. The workflows enforce those settings and verify Front webhook signatures.
 
-## Rollout history
+<a name="rollout-history"></a>
+
+## Production rollout history
 
 - **December 4, 2026.** The router went live.
 - **December 11, 2026.** The current configuration, v2.2.2, enabled rep-triggered quoting.
