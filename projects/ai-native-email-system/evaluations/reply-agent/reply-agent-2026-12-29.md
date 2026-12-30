@@ -1,61 +1,94 @@
 # December 29, 2026 Reply Agent evaluation
 
-Could the Reply Agent answer order status questions without sharing the wrong order or getting in the way of everyday replies? The first batch of order emails fell short. When I checked the misses, I found problems in how I replayed orders, what the judge could see, and how I identified the sender.
+Could the Reply Agent answer order status questions safely without hurting the quality of everyday replies?
+
+The first order test fell short. Investigating the misses changed how I replayed historical orders, evaluated drafts, and verified who was asking about an order.
 
 ## How I tested
 
 I continued the [December 28 tests](reply-agent-2026-12-28.md) offline on real past emails. Claude Sonnet 5.5 drafted the replies and GPT-5.2 judged them. A draft passed if it did the job, needed at most light edits, and made no unsupported claims.
 
-The [read-only lookup](../../system/architecture.md#order-status) hides anything that happened after the day the rep replied. I can’t replay approvals because the order record has no approval date.
-
 ## What the tests showed
 
-| Test | Setup | Emails | Passed |
-| --- | --- | --- | --- |
+| Test | Setup | Emails | Initial pass rate |
+| --- | --- | --- | ---: |
 | 9 | Added order lookup and the email subject | Same 99 everyday emails as tests 7 and 8 | 77% (76/99) |
-| 10 | Order emails | 45 new | 60% (27/45) |
-| 11 | Added pair counts, ship-to city, and the partner exception | 42 new | 55% (23/42), distorted by date errors |
-| 12 | Fixed date handling | 51 new | 63% (32/51) initially, 80% (41/51) after changing the judge’s context, 73% (37/51) adding only five clear corrections to the original count |
+| 10 | Order status emails | 45 new | 60% (27/45) |
+| 11 | Added pair counts, ship-to city, and the partner exception | 42 new | 55% (23/42) |
+| 12 | Fixed date handling | 51 new | 63% (32/51) |
 
-**Everyday replies.** In test 8, 69% passed (68/99). In test 9, 16 misses became passes and 8 passes became misses (p = 0.15). I saw no evidence of harm to everyday replies or a clear improvement. Of the replies that needed a fact, 71% passed (49/69). For simple replies, 90% passed (27/30).
+Date errors distorted test 11. I later [rescored the same drafts from test 12](#why-i-scored-the-same-51-drafts-twice) after changing what the judge could see.
 
-**Order dates.** About five misses in test 11 came from wrong dates, mostly because of how I replayed old orders. That made the score unfair. I also found a real problem. For some shipments, the recorded ship date was often a day early. The lookup now leaves out the ship day for those shipments and gives the tracking number.
+## Did order lookup hurt everyday replies?
+
+I reran the same 99 emails from December 28 so I could compare each result with the earlier run.
+
+| Measure | Test 8 | Test 9 |
+| --- | ---: | ---: |
+| Overall | 69% (68/99) | 77% (76/99) |
+| Needed a company fact | 64% (44/69) | 71% (49/69) |
+| Simple replies | 80% (24/30) | 90% (27/30) |
+
+Sixteen misses became passes and eight passes became misses (p = 0.15). I saw no evidence of harm to everyday replies. I also couldn’t establish an improvement.
+
+## Could I replay an order accurately?
+
+About five misses in test 11 came from incorrect dates, mostly because of how I replayed old orders. The [read-only lookup](../../system/architecture.md#order-status) now hides anything that happened after the day the rep replied. I still can’t replay approvals because the order record has no approval date.
+
+I also found a problem in the underlying data. Some shipments had a recorded ship date one day too early. The lookup now leaves out the ship day for those shipments and gives the tracking number.
 
 ## Why I scored the same 51 drafts twice
 
-The judge couldn’t see the customer’s email address or tell that the lookup had already verified the sender. Once I gave it both facts, ten drafts moved to a pass and one moved to a miss.
+The judge couldn’t see the customer’s email address or tell that the lookup had already verified the sender. After reviewing the misses, I gave the judge both facts and had it score the same drafts again. Ten misses became passes and one pass became a miss.
 
-I changed the judge’s context after seeing the misses. To check how much my decision depended on that change, I asked Claude to review the ten new passes. It found five clear corrections. Adding just those five to the original 32 passes gives **37 of 51 (73%)**. That check keeps the original passes, including the one the second run reversed.
+| Scoring method | Passed | Pass rate |
+| --- | ---: | ---: |
+| Original judge context | 32/51 | 63% |
+| Updated judge context | 41/51 | 80% |
+| Original passes plus five clear corrections | 37/51 | 73% |
 
-The full rescore was **41 of 51 (80%)**. Both readings cleared my roughly 67% bar for a silent run. The sample is small, and about a third of verdicts flip between runs with the same setup. I wouldn’t treat either score as an accuracy estimate for incoming mail.
+Because I changed the judge’s context after seeing the results, I wanted to know how much my decision depended on that change. Claude reviewed the ten new passes and found five clear corrections. I added only those five to the original 32 passes, keeping the one pass the judge reversed on the second run.
 
-## Who actually sent the email?
+Both the **80%** rescore and the **73%** check cleared my roughly 67% threshold for a silent run.
 
-The agent used the contact on the Front conversation. When I checked 150 recent live emails, that contact differed from the sender on **16 (11%)**, mostly colleagues at the same company.
+<a name="who-actually-sent-the-email"></a>
+
+## What the tests caught before rollout
+
+**Verify the sender.** The agent used the contact on the Front conversation. When I checked 150 recent live emails, the contact differed from the sender on **16 (11%)**. Most mismatches involved colleagues at the same company.
 
 Code now reads the From address on the newest email. If a teammate wrote it or the sender is unclear, the lookup returns nothing. I reran the six test emails that had the wrong person. All six identified the right sender.
 
-In a separate run with nine emails, the n8n agent node mixed up tool results. The router already sends one email at a time. The lookup now returns nothing if a run contains more than one email.
+**Isolate each email.** In a separate run with nine emails, the n8n agent node mixed up tool results. The router already sends one email at a time. The lookup now returns nothing if a run contains more than one email.
 
-Across tests 10 through 12, I found no incorrect or invented tracking numbers and no orders shared with someone who wasn’t on them.
+**Check for unsafe results.** Across tests 10 through 12, I found no incorrect or invented tracking numbers and no orders shared with someone who wasn’t on them.
 
 ## What still missed in test 12
 
-Of the ten misses after rescoring, three needed payment terms, an invoice, or proof status that no tool could look up. Two depended on something sent earlier or in an attachment.
+| Reason | Misses after rescoring |
+| --- | ---: |
+| No tool could look up payment terms, an invoice, or proof status | 3 |
+| The answer depended on an earlier message or attachment | 2 |
+| The sender wasn’t on the order | 1 |
+| The customer asked about samples | 1 |
+| The draft omitted an available transit time | 1 |
+| The agent claimed a phone number was missing without knowing whether it was | 1 |
+| The judge made an inconsistent call | 1 |
+| **Total** | **10** |
 
-The other five each had a different cause.
+Half the misses involved information the tools couldn’t retrieve or context from earlier messages or attachments.
 
-- The sender wasn’t on the order.
-- The customer asked about samples.
-- The draft left out a transit time the agent had.
-- The agent claimed a phone number was missing without knowing whether it was.
-- The judge made an inconsistent call.
+## How I interpret these results
+
+The final test covered just 51 emails. About a third of verdicts change between runs with the same setup, and I adjusted the judge’s context after reviewing the misses. The results support trying a silent run. I wouldn’t use either revised score to estimate accuracy on incoming mail.
+
+## What I decided
+
+I’ve used up the historical order emails. The next fair test is a silent run on incoming mail.
 
 <a name="before-the-silent-run"></a>
 
-## What’s left before the silent run
-
-I’ve used up the historical order emails. The next fair test is a silent run on incoming mail. I still need to do five things.
+### What’s left before the silent run
 
 1. Set up a dedicated model API key and budget.
 2. Tag every draft with its catalog job and validate the tags in code. I moved this ahead of the run so each draft can count toward the [20 scored drafts its job needs](../../system/job-catalog.md#how-a-job-qualifies-for-live-drafting).
