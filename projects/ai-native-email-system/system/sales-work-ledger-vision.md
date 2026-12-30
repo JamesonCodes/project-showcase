@@ -21,6 +21,8 @@ I can observe that the customer ordered 250 pairs. It would take more evidence t
 
 ## What the ledger would record
 
+Before the silent run, I plan to have the Reply Agent [tag each draft with the jobs it covers](job-catalog.md#how-i-plan-to-track-each-job). I’ll use those tags to evaluate draft quality by job. The same job IDs could eventually help me connect the work to what happened after a rep sent the reply.
+
 I’d build a Snowflake model with one record per job, linked to a stable ID in the [job catalog](job-catalog.md). I’d record whether a rep or the system started the work, who prepared it, which play they used, and where the conversation or deal stood at the time.
 
 I’d use Front events to measure queue time and time studies to estimate hands-on effort. A handoff can add another wait, so I’d keep those measures separate. For agent work, I’d also link the run cost and configuration.
@@ -33,23 +35,31 @@ I’d score each play on whether the next qualifying event happened and how long
 
 ### How long should I wait for progress?
 
-I’d start with one default time window. Once I had enough history, I’d set a window for each stage using only deals that progressed from that stage. I’d use the point by which **about 80% of those deals** reached a later event. If no qualifying event happened within the window, I’d mark the work as stalled.
+A customer might take longer to approve a proof than to respond to a quote. I’d start with one default time window and set a window for each stage once I had enough history.
+
+For each stage, I’d look only at deals that eventually progressed from it. I’d set the window to end when **about 80% of those deals** had reached a later qualifying event.
+
+If the window closed without a qualifying event, I’d mark the work as stalled. The deal could still progress later.
 
 ### Measurement limitations
 
 The hardest part is matching an email to the right deal when an account has several open. An order from the same customer could belong to a different conversation.
 
+There’s also a risk of selection bias. Reps might offer the next price break more often to customers who already seem ready to order. A higher order rate could reflect which customers received the offer. I’d use that pattern to decide which play to test.
+
 I’d keep the original record limited to what we knew when we did the work and link later events separately. The ledger would store job and event references. Email bodies, prompts, and evaluation labels would stay in their source systems.
 
 ## How the system would learn
 
-1. **Record the play.** For the quote above, the ledger would show that the rep offered the next price break.
-2. **Observe the outcome.** The order for 250 pairs would count as progress. The rep’s decision to send the draft unchanged would tell me about draft quality.
+1. **Record the play.** The customer asked for pricing on 200 pairs. The ledger would show that the rep also offered the lower price per pair at 250.
+2. **Observe the outcome.** The customer’s order for 250 pairs would count as progress. The rep’s decision to send the draft unchanged would tell me about draft quality.
 3. **Compare similar deals.** Once I had enough examples from reps and agents, I’d compare quotes with and without the offer at the same stage. I’d check how often and how quickly each group reached the next qualifying event.
-4. **Recommend the next action.** If similar deals progressed more often with the offer, the system could propose that play for human review. After approval and testing, the system could recommend that a rep or a future follow-up agent show the next price break on a similar open deal.
-5. **Learn from the next deal.** The ledger would record the play actually used, even if it differed from the recommendation. The outcome would become part of the next comparison.
+4. **Recommend the next best action.** If customers who saw the price break consistently ordered more often, the system could propose the play for human review. After approval and testing, it could recommend that a rep or a future follow-up agent show the next price break on a similar open deal.
+5. **Learn from the next outcome.** The ledger would record what the rep or agent actually did, even if they chose a different play. I’d include the outcome in the next comparison so the system could refine its recommendation even when the deal stalled.
 
-## What those findings would improve
+<a name="what-those-findings-would-improve"></a>
+
+## How feedback would improve the system
 
 | Feedback | How I’d use it |
 | --- | --- |
