@@ -15,7 +15,7 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
-| Project status as of December 29, 2026 | In active development. The router and rep-triggered quoting are live. Quote Agent passed its [expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout). The Reply Agent met my offline threshold for a silent run on both everyday emails and order status questions. It’s still switched off. |
+| Project status as of December 29, 2026 | In active development. Routing and rep-triggered quoting are live. The Reply Agent met my offline threshold for silent testing on everyday emails and order status questions. It’s still switched off. |
 
 ## My contribution
 
@@ -36,7 +36,7 @@ Moving to a single agent loop simplified routing. I dropped primary and secondar
 ## How it works
 
 1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
-2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md)
+2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md) · [Expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout)
 3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md)
 
 ### What a routing replay changed
@@ -55,17 +55,19 @@ On December 23, I tried a larger set of approved answers. I still couldn’t mea
 
 I considered starting a silent run with just the easy replies. But one email can contain both kinds of work, and a rep needs one draft that covers the whole thing. I decided to keep working on the answers first.
 
-On December 28, I tried the expanded knowledge base and the old fact sheet on the same 126 emails. For replies that needed a fact, the pass rate went from **27% to 47%**. Fewer drafts made unsupported claims, too.
+On December 28, I tested the expanded knowledge base against the original fact sheet on the same emails. For replies that needed a company fact, the pass rate went from **27% to 47%**. Fewer drafts made unsupported claims, too.
 
-In a separate test with more answers and a new prompt, **67% of drafts passed**, meeting my threshold for a silent run.
-
-I then let the agent open only the topics it needed. Draft quality held steady while the cost per draft dropped by **about 60%**. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
+In a separate test with more answers and a new prompt, **67% of drafts passed**, meeting my threshold for a silent run. I then let the agent open only the topics it needed. Quality held steady while the cost per draft dropped by **about 60%**. [December 28 evaluation](evaluations/reply-agent/reply-agent-2026-12-28.md)
 
 ### What the order status tests caught
 
-On December 29, my first test on order emails fell short. Checking the misses turned up problems with how I replayed old orders, what the judge knew, and even who the agent thought had sent the email.
+An approved answer can explain how shipping works. It can’t tell a customer where their order is. For that, I built a read-only tool that lets the Reply Agent look up orders, shipments, and tracking.
 
-In the final test, **63%** of 51 drafts passed. After seeing the misses, I gave the judge the customer’s email address and told it the lookup had already checked the sender. The same drafts scored **80%**. Even if I kept the original passes and added only the five clear corrections Claude found, **73%** passed. That was enough to clear my bar for a silent run. I still need to see how the agent handles fresh mail. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
+On December 29, my first test on order emails fell short. Reviewing the misses exposed problems with how I replayed old orders, what the judge could see, and how the agent identified the customer.
+
+The agent assumed the contact on a Front conversation was the person who wrote in. When I checked 150 recent emails, the two differed **11% of the time**. Most mismatches involved colleagues at the same company. I changed the lookup to verify the sender before returning order details.
+
+After reviewing the misses in the final offline test, I gave the judge the customer’s email address and told it the lookup had already checked the sender. On rescoring, **80%** of the same drafts passed. I also kept the original passes and added only the clear corrections Claude identified. That more conservative check came to **73%**, still above my threshold for a silent run. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
 
 ## What I learned
 
@@ -81,8 +83,8 @@ In the final test, **63%** of 51 drafts passed. After seeing the misses, I gave 
 - **Judge whether the draft did the job.** A rep’s reply helps explain what the customer needed and how the conversation ended. A different draft can still solve the customer’s problem.
 - **Test a tool before keeping it in drafting.** Past replies can help with tone, but I keep company facts separate because prices and policies can change.
 - **Break down the score before adding more facts.** The overall score hid how often the agent struggled with company facts.
-- **Check what data was available at the time.** I can now replay an order as of the day the rep replied, except for approvals because the records have no approval date. I still can’t do that for quotes. I also added a cutoff after past-reply search returned examples sent after the email being tested.
-- **Check who sent the email before sharing order details.** The contact on a Front conversation can be someone other than the person who wrote in. I now check the From address on the newest email.
+- **Test with the information available at the time.** I can now replay order history as of the day a rep replied. Approvals still lack timestamps, and quote lookups still return today’s data. I also added a cutoff to keep future replies out of historical searches.
+- **Verify the sender in code.** I don’t let the model decide whose orders it can access. Code reads the newest email’s From address and checks whether the sender can see the order.
 
 ### Keeping information current
 
