@@ -4,7 +4,7 @@ I’m building a system to help Sock Club’s sales team manage incoming email a
 
 ![A customer asks for updated artwork and a quote for 200 pairs. The Reply Agent looks up project details in Portal+ via MCP, submits a design brief, and calls Quote Agent. A rep sends the draft unchanged, including a price break at 250 pairs. The customer orders 250. The ledger compares similar quotes with and without a price break to guide the next recommendation.](diagrams/sales-email-quote-loop-v4.gif)
 
-*Synthetic example of the system I’m building toward. Routing and rep-triggered quotes are live. I’ve tested the Reply Agent offline and left it switched off. The learning loop is still a proposal.*
+*Synthetic example of the system I’m building toward. Routing is live for selected accounts and rep-triggered quotes are live for all of sales. I’ve tested the Reply Agent offline and left it switched off. The learning loop is still a proposal.*
 
 ## Why I’m building it
 
@@ -15,13 +15,13 @@ That matters at Sock Club, where we handle a high volume of transactions. My Sal
 | Field | Value |
 | --- | --- |
 | Documentation status | Published |
-| Project status as of December 29, 2026 | In active development. Routing and rep-triggered quoting are live. The Reply Agent met my offline threshold for silent testing on everyday emails and order status questions. It’s still switched off. |
+| Project status as of December 30, 2026 | In active development. The Reply Agent cleared my offline threshold on everyday emails and order status questions. I’ve built and tested job tagging and draft scoring. The agent is still off, and the silent run hasn’t started. |
 
 ## My contribution
 
 I came up with the idea for this project and have led its design, implementation, and testing so far. I designed the architecture, chose the tools, and built the pipeline that gathers email context and routes messages. I also reviewed the job catalog, set the evaluation criteria, and used the results to make rollout decisions.
 
-I used Claude to help with implementation, review routing decisions, and run draft evaluations. I spot-checked the judge’s calls before deciding what to change.
+I used Claude to help with implementation, review routing decisions, and build, label, and check evaluations. I spot-checked the judge’s calls before deciding what to change.
 
 ## From email topics to jobs-to-be-done
 
@@ -35,7 +35,7 @@ Moving to a single agent loop simplified routing. I dropped primary and secondar
 
 ## How it works
 
-1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. The router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
+1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. For inbound email from selected accounts, the router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
 2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md) · [Expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout)
 3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md#how-a-job-qualifies-for-live-drafting)
 
@@ -71,6 +71,12 @@ After reviewing the misses in the final offline test, I found that the judge cou
 
 Because I changed the judge’s context after seeing the results, I also checked a more conservative calculation. Adding only the clear corrections Claude identified to the original passes gave me **73%**, still above my threshold for a silent run. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
 
+### Can I trust the judge?
+
+On December 30, I tested the judge I’ll use to score silent drafts. The revised judge agreed with Claude’s independent assessment on **46 of 50 drafts**. But a judge that passed everything would have agreed on 44.
+
+I learned more from the six drafts Claude failed. The judge failed five of them, one for the wrong reason. It also raised false alarms about made-up facts and missed a real case. I’ll check every flag before acting on it. These tests tell me how the scoring works. They don’t give me a new draft pass rate. [December 30 evaluation](evaluations/reply-agent/reply-agent-2026-12-30.md)
+
 ## What I learned
 
 ### Designing the workflow
@@ -87,6 +93,7 @@ Because I changed the judge’s context after seeing the results, I also checked
 - **Break down the score before adding more facts.** The overall score hid how often the agent struggled with company facts.
 - **Test with the information available at the time.** I can now replay order history as of the day a rep replied. Approvals still lack timestamps, and quote lookups still return today’s data. I also added a cutoff to keep future replies out of historical searches.
 - **Verify the sender in code.** I don’t let the model decide whose orders it can access. Code reads the newest email’s From address and checks whether the sender can see the order.
+- **Check what cleanup drops.** Some emails looked blank to the router because AI cleanup had stripped out the entire message. Some of those messages contained just an address, ZIP code, or phone number.
 
 ### Keeping information current
 
@@ -95,13 +102,13 @@ Because I changed the judge’s context after seeing the results, I also checked
 
 ## Next steps
 
-Before I start a silent run, I need the Reply Agent to tag each draft with the jobs it covers. That will let me evaluate draft quality by job from the first day of testing. I have [a few other checks to finish](evaluations/reply-agent/reply-agent-2026-12-29.md#before-the-silent-run) before I decide whether to switch it on.
+I’m aiming for a silent run the week of January 4, 2027. The dedicated model key and budget are ready. I still need to [switch the agent to that key](evaluations/reply-agent/reply-agent-2026-12-30.md#before-the-silent-run) and decide whether to start the run.
 
-During the silent run, the agent will draft replies to incoming emails. I’ll score those drafts against the replies reps send. Neither reps nor customers will see the drafts.
+A separate step now tags each request after the agent writes the draft. During the silent run, I’ll start the scoring workflow by hand and use the rep’s reply as context. Neither reps nor customers will see the drafts.
 
-After the silent run, I plan to open live drafting [one job at a time](system/job-catalog.md#jobs-and-earned-autonomy) as each qualifies. Then I’ll work on quoting inside the Reply Agent.
+Before live drafting, I’ll fix the cleanup issue by falling back to the original email when cleanup returns nothing. I plan to open drafting [one job at a time](system/job-catalog.md#how-a-job-qualifies-for-live-drafting) as each qualifies. None has qualified yet. Then I’ll work on quoting inside the Reply Agent.
 
-In offline tests, the agent now reads approved answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
+In offline tests, the agent reads answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
 
 Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Rep edits would help me improve draft quality. Customer outcomes would help me decide which plays to recommend. I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. The system would use each new outcome to recommend the next best action in similar situations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
 

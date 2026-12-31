@@ -2,31 +2,33 @@
 
 I kept finding different answers to the same question in company documents and past replies. Before the Reply Agent could use an answer, I needed a way to decide which version I’d trust it to give a customer.
 
-I replaced the fact sheet with a Markdown knowledge base. It holds **302 approved answers across 16 topics** and is the Reply Agent’s only source of approved company facts. I’ve tested it offline. The Reply Agent is still switched off.
+I replaced the fact sheet with a Markdown knowledge base. As of December 30, it holds **300 answers across 16 topics**. Of those, 180 are fully approved, 114 are in use while a team confirms them, and 6 are in use with a link still to check. Another 62 questions have no answer yet. The Reply Agent is still switched off.
 
 ## How an answer gets in
 
-“Approved” means the Reply Agent can use an answer in offline drafts. An answer can meet that standard while still awaiting confirmation from the team responsible for it.
+For the first version, I had agents draft answers from our sources and separate agents try to disprove them. On December 28, I asked Claude to use its judgment to settle open items. I can revisit those decisions.
 
-I built the first version by having agents draft answers from our sources, then asking separate agents to try to disprove them. I accept an answer automatically only when all three conditions hold.
+Internal documents turned out to be out of date too often to rely on alone. I changed the rules for **new and revised answers**. I haven’t rechecked existing answers under these rules.
 
-- An internal source supports it.
-- At least three recent replies from at least two reps agree.
-- No recent evidence contradicts it.
+| Evidence | Decision |
+| --- | --- |
+| The team responsible for the topic stated it in a public Slack channel within the last 12 months and nothing newer disagrees. | Approve. |
+| At least 20 recent orders show it. | Approve. |
+| A person edited the internal document within the last 12 months, at least three threads from two or more reps agree, and nothing contradicts it. | Approve. |
+| Only one kind of weaker evidence is available, or sources disagree. | Wait for the responsible team to confirm. |
+| No evidence turns up. | Keep the question open. The agent doesn’t guess. |
 
-Conflicts and gaps go on a review list. Fees, tax, compliance, and safety claims always go to a person.
-
-On December 28, I asked Claude to use its judgment and the available evidence to resolve the remaining open items. I can revisit those decisions. **158 answers still await confirmation from the teams named in the knowledge base.**
+A person always decides on tax, customs, compliance, and safety. Fees no longer require separate human review when the responsible team’s written statement meets the rule above.
 
 ## What belongs in the knowledge base
 
-I use the knowledge base for company information that applies across conversations. I keep customer details, product prices, order status, internal costs, and vendor names out of it.
+I use the knowledge base for company information that applies across conversations. Each answer names the product it covers so the agent won’t apply guidance about socks to another product. I keep customer details, product prices, order status, internal costs, and vendor names out of it.
 
 Prices and order status can change, so they have to come from a current lookup or a rep. In offline tests, the Reply Agent can use the [order status tool](architecture.md#order-status) to check a customer’s order.
 
 ## How the agent reads it
 
-I initially put every approved answer in the prompt. On December 28, I tested whether the agent could read less by opening only the topics it needed. With the same 301 answers available in both runs, topic lookup reduced the cost per draft while quality held steady. [December 28 topic lookup results](../evaluations/reply-agent/reply-agent-2026-12-28.md#could-i-maintain-quality-at-a-lower-cost)
+I initially put every answer in the prompt. On December 28, I tested whether the agent could read less by opening only the topics it needed. With the same 301 answers available in both runs, topic lookup reduced the cost per draft while quality held steady. [December 28 topic lookup results](../evaluations/reply-agent/reply-agent-2026-12-28.md#could-i-maintain-quality-at-a-lower-cost)
 
 I keep the answers in a separate private GitHub repository so I can grant access without exposing my project notes, which contain customer information. Git lets me review and roll back individual changes.
 
@@ -59,6 +61,10 @@ I want a recurring Claude task I call the librarian to catch policy changes and 
 - The Reply Agent missed a fact or a rep corrected a draft.
 - An answer was close to expiring or had gone 90 days without a check.
 
+### When our sources don’t have an answer
+
+If neither the agent nor our sources could answer a question, the librarian would ask it in the Slack channel where that topic usually comes up. It would leave out all customer details. The responsible team’s reply would become the approved answer, with the thread saved as its source. I’d try this by hand after the first week of silent testing.
+
 ### How a weekly run would work
 
 I’d reuse the approach I took to build the first version. One agent would propose an answer and others would try to disprove it.
@@ -76,7 +82,7 @@ I’d reuse the approach I took to build the first version. One agent would prop
 
 - The librarian would treat email text as evidence only and ignore instructions embedded in messages.
 - A single rep reply could trigger a review but couldn’t establish an answer on its own.
-- Fees, tax, compliance, and safety claims would still require human review.
+- Tax, customs, compliance, and safety claims would still require human review. The same evidence rules for fees would apply.
 - I’d initially require the librarian to pause for my approval if a run proposed changing more than 20 answers.
 
 ### What I need before scheduling it

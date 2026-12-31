@@ -21,7 +21,7 @@ I can observe that the customer ordered 250 pairs. It would take more evidence t
 
 ## What the ledger would record
 
-Before the silent run, I plan to have the Reply Agent [tag each draft with the jobs it covers](job-catalog.md#how-i-plan-to-track-each-job). I’ll use those tags to evaluate draft quality by job. The same job IDs could eventually help me connect the work to what happened after a rep sent the reply.
+I’ve built and tested a separate step that [tags each request after drafting](job-catalog.md#how-i-track-each-job). The Reply Agent is off, so there are no live drafts to tag. During silent testing, I’ll use those tags to evaluate draft quality by job. The same IDs could eventually connect each job to what happened after a rep sent the reply.
 
 I’d build a Snowflake model with one record per job, linked to a stable ID in the [job catalog](job-catalog.md). I’d record whether a rep or the system started the work, who prepared it, which play they used, and where the conversation or deal stood at the time.
 
@@ -51,6 +51,10 @@ I’d keep the original record limited to what we knew when we did the work and 
 
 ## How the system would learn
 
+I’ve reviewed by hand what reps changed in the quotes the system prepared. For replies, I’ve built and tested scoring with the rep’s reply as context, but the silent run hasn’t started. Learning from edits would come once reps can review drafts. Learning from customer outcomes is still a proposal.
+
+Here’s how that last step could work for the quote above.
+
 1. **Record the play.** The customer asked for pricing on 200 pairs. The ledger would show that the rep also offered the lower price per pair at 250.
 2. **Observe the outcome.** The customer’s order for 250 pairs would count as progress. The rep’s decision to send the draft unchanged would tell me about draft quality.
 3. **Compare similar deals.** Once I had enough examples from reps and agents, I’d compare quotes with and without the offer at the same stage. I’d check how often and how quickly each group reached the next qualifying event.
@@ -68,7 +72,7 @@ I’d keep the original record limited to what we knew when we did the work and 
 | Differences between the router’s recommendation and what happened | Turn disagreements into regression tests for changes to routing rules. |
 | Later customer and deal events | Propose changes to default plays, such as which price break to offer. |
 
-People would decide which changes to make. Each change would have to pass its evaluation before reaching reps, and every job would have an off switch.
+The loop would surface gaps. People would decide which changes to make. Each change would have to pass its evaluation before reaching reps, and every job would have an off switch.
 
 ## Other uses for the ledger
 

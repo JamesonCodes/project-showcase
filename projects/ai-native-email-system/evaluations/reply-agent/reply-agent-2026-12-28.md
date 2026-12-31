@@ -1,5 +1,7 @@
 # December 28, 2026 Reply Agent evaluation
 
+[December 30 follow-up](reply-agent-2026-12-30.md) covers job tagging and the judge for silent drafts.
+
 [December 29 follow-up](reply-agent-2026-12-29.md) covers order status and the sender checks.
 
 Did the approved answers help, or did I just give the agent easier emails? To find out, I gave it the same 126 emails twice and changed where it got its facts.
@@ -67,7 +69,7 @@ No single missing fact came up twice among the failures in test 7. I expect smal
 
 ### What’s left before the silent run
 
-This was my December 28 list. [See the current five checks](reply-agent-2026-12-29.md#before-the-silent-run).
+This was my December 28 list. [December 29 checklist](reply-agent-2026-12-29.md#before-the-silent-run) · [December 30 update](reply-agent-2026-12-30.md#before-the-silent-run)
 
 - Set up a dedicated model API key and budget.
 - Skip blank emails.
@@ -77,6 +79,8 @@ This was my December 28 list. [See the current five checks](reply-agent-2026-12-
 Once those checks are done, I’ll make a separate decision about switching it on.
 
 ### What would qualify a job for live drafting?
+
+The criteria below applied on December 28. [December 30 qualification and rollback rules](reply-agent-2026-12-30.md#when-a-job-qualifies-for-live-drafting)
 
 No job has qualified yet. For each job, I need at least 20 scored drafts, an 80% pass rate or better, and no invented facts. The 80% score for simple replies covers several jobs, so it can’t qualify any one of them. [Rollout criteria](../../system/job-catalog.md#jobs-and-earned-autonomy)
 

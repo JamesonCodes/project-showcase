@@ -74,18 +74,22 @@ I plan to test eligible jobs together in a silent run (shadow mode), then approv
 | Decision | What I require |
 | --- | --- |
 | Start silent testing | About 67% of drafts pass the offline evaluation overall. |
-| Enable live drafting for a job | At least 20 scored drafts for that job, at least 80% needing light edits or none, and no invented facts. |
+| Enable live drafting for a job | At least 20 scored drafts, at least 80% right, made-up facts in at most 5% of drafts, and no confirmed made-up price, date, tracking number, or policy awaiting a fix. |
 | Show a draft to a rep | Every job in the email qualifies for live drafting. |
+
+I’ll pull a job back if a made-up fact reaches a customer or fewer than 80% of the last 20 drafts for that job are right. The judge raises false alarms, so I’ll check every flag before acting on it. I’ll revisit the rule after the first week of silent testing. [December 30 evaluation](../evaluations/reply-agent/reply-agent-2026-12-30.md#when-a-job-qualifies-for-live-drafting)
 
 The Reply Agent met my offline threshold for silent testing on [everyday emails on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided) and [order status emails on December 29](../evaluations/reply-agent/reply-agent-2026-12-29.md). I haven’t started the silent run. **No individual job has qualified for live drafting.**
 
-### How I plan to track each job
+<a name="how-i-plan-to-track-each-job"></a>
 
-I originally considered a separate job classifier before drafting. The router already recommends a person or the agent, so I plan to have the Reply Agent identify the jobs as it prepares the draft.
+### How I track each job
 
-I still need to build job tagging before the silent run. The Reply Agent would tag each draft with the catalog jobs it covers, and code would validate those tags. That way, I can start counting toward the 20 scored drafts each job needs from the first day of silent testing.
+I originally planned to have the Reply Agent tag its own drafts. On December 30, I built and tested a separate step that runs after drafting so tagging can’t change the reply. It’s connected to the Reply Agent, which is still off.
 
-Before showing a draft to a rep, code would check that every job qualifies. If quoting qualified but artwork revisions didn’t, the rep wouldn’t see a partial reply.
+For each request, the tagger picks a catalog job or “other” and records whether the draft handled it or handed it to a rep. Code validates the job ID and gets the needs-a-person flag from the catalog. DeepSeek tags the jobs, with Gemini as backup. If both fail, the system logs the draft as untagged. [How I chose the tagger](../evaluations/reply-agent/reply-agent-2026-12-30.md#could-the-tagger-identify-each-job)
+
+Once silent testing starts, I’ll use those tags to count scored drafts by job. Before showing a draft to a rep, code would check that every job qualifies. If quoting qualified but artwork revisions didn’t, the rep wouldn’t see a partial reply.
 
 ### How I’ll evaluate performance across the team
 

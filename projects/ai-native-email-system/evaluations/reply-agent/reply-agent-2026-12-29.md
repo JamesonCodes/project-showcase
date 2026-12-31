@@ -1,5 +1,7 @@
 # December 29, 2026 Reply Agent evaluation
 
+[December 30 follow-up](reply-agent-2026-12-30.md) covers job tagging and the judge for silent drafts.
+
 Could the Reply Agent answer order status questions safely without hurting the quality of everyday replies?
 
 The first order test fell short. Investigating the misses changed how I replayed historical orders, evaluated drafts, and verified who was asking about an order.
@@ -89,6 +91,8 @@ I’ve used up the historical order emails. The next fair test is a silent run o
 <a name="before-the-silent-run"></a>
 
 ### What’s left before the silent run
+
+This was my December 29 list. [December 30 progress](reply-agent-2026-12-30.md#before-the-silent-run) · [Updated qualification and rollback rules](reply-agent-2026-12-30.md#when-a-job-qualifies-for-live-drafting)
 
 1. Set up a dedicated model API key and budget.
 2. Tag every draft with its catalog job and validate the tags in code. I moved this ahead of the run so each draft can count toward the [20 scored drafts its job needs](../../system/job-catalog.md#how-a-job-qualifies-for-live-drafting).
