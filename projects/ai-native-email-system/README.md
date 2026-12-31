@@ -71,11 +71,17 @@ After reviewing the misses in the final offline test, I found that the judge cou
 
 Because I changed the judge’s context after seeing the results, I also checked a more conservative calculation. Adding only the clear corrections Claude identified to the original passes gave me **73%**, still above my threshold for a silent run. [December 29 evaluation](evaluations/reply-agent/reply-agent-2026-12-29.md)
 
-### Can I trust the judge?
+<a name="can-i-trust-the-judge"></a>
 
-On December 30, I tested the judge I’ll use to score silent drafts. The revised judge agreed with Claude’s independent assessment on **46 of 50 drafts**. But a judge that passed everything would have agreed on 44.
+### Can I trust how I measure the work?
 
-I learned more from the six drafts Claude failed. The judge failed five of them, one for the wrong reason. It also raised false alarms about made-up facts and missed a real case. I’ll check every flag before acting on it. These tests tell me how the scoring works. They don’t give me a new draft pass rate. [December 30 evaluation](evaluations/reply-agent/reply-agent-2026-12-30.md)
+Rescoring the order emails left me with another question. If I’m going to use these evaluations to decide which jobs the agent can handle, how much can I trust the judge?
+
+On December 30, I compared the revised judge’s calls with Claude’s independent assessment. The two models agreed on **46 of 50 drafts**. That sounded encouraging until I realized a judge that passed everything would have agreed on 44.
+
+The judge also raised false alarms about made-up facts and missed a real case. I decided to review every flag before acting on it. [December 30 evaluation](evaluations/reply-agent/reply-agent-2026-12-30.md)
+
+I also built a separate step that tags the jobs in each email after the agent writes the draft. That lets me measure performance by job without changing how the agent writes the reply.
 
 ## What I learned
 
@@ -93,7 +99,7 @@ I learned more from the six drafts Claude failed. The judge failed five of them,
 - **Break down the score before adding more facts.** The overall score hid how often the agent struggled with company facts.
 - **Test with the information available at the time.** I can now replay order history as of the day a rep replied. Approvals still lack timestamps, and quote lookups still return today’s data. I also added a cutoff to keep future replies out of historical searches.
 - **Verify the sender in code.** I don’t let the model decide whose orders it can access. Code reads the newest email’s From address and checks whether the sender can see the order.
-- **Check what cleanup drops.** Some emails looked blank to the router because AI cleanup had stripped out the entire message. Some of those messages contained just an address, ZIP code, or phone number.
+- **Check what AI removes.** I found that the cleanup step sometimes stripped out an entire customer message. An address, ZIP code, or phone number might be everything a rep needs to move the conversation forward.
 
 ### Keeping information current
 
@@ -102,15 +108,17 @@ I learned more from the six drafts Claude failed. The judge failed five of them,
 
 ## Next steps
 
-I’m aiming for a silent run the week of January 4, 2027. The dedicated model key and budget are ready. I still need to [switch the agent to that key](evaluations/reply-agent/reply-agent-2026-12-30.md#before-the-silent-run) and decide whether to start the run.
+I’m aiming to start a silent run the week of January 4, 2027. I still have [one setup step left](evaluations/reply-agent/reply-agent-2026-12-30.md#before-the-silent-run) before I decide whether to switch it on. Neither reps nor customers will see the drafts.
 
-A separate step now tags each request after the agent writes the draft. During the silent run, I’ll start the scoring workflow by hand and use the rep’s reply as context. Neither reps nor customers will see the drafts.
+I’ll start the scoring workflow by hand. I’ll score drafts against what customers asked for, using the reps’ replies as context.
 
-Before live drafting, I’ll fix the cleanup issue by falling back to the original email when cleanup returns nothing. I plan to open drafting [one job at a time](system/job-catalog.md#how-a-job-qualifies-for-live-drafting) as each qualifies. None has qualified yet. Then I’ll work on quoting inside the Reply Agent.
+Before live drafting, I’ll fix the cleanup issue by falling back to the original email when cleanup returns nothing. I’ll enable drafting [one job at a time](system/job-catalog.md#how-a-job-qualifies-for-live-drafting) as each qualifies. None has qualified yet. I’ll work on quoting inside the Reply Agent after that.
 
-In offline tests, the agent reads answers from Markdown files. When it misses a fact, I’d like a weekly “librarian” to check the sources and propose a correction. I haven’t built or scheduled that job. [How I manage the answers](system/agent-knowledge.md)
+I’d also like a weekly “librarian” to identify missing or outdated company facts, check the sources, and propose corrections to the Markdown knowledge base. I haven’t built or scheduled it. [How I manage the answers](system/agent-knowledge.md)
 
-Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Rep edits would help me improve draft quality. Customer outcomes would help me decide which plays to recommend. I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. The system would use each new outcome to recommend the next best action in similar situations. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
+Longer term, I want the system to learn from the outcome of each play. A play is a way of handling a job. Rep edits would help me improve draft quality. Customer outcomes would help me decide which plays to recommend.
+
+I’d use the sales work ledger to see which play a rep or agent used and whether the conversation or deal reached a next event, such as a quote sent, a proof approved, or an order placed. Each outcome would inform the next recommendation in a similar situation. This is a vision with no scheduled rollout. [Sales work ledger vision](system/sales-work-ledger-vision.md)
 
 ## Supporting materials
 
