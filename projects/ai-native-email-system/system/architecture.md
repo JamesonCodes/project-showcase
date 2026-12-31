@@ -1,8 +1,8 @@
 # System architecture
 
-When an email arrives in Front, the pipeline gathers customer and thread context. For selected accounts, the router uses a decision model to recommend who should handle the work. I designed the Reply Agent to use that context and its tools to prepare one reply for a rep to review.
+The system has three main parts. When an email arrives in Front, the pipeline gathers customer and thread context. The router uses a decision model to recommend who should handle the work. I designed the Reply Agent to use that context and its tools to prepare one draft for a rep to review.
 
-**Routing and rep-triggered quoting are live.** All sales reps can request quotes. I’ve tested the Reply Agent offline but never published it. It’s switched off. A router recommendation doesn’t start a draft.
+**Routing is live for selected accounts, and all sales reps can request quotes.** I’ve tested the Reply Agent offline but never published it. It’s switched off, so a routing recommendation doesn’t start a draft. The silent run hasn’t started.
 
 The stack includes Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI’s Decisions API, Supabase, and Snowflake.
 
@@ -10,7 +10,7 @@ The stack includes Front, HubSpot, n8n, JavaScript, OpenRouter, Claude, OpenAI�
 
 A Front webhook captures inbound and outbound messages. The n8n pipeline looks up the contact and account in Front and HubSpot, cleans and summarizes the message, then saves it in Supabase with thread identifiers and message metadata.
 
-**Open cleanup issue.** AI cleanup sometimes returns nothing for a real customer message, even when it contains an address or phone number. The router sees a blank email, marks it as needing no action, and keeps it from the agent. I plan to fall back to the original text before live drafting. The [silent run could still miss these emails](../evaluations/reply-agent/reply-agent-2026-12-30.md#what-happened-to-the-blank-emails).
+**Known issue.** AI cleanup sometimes removes an entire customer message, even when it contains an address or phone number. The router marks the blank email as needing no action and skips it. Before live drafting, I’ll fall back to the original text when cleanup returns nothing. The [silent run could still miss these emails](../evaluations/reply-agent/reply-agent-2026-12-30.md#what-happened-to-the-blank-emails).
 
 A separate scheduled job generates embeddings and adds work classifications, including the task, category, work area, rationale, and classification version.
 
@@ -46,11 +46,15 @@ The Reply Agent is the main agent loop. Only the router would trigger it. The ag
 3. Call the permitted tools each job needs.
 4. Prepare one draft reply and one internal note for the rep.
 
+The agent’s Front identity can create drafts and comments only. A rep would see a draft for review only if every job in the email qualifies for live drafting. The rep decides whether to send it. The agent never sends email.
+
+### How I tag and score drafts
+
 After drafting, a separate step [tags each request](job-catalog.md#how-i-track-each-job) without changing the reply. Code checks the job ID and reads the needs-a-person flag from the catalog. If both tagging models fail, the system logs the draft as untagged.
 
-The agent’s Front identity can create drafts and comments only. Once every job in the email qualifies for live drafting, the rep would review and send the reply. The agent never sends email.
+I’ve built and tested the scoring workflow. During the silent run, I’ll start it by hand. GPT-5.2 checks how well the draft addresses each customer request, using the rep’s reply as context. Code determines pass or fail.
 
-I’ve built and tested scoring for a silent run. I’m aiming for the week of January 4, 2027, but I haven’t decided to start it yet. Neither reps nor customers would see the drafts. I’ll run the scoring workflow by hand. GPT-5.2 checks each customer request with the rep’s reply as context, and code determines pass or fail. I’ll spot-check verdicts and review every flag for made-up facts. [Scoring tests and remaining checks](../evaluations/reply-agent/reply-agent-2026-12-30.md)
+I’ll use the tags to track results by job. I’ll spot-check verdicts and review every flag for made-up facts. [Scoring tests and remaining checks](../evaluations/reply-agent/reply-agent-2026-12-30.md)
 
 ### Drafting safeguards
 
@@ -94,11 +98,15 @@ The lookup doesn’t cover samples, proofs, carts awaiting approval, or payment.
 
 ## Execution controls
 
-Task workflows such as quoting have two entry points. A rep can trigger the workflow with a Front @mention, or the Reply Agent can call it as a tool.
+I designed task workflows like quoting with two independent entry points. A rep can request a quote with a Front @mention. The Reply Agent could call the same workflow as a tool once I enable that entry point.
 
 For each task, I can set the two entry points independently to off, shadow, or live. I enable rep access first and agent access last. The workflows enforce those settings and verify Front webhook signatures.
 
-I tested the Reply Agent handoff in a copy of the workflow. A live call is still untested, so I’ll check the first five by hand. I configured Slack alerts for failed live runs. The alert hasn’t fired yet.
+### Before the silent run
+
+I tested the handoff from the router to the Reply Agent in a copy of the workflow. I haven’t tested a live call yet, so I’ll check the first five by hand. I configured a Slack alert for failed live runs. It hasn’t fired yet.
+
+I’m aiming for the week of January 4, 2027. I still need to switch the agent to its dedicated model key and decide whether to start the run. Neither reps nor customers would see the drafts. No job has qualified for live drafting.
 
 <a name="rollout-history"></a>
 
