@@ -35,7 +35,7 @@ Moving to a single agent loop simplified routing. I dropped primary and secondar
 
 ## How it works
 
-1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. For inbound email from selected accounts, the router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md)
+1. **Route incoming email.** The pipeline adds thread and customer context when a message arrives in Front. For inbound email from selected accounts, the router uses a decision model from OpenAI’s Decisions API to check whether the email needs action, reports a problem, is urgent, or needs a person. Today it applies an advisory “Can wait” tag in Front and logs its recommendation about who should handle the email. [System architecture](system/architecture.md) · [Production routing results](evaluations/router/router-production-2026-12-26.md)
 2. **Prepare a quote when a rep asks.** If a customer asks for updated artwork and pricing, the rep decides how to handle the artwork and can @mention Quote Agent in Front to prepare a priced quote. The rep reviews it in Portal+ and sends it. [Quote Agent case study](../quote-agent/README.md) · [Expanded rollout check](../quote-agent/README.md#what-reps-changed-after-rollout)
 3. **Draft a reply when the jobs qualify.** The router would trigger the Reply Agent to prepare one draft. The draft would appear in Front for the rep to review and send only if every job in the email qualifies for live drafting. [Job catalog and rollout](system/job-catalog.md#how-a-job-qualifies-for-live-drafting)
 
@@ -47,7 +47,7 @@ Moving to a single agent loop simplified routing. I dropped primary and secondar
 
 ### Why I kept working on the harder replies
 
-I tested the Reply Agent on past emails. To pass, a draft had to do the job, need at most light edits, and make no unsupported claims.
+I tested the Reply Agent on past emails and used a separate AI model to judge the drafts. To pass, a draft had to do the job, need at most light edits, and make no unsupported claims.
 
 I thought showing the agent how a rep answered a similar email would help. It made no measurable difference, so I switched off past-reply search. A company fact sheet helped on the emails I tuned it on, but only about half the drafts passed on unseen emails.
 
@@ -81,7 +81,7 @@ On December 30, I compared the revised judge’s calls with Claude’s independe
 
 The judge also raised false alarms about made-up facts and missed a real case. I decided to review every flag before acting on it. [December 30 evaluation](evaluations/reply-agent/reply-agent-2026-12-30.md)
 
-I also built a separate step that tags the jobs in each email after the agent writes the draft. That lets me measure performance by job without changing how the agent writes the reply.
+I also needed to know which jobs the agent handled well enough to draft for a rep. I built a separate step that tags each job after drafting, so I can measure performance by job without changing how the agent writes the reply.
 
 ## What I learned
 
@@ -110,7 +110,7 @@ I also built a separate step that tags the jobs in each email after the agent wr
 
 I’m aiming to start a silent run the week of January 4, 2027. I still have [one setup step left](evaluations/reply-agent/reply-agent-2026-12-30.md#before-the-silent-run) before I decide whether to switch it on. Neither reps nor customers will see the drafts.
 
-I’ll start the scoring workflow by hand. I’ll score drafts against what customers asked for, using the reps’ replies as context.
+I’ll start the scoring workflow by hand to evaluate each draft against what the customer asked for, using the rep’s reply as context.
 
 Before live drafting, I’ll fix the cleanup issue by falling back to the original email when cleanup returns nothing. I’ll enable drafting [one job at a time](system/job-catalog.md#how-a-job-qualifies-for-live-drafting) as each qualifies. None has qualified yet. I’ll work on quoting inside the Reply Agent after that.
 
