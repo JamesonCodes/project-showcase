@@ -6,9 +6,9 @@ My [portfolio](https://jamesoncodes.github.io/) covers the highlights. Here I sh
 
 ## Start here
 
-These three projects show how I measure sales work, build tools to support it, and evaluate whether they’re helping.
+These three projects show how I study sales workflows, build tools to improve them, and measure how well they work.
 
-- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** shows how I’m building a system that routes sales emails, identifies the work inside each message, and evaluates which jobs are ready for AI-assisted drafting. A proposed learning loop would use customer outcomes to recommend the next best action.
+- **[AI-Native Sales Email System](projects/ai-native-email-system/README.md)** shows how I’m building a system that routes sales emails and identifies the work inside each message. I evaluate which jobs are ready for AI-assisted drafting. A proposed learning loop would use customer outcomes to recommend the next best action.
 - **[Quote Agent](projects/quote-agent/README.md)** shows how I turned a manual quoting workflow into a production AI agent and evaluated what reps changed across 169 quotes.
 - **[Sales Capacity Planner](projects/sales-capacity-planner/README.md)** explains how I combined activity data, AI email classification, and time studies to estimate account workload and team capacity.
 
