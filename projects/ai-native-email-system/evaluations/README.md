@@ -2,16 +2,16 @@
 
 ## Reply Agent
 
-- [December 30 job tagging and judge evaluation](reply-agent/reply-agent-2026-12-30.md) explains how I tested the tags and scoring, why I changed the rollout criteria, and what remains before silent testing.
-- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) examines how order lookup performed, what the tests revealed about sender verification and historical data, and why the results cleared my offline threshold for silent testing.
-- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) shows how expanding the knowledge base improved fact-dependent replies and how topic lookup reduced drafting costs while maintaining quality.
+- [December 30 job tagging and judge evaluation](reply-agent/reply-agent-2026-12-30.md) explains how I tested job tagging and draft scoring, what the judge missed, and how those findings shaped my rollout criteria.
+- [December 29 order status evaluation](reply-agent/reply-agent-2026-12-29.md) shows how I tested order lookups, uncovered sender verification and historical replay issues, and determined whether the agent was ready for silent testing.
+- [December 28 offline draft evaluation](reply-agent/reply-agent-2026-12-28.md) shows how expanding the knowledge base improved replies that needed company facts and how topic lookup reduced drafting costs without sacrificing quality.
 - [December 23 offline draft evaluation](reply-agent/reply-agent-2026-12-23.md) explains why I switched off past-reply search and how separating simple replies from fact-dependent replies revealed gaps in the agent’s knowledge.
 
 ## Router
 
 - [December 4–26 production routing](router/router-production-2026-12-26.md) shows how often the router recommended a rep in production and why rush requests became the first rule I wanted to revisit.
 - [December 4 holdout and tagging check](router/router-v2-jobs-2026-12-04.md) compares routing decisions between v1.9.1 and v2 on fresh emails and separately evaluates the advisory “Can wait” tag.
-- [Logo-color routing replay](router/router-historical-replay.md) shows why the router detected a customer complaint but marked it as needing no action, and how I changed the routing rule.
+- [Logo-color routing replay](router/router-historical-replay.md) shows how the router marked a customer complaint with no explicit request as needing no action, why I changed the rule, and what still needs testing on fresh email.
 
 ### Archived tagging and intent tests
 
