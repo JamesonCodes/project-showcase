@@ -16,25 +16,25 @@ I started by grouping about 6,000 inbound email embeddings with a modified versi
 | Job groups | 24 |
 | Jobs flagged for a person | 41 |
 
-### Build the sample
+### How I sampled the emails
 
 I paired each inbound email with the next rep reply in the same conversation if it came within seven days. I included up to two earlier messages and stripped greetings, signatures, and quoted replies.
 
 For the 390-pair pilot, I sampled by who replied (reps, managers, or support). I joined the pairs to records from Snowflake models a teammate built. We also checked a broader set of models for work the thread might miss, including quotes, tasks, samples, tags, and deals.
 
-### Find less common jobs
+### How I found less common jobs
 
 I added 1,636 pairs in a text-only sweep. I sampled some at random and deliberately sought out emails routed to a person, long or reassigned threads, conversations involving other staff, and emails with unusual embeddings. Across the full sample, 21% of pairs required no work.
 
 I used only the pilot and the randomly sampled pairs to estimate job frequency. The targeted examples helped me find rare jobs but would have made them look more common.
 
-### Extract the work
+### What the reps actually did
 
 I gave an LLM an open prompt with no category list or example labels. For each job, it recorded what the work involved, whether it was an answer or a task, the steps, the systems read or written to, the people involved, and the judgment required. The extraction cost about $15.
 
 During the pilot, the model credited reps for CRM stage changes that happened automatically. I had to separate what the workflow did from what the rep did. Reps create deals through a workflow but mark them Closed Lost by hand. I corrected the extraction and revised the prompt before the text-only sweep.
 
-### Group and validate the jobs
+### How I arrived at 195 jobs
 
 I embedded the job descriptions with `text-embedding-3-small` at 256 dimensions and used average-linkage hierarchical clustering on cosine distance. I saved clusters at several cut levels. At the 0.50 clustering threshold, the share of job descriptions that formed a cluster on their own fell from 5.6% in the pilot to 1.2% after the sweep. That suggested the sample covered most common jobs.
 
@@ -44,9 +44,9 @@ Each job keeps a readable ID across versions. I use groups for browsing and repo
 
 ## How I prioritize tools
 
-I weigh how often a job comes up against how feasible it is to build the tool it needs. I also look at how often that tool would let the agent handle an entire email.
+I prioritize tools based on how often the work comes up, how difficult the tool would be to build, and how often it would let the agent handle an entire email.
 
-Take the customer asking for revised artwork and a quote. A quoting tool covers one job. The agent still needs a way to handle the artwork revision before it can prepare a complete reply.
+A quoting tool might cover a common job. But when a customer also asks for revised artwork, the rep still has to arrange the revision.
 
 I estimated coverage across 673 sampled emails using three combinations of tools. I started with the tools available at the time, then considered adding order status, then both order status and quoting. I counted an email as fully covered only if the tools could handle every job in it. I measure draft quality separately.
 
@@ -67,34 +67,43 @@ Each job can move between tiers independently, even when several jobs appear in 
 
 [Rep-triggered quoting](../../quote-agent/README.md) is live at Tier 1. The planned Reply Agent workflow would be Tier 2. The router would trigger the agent to draft a reply, and a rep would review and send it.
 
-## How a job qualifies for live drafting
-
-I plan to test eligible jobs together in a silent run (shadow mode), then approve live drafting one job at a time. In a silent run, neither reps nor customers see the drafts.
-
-| Decision | What I require |
-| --- | --- |
-| Start silent testing | About 67% of drafts pass the offline evaluation overall. |
-| Enable live drafting for a job | At least 20 scored drafts, at least 80% right, made-up facts in at most 5% of drafts, and no confirmed made-up price, date, tracking number, or policy awaiting a fix. |
-| Show a draft to a rep | Every job in the email qualifies for live drafting. |
-
-I’ll pull a job back if a made-up fact reaches a customer or fewer than 80% of the last 20 drafts for that job are right. The judge raises false alarms, so I’ll check every flag before acting on it. I’ll revisit the rule after the first week of silent testing. [December 30 evaluation](../evaluations/reply-agent/reply-agent-2026-12-30.md#when-a-job-qualifies-for-live-drafting)
-
-The Reply Agent met my offline threshold for silent testing on [everyday emails on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided) and [order status emails on December 29](../evaluations/reply-agent/reply-agent-2026-12-29.md). I haven’t started the silent run. **No individual job has qualified for live drafting.**
-
 <a name="how-i-plan-to-track-each-job"></a>
 
-### How I track each job
+## How I track each job
 
 I originally planned to have the Reply Agent tag its own drafts. On December 30, I built and tested a separate step that runs after drafting so tagging can’t change the reply. It’s connected to the Reply Agent, which is still off.
 
 For each request, the tagger picks a catalog job or “other” and records whether the draft handled it or handed it to a rep. Code validates the job ID and gets the needs-a-person flag from the catalog. DeepSeek tags the jobs, with Gemini as backup. If both fail, the system logs the draft as untagged. [How I chose the tagger](../evaluations/reply-agent/reply-agent-2026-12-30.md#could-the-tagger-identify-each-job)
 
-Once silent testing starts, I’ll use those tags to count scored drafts by job. Before showing a draft to a rep, code would check that every job qualifies. If quoting qualified but artwork revisions didn’t, the rep wouldn’t see a partial reply.
+Once silent testing starts, I’ll use those tags to count scored drafts by job.
 
-### How I’ll evaluate performance across the team
+## How a job qualifies for live drafting
 
-I’ll evaluate rare jobs as a group. I plan to use one configuration across reps and channels, give the agent the customer type as context, and review scores by customer type.
+I plan to test eligible jobs together in a silent run (shadow mode), then approve live drafting one job at a time.
 
-Rep seniority won’t affect how I weight examples, and I won’t use the scores to rank reps.
+**Start silent testing.** My threshold is an overall pass rate of roughly 67% on the offline evaluation. During the silent run, neither reps nor customers would see the drafts.
+
+**Enable live drafting for a job.** I’ll require all of the following.
+
+- At least 20 scored drafts for that job.
+- Correct handling of the job in at least 80% of those drafts.
+- No more than 5% of those drafts contain made-up facts.
+- No confirmed made-up price, date, tracking number, or policy is still awaiting a fix.
+
+**Show a draft to a rep.** Code would check that every job in the email qualifies. If quoting qualified but artwork revisions didn’t, the rep wouldn’t see a partial reply.
+
+**Pause live drafting for a job.** I’ll pull a job back if a made-up fact reaches a customer or fewer than 80% of the last 20 drafts for that job are right.
+
+The judge raises false alarms, so I’ll check every flag before acting on it. I’ll revisit these criteria after the first week of silent testing. [December 30 evaluation](../evaluations/reply-agent/reply-agent-2026-12-30.md#when-a-job-qualifies-for-live-drafting)
+
+The Reply Agent met my offline threshold for silent testing on [everyday emails on December 28](../evaluations/reply-agent/reply-agent-2026-12-28.md#what-i-decided) and [order status emails on December 29](../evaluations/reply-agent/reply-agent-2026-12-29.md). I haven’t started the silent run. **No individual job has qualified for live drafting.**
+
+## How I’ll evaluate performance fairly
+
+I plan to use the same configuration across reps and channels, give the agent the customer type as context, and review results by customer type.
+
+I’ll group rare jobs for analysis. Each job will still need to qualify for live drafting on its own.
+
+I’m measuring how well the system handles the work. Rep seniority won’t affect how I weight examples, and I won’t use the scores to rank reps.
 
 [Back to the case study](../README.md)
